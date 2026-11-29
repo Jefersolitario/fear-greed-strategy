@@ -1,0 +1,50 @@
+{
+ "events": {
+  "alerts_requested": 10536,
+  "alerts_total": 10536,
+  "requests_planned": 14720,
+  "rows": 10536,
+  "windows": 6899
+ },
+ "git_sha": "c29253eb4bfb7046ff2d3e4b4954bac0f3162993",
+ "http": {
+  "calls": 16866,
+  "max_used_weight_1m": 3002,
+  "retries": 0,
+  "status": {
+   "200": 16866
+  }
+ },
+ "minute_end_ms": 1795910400000,
+ "minute_start_ms": 1667174400000,
+ "minutes": {
+  "bars": 2145520,
+  "gaps_filled": 80,
+  "leading_missing": 0,
+  "minutes": 2145600
+ },
+ "offsets_s": [
+  -600,
+  -300,
+  -120,
+  -60,
+  -30,
+  -10,
+  -5,
+  0,
+  1,
+  2,
+  5,
+  10,
+  15,
+  30,
+  60,
+  120,
+  300,
+  600
+ ],
+ "run_id": "46271180276",
+ "seconds_used": 670.6,
+ "symbol": "BTCUSDT",
+ "utc": "2026-11-29T14:30:29Z"
+}

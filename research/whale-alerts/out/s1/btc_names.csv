@@ -1,0 +1,64 @@
+name,kind,count
+unknown wallet,unknown,10974
+coinbase institutional,exchange,2629
+coinbase,exchange,1967
+unknown new wallet,unknown,1334
+kraken,exchange,1173
+binance,exchange,992
+bitfinex,exchange,267
+gemini,exchange,198
+cumberland,other,184
+antpool,other,179
+robinhood,exchange,177
+ceffu,other,153
+okex,exchange,127
+cryptocom,exchange,83
+bybit,exchange,81
+galaxy digital,other,80
+bitstamp,exchange,63
+paypal,other,45
+bitget,exchange,43
+b2c2,other,27
+coinbene,other,21
+falconx,other,21
+huobi,exchange,18
+jump trading,other,18
+okx,exchange,18
+gateio,exchange,15
+binanceus,exchange,15
+bitwise etf,other,14
+kucoin,exchange,12
+wintermute,other,12
+hyperunit,other,12
+mtgox,other,11
+trondao,other,10
+wrapped btc,other,9
+coincheck,exchange,8
+bittrex,exchange,7
+bitmex,exchange,7
+fidelity,other,6
+mexc,exchange,6
+binance safu,other,6
+htx,exchange,5
+abraxas,other,5
+paxos,other,5
+cashapp,exchange,4
+fixedfloat,other,4
+hashkey,other,4
+bitvavo,exchange,3
+genesis trading,other,2
+moonpay,other,2
+eezycash,other,2
+abraxas capital,other,2
+easycrypto,other,1
+bitbank,exchange,1
+paxful,other,1
+phemex,exchange,1
+silk road seizure,other,1
+indodax,exchange,1
+bitwise,other,1
+pionex,exchange,1
+bitflyer,exchange,1
+el salvador government,other,1
+liquid hack,other,1
+liquid,exchange,1

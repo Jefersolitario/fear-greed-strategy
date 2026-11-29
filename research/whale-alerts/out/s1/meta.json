@@ -1,0 +1,182 @@
+{
+ "alerts": 31150,
+ "alerts_by_sym": {
+  "BCH": 65,
+  "BNB": 129,
+  "BTC": 10536,
+  "BUSD": 85,
+  "CETH": 49,
+  "CRO": 73,
+  "DOGE": 625,
+  "ETH": 5183,
+  "FRAX": 57,
+  "HYPE": 54,
+  "LINK": 239,
+  "LTC": 108,
+  "MATIC": 345,
+  "OKB": 97,
+  "PYUSD": 207,
+  "SHIB": 147,
+  "SOL": 1050,
+  "TRX": 230,
+  "UNI": 58,
+  "USDC": 3616,
+  "USDT": 4748,
+  "WBTC": 171,
+  "WETH": 71,
+  "XLM": 701,
+  "XRP": 1852
+ },
+ "btc_by_kind": {
+  "from_exchange": 3636,
+  "inter_exchange": 555,
+  "to_exchange": 3178,
+  "unlabelled": 3167
+ },
+ "btc_with_tx": 10522,
+ "complete": true,
+ "git_sha": "c29253eb4bfb7046ff2d3e4b4954bac0f3162993",
+ "http": {
+  "calls": 1866,
+  "retries": 0,
+  "status": {
+   "200": 1866
+  }
+ },
+ "id_max": 105392,
+ "id_min": 67857,
+ "messages_cached": 37320,
+ "messages_since_start": 37303,
+ "newest_utc": "2026-11-29T08:47:30+00:00",
+ "oldest_utc": "2022-12-30T17:47:22+00:00",
+ "pages_this_run": 1865,
+ "run_id": "46271180276",
+ "stop_reason": "reached 2023-01-01",
+ "unparsed_transfer_lines": [
+  {
+   "id": 104399,
+   "text": "120,000,000 $TRX (39,797,183 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104404,
+   "text": "120,000,000 $TRX (39,210,232 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104412,
+   "text": "120,000,000 $TRX (38,260,155 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104416,
+   "text": "158,200,902 $TRX (49,075,522 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104441,
+   "text": "485,270 $SOL (46,352,778 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104932,
+   "text": "12,000 $ETH (21,876,128 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104933,
+   "text": "12,000 $ETH (21,883,027 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104934,
+   "text": "10,279 $ETH (18,783,103 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104935,
+   "text": "12,000 $ETH (21,959,569 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104936,
+   "text": "12,000 $ETH (21,956,113 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104937,
+   "text": "12,000 $ETH (21,960,282 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104938,
+   "text": "2,879 $ETH (5,273,862 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104964,
+   "text": "12,000 $ETH (21,751,865 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104965,
+   "text": "12,000 $ETH (21,752,590 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104966,
+   "text": "12,000 $ETH (21,752,590 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104967,
+   "text": "12,000 $ETH (21,760,972 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 104968,
+   "text": "12,000 $ETH (21,765,757 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105040,
+   "text": "12,000 $ETH (21,634,987 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105041,
+   "text": "12,000 $ETH (21,642,246 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105042,
+   "text": "12,000 $ETH (21,667,028 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105043,
+   "text": "12,000 $ETH (21,657,194 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105044,
+   "text": "12,000 $ETH (21,657,194 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105045,
+   "text": "5,601 $ETH (10,127,694 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105082,
+   "text": "12,000 $ETH (21,075,941 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105083,
+   "text": "12,000 $ETH (21,048,078 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105084,
+   "text": "12,000 $ETH (21,048,078 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105085,
+   "text": "12,000 $ETH (21,045,369 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105086,
+   "text": "12,000 $ETH (21,045,672 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105087,
+   "text": "12,000 $ETH (21,037,612 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  },
+  {
+   "id": 105232,
+   "text": "9,293 $ETH (16,178,638 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details"
+  },
+  {
+   "id": 105353,
+   "text": "11,989 $ETH (19,740,197 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details"
+  }
+ ],
+ "utc": "2026-11-29T14:30:29Z"
+}
