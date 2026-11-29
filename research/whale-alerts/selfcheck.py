@@ -136,7 +136,37 @@ def check_chain():
     assert [abs(float(x) - f(1_700_000_100 + o)) < 0.006 for x, o in zip(rows[0][2:], (-300, 0, 5, 900))] == [True] * 4
 
 
+def check_entities():
+    import collections
+    import d1_features as D1
+    assert D1.alert_outputs([("x", 99_000_000_000), ("c", 1_000_000_000)], 990.0) == [("x", 99_000_000_000)]
+    assert D1.alert_outputs([("a", 60_000_000_000), ("b", 40_000_000_000), ("c", 5)], 1000.0) == [("a", 60_000_000_000), ("b", 40_000_000_000)]
+    assert D1.alert_outputs([("a", 60_000_000_000)], 1000.0) == []
+    book = collections.defaultdict(set)
+    k = "kraken"
+    # 1) Kraken pays 1,000 BTC to X, change to K2
+    w1 = {"dir": 1, "amount": 1000.0, "src": "kraken", "dst": "unknown wallet"}
+    x1 = {"in": [("K1", 150_000_000_000)], "out": [("X", 100_000_000_000), ("K2", 49_999_000_000)]}
+    fl, _, _ = D1.judge_and_learn(book, w1, x1, k)
+    assert fl == {"link_same": 0, "link_other_exchange": 0, "round_trip": 0, "repeat_counterparty": 0, "dest_found": 1}, fl
+    assert ("own", k) in book["K1"] and ("own", k) in book["K2"] and ("got", k) in book["X"]
+    # 2) X sends the coins back to Kraken: the coins came from there
+    d2 = {"dir": -1, "amount": 1000.0, "src": "unknown wallet", "dst": "kraken"}
+    x2 = {"in": [("X", 100_000_000_000)], "out": [("K3", 99_999_000_000)]}
+    fl, _, _ = D1.judge_and_learn(book, d2, x2, k)
+    assert fl["round_trip"] == 1 and fl["link_same"] == 0, fl
+    # 3) an "unknown" sender that is Kraken's own change address
+    d3 = {"dir": -1, "amount": 400.0, "src": "unknown wallet", "dst": "kraken"}
+    x3 = {"in": [("K2", 40_000_100_000)], "out": [("K4", 40_000_000_000)]}
+    assert D1.judge_and_learn(book, d3, x3, k)[0]["link_same"] == 1
+    # 4) Kraken pays a fresh address; then pays it again: a repeat receiver
+    w4 = {"dir": 1, "amount": 500.0, "src": "kraken", "dst": "unknown wallet"}
+    assert D1.judge_and_learn(book, w4, {"in": [("K3", 60_000_000_000)], "out": [("Y", 50_000_000_000), ("K5", 9_999_000_000)]}, k)[0]["repeat_counterparty"] == 0
+    assert D1.judge_and_learn(book, w4, {"in": [("K5", 60_000_000_000)], "out": [("Y", 50_000_000_000), ("K6", 9_999_000_000)]}, k)[0]["repeat_counterparty"] == 1
+
+
 if __name__ == "__main__":
+    check_entities()
     check_chain()
     check_parsers()
     check_storage()

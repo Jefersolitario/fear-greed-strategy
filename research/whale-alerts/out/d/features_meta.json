@@ -1,0 +1,48 @@
+{
+ "address_book_size": 0,
+ "alerts": 10536,
+ "directional": 6814,
+ "flags_by_side": {
+  "from_exchange": {
+   "batch": 0,
+   "dest_found": 0,
+   "internal_any": 558,
+   "link_other_exchange": 0,
+   "link_same": 0,
+   "n": 3636,
+   "rep_lot": 558,
+   "repeat_counterparty": 0,
+   "returns_to_sender": 0,
+   "round_trip": 0,
+   "sweep": 0
+  },
+  "to_exchange": {
+   "batch": 0,
+   "dest_found": 0,
+   "internal_any": 237,
+   "link_other_exchange": 0,
+   "link_same": 0,
+   "n": 3178,
+   "rep_lot": 237,
+   "repeat_counterparty": 0,
+   "returns_to_sender": 0,
+   "round_trip": 0,
+   "sweep": 0
+  }
+ },
+ "flags_directional": {
+  "batch": 0,
+  "dest_found": 0,
+  "internal_any": 795,
+  "link_other_exchange": 0,
+  "link_same": 0,
+  "rep_lot": 795,
+  "repeat_counterparty": 0,
+  "returns_to_sender": 0,
+  "round_trip": 0,
+  "sweep": 0
+ },
+ "utc": "2026-11-29T15:22:18Z",
+ "with_age": 0,
+ "with_tx": 0
+}

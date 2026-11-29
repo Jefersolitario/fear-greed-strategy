@@ -1,0 +1,273 @@
+discovery sample: 2420 directional alerts before 2025-01-01 (1194 deposits, 1226 withdrawals); chain data: False
+cells tried: 350 (88 subsets x 1 clocks x 4 holds), each with at least 80 alerts
+
+=== Best-of-family check (day-shift placebo, discovery period)
+all cells: best observed t +3.67 (placebo best-of-family: median +2.66, 95th pct +3.60; share of shifts at least as high 0.03)
+all cells: worst observed t -3.19 (placebo worst-of-family: median -2.79, 5th pct -3.71; share of shifts at least as low 0.16)
+all cells: best observed mean +16.6 bps (placebo best-of-family mean: median +23.4, 95th pct +43.1)
+
+=== Top 25 by t (copy direction)
+cell                                                                                         clock      hold     n    mean     net      t    2023    2024
+deposits (short) | not a repeated lot                                                        alert        5m  1094   +2.71  -11.29  +3.67   +1.21   +4.10
+deposits (short) | all                                                                       alert        5m  1194   +3.36  -10.64  +3.49   +1.05   +5.36
+deposits (short) | counterparty: unknown wallet                                              alert        5m  1174   +3.41  -10.59  +3.48   +1.02   +5.48
+deposits (short) | venue: not coinbase institutional                                         alert        5m   998   +3.31  -10.69  +3.00   +1.05   +6.14
+deposits (short) | hours: 13-21 UTC                                                          alert        5m   642   +4.58   -9.42  +2.90   +1.96   +6.23
+both sides | venue: coinbase institutional                                                   alert       15m   396   +4.78   -9.22  +2.68    +nan   +4.78
+deposits (short) | market moved against in the last hour (20 bps)                            alert        5m   390   +3.19  -10.81  +2.67   +2.78   +3.48
+deposits (short) | size: top third (90-day rank)                                             alert        5m   642   +2.03  -11.97  +2.65   +1.32   +2.66
+deposits (short) | counterparty: unknown wallet                                              alert       15m  1174   +3.88  -10.12  +2.62   +0.26   +7.01
+deposits (short) | all                                                                       alert       15m  1194   +3.71  -10.29  +2.54   +0.21   +6.74
+both sides | hour's net flow agrees, 500M or more                                            alert       15m    80   +9.60   -4.40  +2.49   +8.76   +9.66
+deposits (short) | market moved the copy way in the last hour (20 bps)                       alert        5m   336   +5.48   -8.52  +2.48   +0.25   +8.24
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert        5m    92  +15.85   +1.85  +2.47   +8.34  +17.08
+deposits (short) | market moved against in the last hour (20 bps)                            alert       60m   390  +10.55   -3.45  +2.42  +16.40   +6.53
+both sides | hour's net flow agrees, 200M or more                                            alert       15m   429   +4.23   -9.77  +2.38   +6.08   +4.07
+deposits (short) | size: top tenth                                                           alert        5m   265   +3.06  -10.94  +2.35   +3.05   +3.06
+deposits (short) | busy hour (top third of activity)                                         alert        5m   420   +5.11   -8.89  +2.31   +0.85   +6.54
+deposits (short) | not a repeated lot                                                        alert       15m  1094   +2.98  -11.02  +2.31   +0.43   +5.34
+both sides | hours: 13-21 UTC                                                                alert       15m  1211   +3.09  -10.91  +2.28   +0.51   +4.23
+deposits (short) | busy hour (top third of activity)                                         alert       15m   420   +7.50   -6.50  +2.27   -0.62  +10.25
+deposits (short) | hour's net flow agrees, 200M or more                                      alert       15m   263   +5.77   -8.23  +2.23   +5.14   +5.83
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert       15m    92  +14.05   +0.05  +2.23   +3.26  +15.82
+deposits (short) | not a repeated lot                                                        alert       60m  1094   +5.21   -8.79  +2.21   +6.24   +4.25
+both sides | all                                                                             alert        5m  2420   +1.14  -12.86  +2.20   +0.21   +1.67
+both sides | counterparty: unknown wallet                                                    alert        5m  2395   +1.15  -12.85  +2.20   +0.18   +1.71
+
+=== Top 25 by mean gross return (bps)
+cell                                                                                         clock      hold     n    mean     net      t    2023    2024
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert      240m    92  +16.60   +2.60  +0.47  +24.84  +15.25
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert        5m    92  +15.85   +1.85  +2.47   +8.34  +17.08
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert       15m    92  +14.05   +0.05  +2.23   +3.26  +15.82
+deposits (short) | hours: 21-24 UTC                                                          alert      240m   185  +13.88   -0.12  +1.64  +13.69  +14.13
+deposits (short) | repeated lot                                                              alert       15m   100  +11.74   -2.26  +1.52   -3.93  +17.83
+deposits (short) | venue: coinbase institutional                                             alert       60m   196  +10.75   -3.25  +1.48    +nan  +10.75
+deposits (short) | market moved against in the last hour (20 bps)                            alert       60m   390  +10.55   -3.45  +2.42  +16.40   +6.53
+deposits (short) | repeated lot                                                              alert        5m   100  +10.40   -3.60  +2.02   -2.03  +15.24
+deposits (short) | market moved against in the last hour (20 bps)                            alert      240m   390  +10.15   -3.85  +1.08  +13.54   +7.82
+withdrawals (long) | size: top tenth                                                         alert      240m   121   +9.89   -4.11  +0.70   +0.62  +14.82
+deposits (short) | busy hour (top third of activity)                                         alert       60m   420   +9.87   -4.13  +1.60  +19.43   +6.64
+both sides | hour's net flow agrees, 500M or more                                            alert       15m    80   +9.60   -4.40  +2.49   +8.76   +9.66
+withdrawals (long) | size: 200M USD or more                                                  alert      240m   109   +9.11   -4.89  +0.64   +6.61   +9.41
+deposits (short) | calm hour (bottom third)                                                  alert      240m   404   +9.08   -4.92  +1.97   +9.00   +9.29
+deposits (short) | size: top tenth                                                           alert       60m   265   +9.01   -4.99  +1.79  +10.76   +7.96
+deposits (short) | weekend                                                                   alert      240m    94   +8.63   -5.37  +1.11  +16.21   -6.07
+withdrawals (long) | size: 200M USD or more                                                  alert       60m   109   +8.50   -5.50  +1.15  +23.09   +6.69
+both sides | size: top tenth                                                                 alert       60m   386   +8.33   -5.67  +2.15   +9.48   +7.67
+both sides | size: 200M USD or more                                                          alert       60m   276   +8.33   -5.67  +1.70  +13.60   +7.87
+deposits (short) | size: 200M USD or more                                                    alert       60m   167   +8.22   -5.78  +1.23   +2.21   +8.60
+both sides | market moved against in the last hour (20 bps)                                  alert      240m   735   +8.10   -5.90  +1.47  +16.51   +4.10
+deposits (short) | market moved the copy way in the last hour (20 bps)                       alert       15m   336   +8.06   -5.94  +1.92   +0.06  +12.28
+deposits (short) | hour's net flow agrees, 200M or more                                      alert      240m   263   +8.02   -5.98  +0.57  +25.01   +6.47
+deposits (short) | busy hour (top third of activity)                                         alert       15m   420   +7.50   -6.50  +2.27   -0.62  +10.25
+both sides | size: 200M USD or more                                                          alert      240m   276   +7.47   -6.53  +1.00   +1.63   +7.98
+
+=== Bottom 15 by t (fade direction)
+cell                                                                                         clock      hold     n    mean     net      t    2023    2024
+withdrawals (long) | venue: retail spot exchanges                                            alert        5m   496   -2.26  -16.26  -3.19   -1.87   -2.46
+withdrawals (long) | hours: 00-07 UTC                                                        alert       60m   217   -9.86  -23.86  -2.48   -7.01  -11.40
+withdrawals (long) | venue: retail spot exchanges                                            alert       60m   495   -8.37  -22.37  -2.38   -2.37  -11.42
+withdrawals (long) | counterparty: unknown wallet                                            alert       60m  1220   -6.33  -20.33  -2.38   -0.86   -8.29
+withdrawals (long) | venue: not coinbase institutional                                       alert       60m  1025   -6.95  -20.95  -2.38   -1.10   -9.66
+withdrawals (long) | all                                                                     alert       60m  1225   -6.27  -20.27  -2.36   -1.10   -8.13
+withdrawals (long) | first after 1 quiet hour                                                alert        5m   618   -1.39  -15.39  -2.36   -2.70   -0.68
+withdrawals (long) | busy hour (top third of activity)                                       alert       60m   387  -15.61  -29.61  -2.32   +7.05  -19.28
+withdrawals (long) | venue: kraken                                                           alert       15m   196   -6.14  -20.14  -2.30   +3.79   -8.22
+both sides | burst: 3 or more alerts in the last hour                                        alert       60m   293  -11.59  -25.59  -2.26  +10.97  -14.46
+withdrawals (long) | first after 1 quiet hour                                                alert       60m   617   -5.63  -19.63  -2.24   -4.48   -6.26
+withdrawals (long) | not a repeated lot                                                      alert       60m  1058   -6.23  -20.23  -2.23   -1.70   -8.00
+withdrawals (long) | first after 6 quiet hours                                               alert        5m   303   -1.59  -15.59  -2.04   -2.03   -1.29
+withdrawals (long) | market moved the copy way in the last hour (20 bps)                     alert       60m   375  -10.62  -24.62  -2.03   -6.83  -11.69
+withdrawals (long) | venue: kraken                                                           alert      240m   196  -20.60  -34.60  -1.97  -13.73  -22.04
+
+cells whose gross mean beats the 14 bps cost: 3 of 350; of those with t >= 2.5 and the same sign in 2023 and 2024: 0
+
+=== Cells with a gross mean above the cost, by t
+cell                                                                                         clock      hold     n    mean     net      t    2023    2024
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert        5m    92  +15.85   +1.85  +2.47   +8.34  +17.08
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert       15m    92  +14.05   +0.05  +2.23   +3.26  +15.82
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert      240m    92  +16.60   +2.60  +0.47  +24.84  +15.25
+
+=== Every atom, deposits (short), alert clock, 15 and 60 minutes
+cell                                                                                         clock      hold     n    mean     net      t    2023    2024
+deposits (short) | all                                                                       alert       15m  1194   +3.71  -10.29  +2.54   +0.21   +6.74
+deposits (short) | all                                                                       alert       60m  1194   +4.66   -9.34  +1.85   +5.63   +3.81
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert       15m    92  +14.05   +0.05  +2.23   +3.26  +15.82
+deposits (short) | burst: 3 or more alerts in the last hour                                  alert       60m    92   -4.29  -18.29  -0.48   +1.38   -5.23
+deposits (short) | busy hour (top third of activity)                                         alert       15m   420   +7.50   -6.50  +2.27   -0.62  +10.25
+deposits (short) | busy hour (top third of activity)                                         alert       60m   420   +9.87   -4.13  +1.60  +19.43   +6.64
+deposits (short) | calm hour (bottom third)                                                  alert       15m   404   +1.23  -12.77  +1.02   -0.17   +5.16
+deposits (short) | calm hour (bottom third)                                                  alert       60m   404   +3.90  -10.10  +1.83   +2.95   +6.57
+deposits (short) | counterparty: unknown wallet                                              alert       15m  1174   +3.88  -10.12  +2.62   +0.26   +7.01
+deposits (short) | counterparty: unknown wallet                                              alert       60m  1174   +4.82   -9.18  +1.91   +5.92   +3.88
+deposits (short) | first after 1 quiet hour                                                  alert       15m   856   +0.92  -13.08  +0.78   +0.04   +1.93
+deposits (short) | first after 1 quiet hour                                                  alert       60m   856   +4.34   -9.66  +2.00   +4.16   +4.54
+deposits (short) | first after 6 quiet hours                                                 alert       15m   412   +0.64  -13.36  +0.48   -0.52   +2.25
+deposits (short) | first after 6 quiet hours                                                 alert       60m   412   +4.72   -9.28  +1.60   +3.70   +6.14
+deposits (short) | hour's net flow agrees, 200M or more                                      alert       15m   263   +5.77   -8.23  +2.23   +5.14   +5.83
+deposits (short) | hour's net flow agrees, 200M or more                                      alert       60m   263   +6.28   -7.72  +1.05  +14.68   +5.52
+deposits (short) | hours: 00-07 UTC                                                          alert       15m   174   +2.21  -11.79  +1.06   -2.08   +8.15
+deposits (short) | hours: 00-07 UTC                                                          alert       60m   174   +1.82  -12.18  +0.68   -1.39   +6.26
+deposits (short) | hours: 07-13 UTC                                                          alert       15m   193   +0.31  -13.69  +0.17   -1.64   +2.41
+deposits (short) | hours: 07-13 UTC                                                          alert       60m   193   +2.77  -11.23  +0.65   +1.02   +4.65
+deposits (short) | hours: 13-21 UTC                                                          alert       15m   642   +5.24   -8.76  +2.19   +1.72   +7.48
+deposits (short) | hours: 13-21 UTC                                                          alert       60m   642   +5.54   -8.46  +1.27  +10.84   +2.18
+deposits (short) | hours: 21-24 UTC                                                          alert       15m   185   +3.35  -10.65  +1.53   +0.59   +6.89
+deposits (short) | hours: 21-24 UTC                                                          alert       60m   185   +6.22   -7.78  +1.32   +4.43   +8.51
+deposits (short) | market flat in the last hour                                              alert       15m   468   +1.30  -12.70  +0.95   -0.46   +3.90
+deposits (short) | market flat in the last hour                                              alert       60m   468   -0.71  -14.71  -0.27   +1.01   -3.23
+deposits (short) | market moved against in the last hour (20 bps)                            alert       15m   390   +2.85  -11.15  +1.53   +1.49   +3.79
+deposits (short) | market moved against in the last hour (20 bps)                            alert       60m   390  +10.55   -3.45  +2.42  +16.40   +6.53
+deposits (short) | market moved the copy way in the last hour (20 bps)                       alert       15m   336   +8.06   -5.94  +1.92   +0.06  +12.28
+deposits (short) | market moved the copy way in the last hour (20 bps)                       alert       60m   336   +5.28   -8.72  +1.00   +2.01   +7.00
+deposits (short) | not a repeated lot                                                        alert       15m  1094   +2.98  -11.02  +2.31   +0.43   +5.34
+deposits (short) | not a repeated lot                                                        alert       60m  1094   +5.21   -8.79  +2.21   +6.24   +4.25
+deposits (short) | repeated lot                                                              alert       15m   100  +11.74   -2.26  +1.52   -3.93  +17.83
+deposits (short) | repeated lot                                                              alert       60m   100   -1.38  -15.38  -0.15   -5.65   +0.28
+deposits (short) | size: 200M USD or more                                                    alert       15m   167   +5.18   -8.82  +1.68   +5.74   +5.15
+deposits (short) | size: 200M USD or more                                                    alert       60m   167   +8.22   -5.78  +1.23   +2.21   +8.60
+deposits (short) | size: bottom third                                                        alert       15m   249   +3.52  -10.48  +1.13   -3.13  +11.38
+deposits (short) | size: bottom third                                                        alert       60m   249   +3.00  -11.00  +0.77   +4.80   +0.87
+deposits (short) | size: top tenth                                                           alert       15m   265   +4.49   -9.51  +1.91   +1.55   +6.25
+deposits (short) | size: top tenth                                                           alert       60m   265   +9.01   -4.99  +1.79  +10.76   +7.96
+deposits (short) | size: top third (90-day rank)                                             alert       15m   642   +2.69  -11.31  +1.83   +0.82   +4.35
+deposits (short) | size: top third (90-day rank)                                             alert       60m   642   +4.78   -9.22  +1.59   +3.30   +6.09
+deposits (short) | venue: binance                                                            alert       15m   195   -1.16  -15.16  -0.65   -0.38   -1.99
+deposits (short) | venue: binance                                                            alert       60m   195   -0.88  -14.88  -0.23   +4.36   -6.40
+deposits (short) | venue: coinbase                                                           alert       15m   614   +4.36   -9.64  +2.02   +0.80   +9.79
+deposits (short) | venue: coinbase                                                           alert       60m   614   +3.59  -10.41  +1.08   +5.98   -0.08
+deposits (short) | venue: coinbase institutional                                             alert       15m   196   +6.69   -7.31  +1.87    +nan   +6.69
+deposits (short) | venue: coinbase institutional                                             alert       60m   196  +10.75   -3.25  +1.48    +nan  +10.75
+deposits (short) | venue: not coinbase institutional                                         alert       15m   998   +3.13  -10.87  +2.01   +0.21   +6.77
+deposits (short) | venue: not coinbase institutional                                         alert       60m   998   +3.46  -10.54  +1.37   +5.63   +0.74
+deposits (short) | venue: retail spot exchanges                                              alert       15m   331   +0.22  -13.78  +0.13   -1.35   +1.80
+deposits (short) | venue: retail spot exchanges                                              alert       60m   331   +3.72  -10.28  +1.00   +3.58   +3.86
+deposits (short) | weekend                                                                   alert       15m    94   -0.97  -14.97  -0.57   -1.78   +0.59
+deposits (short) | weekend                                                                   alert       60m    94   +1.66  -12.34  +0.33   +4.79   -4.40
+
+=== Every atom, withdrawals (long), alert clock, 15 and 60 minutes
+cell                                                                                         clock      hold     n    mean     net      t    2023    2024
+withdrawals (long) | all                                                                     alert       15m  1226   -0.69  -14.69  -0.58   -1.46   -0.41
+withdrawals (long) | all                                                                     alert       60m  1225   -6.27  -20.27  -2.36   -1.10   -8.13
+withdrawals (long) | burst: 3 or more alerts in the last hour                                alert       15m   201   -5.75  -19.75  -1.27   +2.07   -6.61
+withdrawals (long) | burst: 3 or more alerts in the last hour                                alert       60m   201  -14.93  -28.93  -1.63  +17.21  -18.49
+withdrawals (long) | busy hour (top third of activity)                                       alert       15m   387   -1.82  -15.82  -0.59   -2.33   -1.74
+withdrawals (long) | busy hour (top third of activity)                                       alert       60m   387  -15.61  -29.61  -2.32   +7.05  -19.28
+withdrawals (long) | calm hour (bottom third)                                                alert       15m   403   -0.10  -14.10  -0.11   -1.02   +0.54
+withdrawals (long) | calm hour (bottom third)                                                alert       60m   403   -1.66  -15.66  -0.74   -2.40   -1.14
+withdrawals (long) | counterparty: new wallet                                                alert       15m   258   +1.45  -12.55  +0.73   -1.32   +2.11
+withdrawals (long) | counterparty: new wallet                                                alert       60m   257   -7.46  -21.46  -1.78   -6.80   -7.62
+withdrawals (long) | counterparty: unknown wallet                                            alert       15m  1221   -0.70  -14.70  -0.59   -1.46   -0.42
+withdrawals (long) | counterparty: unknown wallet                                            alert       60m  1220   -6.33  -20.33  -2.38   -0.86   -8.29
+withdrawals (long) | first after 1 quiet hour                                                alert       15m   618   -0.30  -14.30  -0.25   -3.22   +1.27
+withdrawals (long) | first after 1 quiet hour                                                alert       60m   617   -5.63  -19.63  -2.24   -4.48   -6.26
+withdrawals (long) | first after 6 quiet hours                                               alert       15m   303   -0.44  -14.44  -0.26   -1.86   +0.53
+withdrawals (long) | first after 6 quiet hours                                               alert       60m   302   -3.34  -17.34  -1.13   -3.43   -3.28
+withdrawals (long) | hour's net flow agrees, 200M or more                                    alert       15m   166   +1.79  -12.21  +0.66   +7.66   +1.29
+withdrawals (long) | hour's net flow agrees, 200M or more                                    alert       60m   165   +0.36  -13.64  +0.05  +24.69   -1.72
+withdrawals (long) | hour's net flow disagrees                                               alert       15m   308   -2.80  -16.80  -0.91   +0.13   -3.56
+withdrawals (long) | hour's net flow disagrees                                               alert       60m   308  -11.57  -25.57  -1.73   -2.13  -14.00
+withdrawals (long) | hours: 00-07 UTC                                                        alert       15m   217   -3.33  -17.33  -1.96   -3.56   -3.20
+withdrawals (long) | hours: 00-07 UTC                                                        alert       60m   217   -9.86  -23.86  -2.48   -7.01  -11.40
+withdrawals (long) | hours: 07-13 UTC                                                        alert       15m   212   +0.68  -13.32  +0.49   +0.57   +0.73
+withdrawals (long) | hours: 07-13 UTC                                                        alert       60m   212   -5.04  -19.04  -1.30   -3.24   -5.80
+withdrawals (long) | hours: 13-21 UTC                                                        alert       15m   569   +0.66  -13.34  +0.32   -1.95   +1.38
+withdrawals (long) | hours: 13-21 UTC                                                        alert       60m   569   -5.61  -19.61  -1.23   +1.57   -7.57
+withdrawals (long) | hours: 21-24 UTC                                                        alert       15m   228   -2.83  -16.83  -0.93   -0.04   -3.89
+withdrawals (long) | hours: 21-24 UTC                                                        alert       60m   227   -5.65  -19.65  -1.09   +2.98   -8.97
+withdrawals (long) | market flat in the last hour                                            alert       15m   506   -1.50  -15.50  -1.30   -4.04   -0.29
+withdrawals (long) | market flat in the last hour                                            alert       60m   505   -4.21  -18.21  -1.69   -3.04   -4.76
+withdrawals (long) | market moved against in the last hour (20 bps)                          alert       15m   345   +0.74  -13.26  +0.29   +0.94   +0.68
+withdrawals (long) | market moved against in the last hour (20 bps)                          alert       60m   345   -4.57  -18.57  -0.96   +9.03   -8.55
+withdrawals (long) | market moved the copy way in the last hour (20 bps)                     alert       15m   375   -0.91  -14.91  -0.46   +1.32   -1.55
+withdrawals (long) | market moved the copy way in the last hour (20 bps)                     alert       60m   375  -10.62  -24.62  -2.03   -6.83  -11.69
+withdrawals (long) | not a repeated lot                                                      alert       15m  1059   -0.64  -14.64  -0.51   -1.14   -0.44
+withdrawals (long) | not a repeated lot                                                      alert       60m  1058   -6.23  -20.23  -2.23   -1.70   -8.00
+withdrawals (long) | repeated lot                                                            alert       15m   167   -0.99  -14.99  -0.45   -5.14   -0.23
+withdrawals (long) | repeated lot                                                            alert       60m   167   -6.56  -20.56  -1.36   +5.76   -8.83
+withdrawals (long) | size: 200M USD or more                                                  alert       15m   110   +1.92  -12.08  +0.57   +7.20   +1.28
+withdrawals (long) | size: 200M USD or more                                                  alert       60m   109   +8.50   -5.50  +1.15  +23.09   +6.69
+withdrawals (long) | size: bottom third                                                      alert       15m   349   -1.77  -15.77  -0.89   -0.69   -2.40
+withdrawals (long) | size: bottom third                                                      alert       60m   349   -5.82  -19.82  -1.63   -0.27   -9.08
+withdrawals (long) | size: top tenth                                                         alert       15m   122   +3.05  -10.95  +1.03   +3.87   +2.61
+withdrawals (long) | size: top tenth                                                         alert       60m   121   +6.86   -7.14  +1.13   +6.47   +7.07
+withdrawals (long) | size: top third (90-day rank)                                           alert       15m   314   -1.05  -15.05  -0.41   +1.49   -1.79
+withdrawals (long) | size: top third (90-day rank)                                           alert       60m   313   -4.42  -18.42  -0.90   +2.13   -6.34
+withdrawals (long) | venue: binance                                                          alert       15m   172   +1.02  -12.98  +0.47   -0.96   +2.48
+withdrawals (long) | venue: binance                                                          alert       60m   172   -5.95  -19.95  -1.08   -4.64   -6.91
+withdrawals (long) | venue: coinbase                                                         alert       15m   437   +0.14  -13.86  +0.06   +0.36   +0.07
+withdrawals (long) | venue: coinbase                                                         alert       60m   437   -5.03  -19.03  -1.13   +1.20   -7.10
+withdrawals (long) | venue: coinbase institutional                                           alert       15m   200   +2.91  -11.09  +1.36    +nan   +2.91
+withdrawals (long) | venue: coinbase institutional                                           alert       60m   200   -2.78  -16.78  -0.53    +nan   -2.78
+withdrawals (long) | venue: kraken                                                           alert       15m   196   -6.14  -20.14  -2.30   +3.79   -8.22
+withdrawals (long) | venue: kraken                                                           alert       60m   196   -9.76  -23.76  -1.88   +5.21  -12.90
+withdrawals (long) | venue: not coinbase institutional                                       alert       15m  1026   -1.39  -15.39  -1.04   -1.46   -1.36
+withdrawals (long) | venue: not coinbase institutional                                       alert       60m  1025   -6.95  -20.95  -2.38   -1.10   -9.66
+withdrawals (long) | venue: retail spot exchanges                                            alert       15m   496   -2.74  -16.74  -1.87   -1.03   -3.62
+withdrawals (long) | venue: retail spot exchanges                                            alert       60m   495   -8.37  -22.37  -2.38   -2.37  -11.42
+withdrawals (long) | weekend                                                                 alert       15m   144   +1.63  -12.37  +1.25   -1.61   +2.79
+withdrawals (long) | weekend                                                                 alert       60m   144   -1.83  -15.83  -0.45   -8.50   +0.55
+
+=== Every atom, both sides, alert clock, 15 and 60 minutes
+cell                                                                                         clock      hold     n    mean     net      t    2023    2024
+both sides | all                                                                             alert       15m  2420   +1.48  -12.52  +1.97   -0.41   +2.56
+both sides | all                                                                             alert       60m  2419   -0.88  -14.88  -0.66   +3.15   -3.17
+both sides | burst: 3 or more alerts in the last hour                                        alert       15m   293   +0.47  -13.53  +0.17   +2.54   +0.21
+both sides | burst: 3 or more alerts in the last hour                                        alert       60m   293  -11.59  -25.59  -2.26  +10.97  -14.46
+both sides | busy hour (top third of activity)                                               alert       15m   807   +3.03  -10.97  +1.74   -1.20   +4.08
+both sides | busy hour (top third of activity)                                               alert       60m   807   -2.35  -16.35  -0.74  +15.25   -6.70
+both sides | calm hour (bottom third)                                                        alert       15m   807   +0.56  -13.44  +0.81   -0.47   +1.97
+both sides | calm hour (bottom third)                                                        alert       60m   807   +1.12  -12.88  +0.78   +1.04   +1.24
+both sides | counterparty: new wallet                                                        alert       15m   258   +1.45  -12.55  +0.73   -1.32   +2.11
+both sides | counterparty: new wallet                                                        alert       60m   257   -7.46  -21.46  -1.78   -6.80   -7.62
+both sides | counterparty: unknown wallet                                                    alert       15m  2395   +1.55  -12.45  +2.03   -0.38   +2.64
+both sides | counterparty: unknown wallet                                                    alert       60m  2394   -0.86  -14.86  -0.64   +3.40   -3.28
+both sides | first after 1 quiet hour                                                        alert       15m  1474   +0.41  -13.59  +0.47   -1.01   +1.60
+both sides | first after 1 quiet hour                                                        alert       60m  1473   +0.16  -13.84  +0.10   +1.38   -0.86
+both sides | first after 6 quiet hours                                                       alert       15m   715   +0.18  -13.82  +0.17   -0.97   +1.37
+both sides | first after 6 quiet hours                                                       alert       60m   714   +1.31  -12.69  +0.63   +1.28   +1.33
+both sides | hour's net flow agrees, 200M or more                                            alert       15m   429   +4.23   -9.77  +2.38   +6.08   +4.07
+both sides | hour's net flow agrees, 200M or more                                            alert       60m   428   +4.00  -10.00  +0.94  +18.40   +2.72
+both sides | hour's net flow agrees, 500M or more                                            alert       15m    80   +9.60   -4.40  +2.49   +8.76   +9.66
+both sides | hour's net flow disagrees                                                       alert       15m   344   -1.23  -15.23  -0.58   +0.41   -1.64
+both sides | hour's net flow disagrees                                                       alert       60m   344  -11.21  -25.21  -1.93   -1.28  -13.70
+both sides | hours: 00-07 UTC                                                                alert       15m   391   -0.86  -14.86  -0.67   -2.71   +0.67
+both sides | hours: 00-07 UTC                                                                alert       60m   391   -4.67  -18.67  -1.90   -3.80   -5.38
+both sides | hours: 07-13 UTC                                                                alert       15m   405   +0.50  -13.50  +0.48   -0.78   +1.37
+both sides | hours: 07-13 UTC                                                                alert       60m   405   -1.32  -15.32  -0.51   -0.63   -1.78
+both sides | hours: 13-21 UTC                                                                alert       15m  1211   +3.09  -10.91  +2.28   +0.51   +4.23
+both sides | hours: 13-21 UTC                                                                alert       60m  1211   +0.30  -13.70  +0.14   +7.79   -3.01
+both sides | hours: 21-24 UTC                                                                alert       15m   413   -0.06  -14.06  -0.04   +0.35   -0.34
+both sides | hours: 21-24 UTC                                                                alert       60m   412   -0.32  -14.32  -0.10   +3.88   -3.19
+both sides | market flat in the last hour                                                    alert       15m   974   -0.15  -14.15  -0.18   -1.78   +1.20
+both sides | market flat in the last hour                                                    alert       60m   973   -2.52  -16.52  -1.67   -0.49   -4.22
+both sides | market moved against in the last hour (20 bps)                                  alert       15m   735   +1.86  -12.14  +1.20   +1.31   +2.12
+both sides | market moved against in the last hour (20 bps)                                  alert       60m   735   +3.45  -10.55  +1.15  +13.97   -1.55
+both sides | market moved the copy way in the last hour (20 bps)                             alert       15m   711   +3.33  -10.67  +1.72   +0.59   +4.39
+both sides | market moved the copy way in the last hour (20 bps)                             alert       60m   711   -3.11  -17.11  -0.98   -1.68   -3.66
+both sides | not a repeated lot                                                              alert       15m  2153   +1.20  -12.80  +1.65   -0.14   +2.03
+both sides | not a repeated lot                                                              alert       60m  2152   -0.41  -14.41  -0.32   +3.36   -2.76
+both sides | repeated lot                                                                    alert       15m   267   +3.78  -10.22  +1.23   -4.52   +5.88
+both sides | repeated lot                                                                    alert       60m   267   -4.62  -18.62  -1.00   -0.15   -5.75
+both sides | size: 200M USD or more                                                          alert       15m   277   +3.89  -10.11  +1.61   +6.54   +3.66
+both sides | size: 200M USD or more                                                          alert       60m   276   +8.33   -5.67  +1.70  +13.60   +7.87
+both sides | size: bottom third                                                              alert       15m   598   +0.43  -13.57  +0.27   -1.94   +2.30
+both sides | size: bottom third                                                              alert       60m   598   -2.15  -16.15  -0.84   +2.32   -5.68
+both sides | size: top tenth                                                                 alert       15m   387   +4.04   -9.96  +2.11   +2.24   +5.07
+both sides | size: top tenth                                                                 alert       60m   386   +8.33   -5.67  +2.15   +9.48   +7.67
+both sides | size: top third (90-day rank)                                                   alert       15m   956   +1.46  -12.54  +1.14   +0.95   +1.79
+both sides | size: top third (90-day rank)                                                   alert       60m   955   +1.77  -12.23  +0.88   +3.07   +0.93
+both sides | venue: binance                                                                  alert       15m   367   -0.14  -14.14  -0.10   -0.63   +0.29
+both sides | venue: binance                                                                  alert       60m   367   -3.26  -17.26  -0.99   +0.56   -6.66
+both sides | venue: coinbase                                                                 alert       15m  1051   +2.61  -11.39  +1.97   +0.70   +4.21
+both sides | venue: coinbase                                                                 alert       60m  1051   +0.00  -14.00  +0.00   +4.90   -4.11
+both sides | venue: coinbase institutional                                                   alert       15m   396   +4.78   -9.22  +2.68    +nan   +4.78
+both sides | venue: coinbase institutional                                                   alert       60m   396   +3.91  -10.09  +1.03    +nan   +3.91
+both sides | venue: kraken                                                                   alert       15m   233   -3.59  -17.59  -1.27   +4.01   -5.17
+both sides | venue: kraken                                                                   alert       60m   233   -4.26  -18.26  -0.85   +3.42   -5.85
+both sides | venue: not coinbase institutional                                               alert       15m  2024   +0.84  -13.16  +1.03   -0.41   +1.79
+both sides | venue: not coinbase institutional                                               alert       60m  2023   -1.82  -15.82  -1.21   +3.15   -5.62
+both sides | venue: retail spot exchanges                                                    alert       15m   827   -1.56  -15.56  -1.40   -1.19   -1.81
+both sides | venue: retail spot exchanges                                                    alert       60m   826   -3.52  -17.52  -1.42   +0.60   -6.31
+both sides | weekend                                                                         alert       15m   238   +0.60  -13.40  +0.57   -1.72   +2.28
+both sides | weekend                                                                         alert       60m   238   -0.45  -14.45  -0.16   -0.26   -0.59
