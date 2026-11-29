@@ -1,0 +1,35 @@
+=== EVALUATION, 2025-01-01 to the end of the price data: 696 days. Holding Bitcoin throughout: -44.6% (log), -6.40 bps a day, Sharpe -0.54
+
+S1 stablecoin alert in the top 10% by size -> long 24h
+   in the market 0.17 of the time, 102 round trips
+   net -6.04 bps a day (t -1.60), Sharpe -1.16, total -42.0% against -44.6% for holding; max drawdown 63.5%
+   alpha -4.65 bps a day (t -1.40), beta 0.22
+   placebo: share of day shifts with net at least as high 0.463, with alpha at least as high 0.554 (shifted rules average -6.81 bps a day, sd 4.06; best shifted Sharpe +0.51)
+   by year: 2025: net -1.84, Sharpe -0.36, alpha -1.45, holding -1.79; 2026: net -10.67, Sharpe -2.04, alpha -8.17, holding -11.49
+   GRADE: FAIL
+
+S2 stablecoin alert in the top 25% by size -> long 24h
+   in the market 0.39 of the time, 171 round trips
+   net -11.93 bps a day (t -2.11), Sharpe -1.53, total -83.0% against -44.6% for holding; max drawdown 90.4%
+   alpha -9.13 bps a day (t -2.23), beta 0.44
+   placebo: share of day shifts with net at least as high 0.744, with alpha at least as high 0.843 (shifted rules average -9.08 bps a day, sd 3.93; best shifted Sharpe +0.17)
+   by year: 2025: net -11.95, Sharpe -1.68, alpha -11.26, holding -1.79; 2026: net -11.90, Sharpe -1.40, alpha -6.33, holding -11.49
+   GRADE: FAIL
+
+B1 real deposit in the top 10% by size -> short 60 min
+   55 trades on 50 days; gross +5.47 bps a trade (t +0.71), net of 14 bps -8.53 (t -1.10); wins 51%
+   placebo: share of day shifts with a gross mean at least as high 0.231 (shifted mean -0.06, sd 7.63)
+   by year: 2025: n 25, gross +8.60; 2026: n 30, gross +2.86
+   GRADE: FAIL
+
+B2 real deposit after Bitcoin rose 20 bps in the hour -> short 60 min
+   314 trades on 208 days; gross -0.68 bps a trade (t -0.16), net of 14 bps -14.68 (t -3.58); wins 49%
+   placebo: share of day shifts with a gross mean at least as high 0.587 (shifted mean +0.04, sd 3.42)
+   by year: 2025: n 157, gross +3.01; 2026: n 157, gross -4.37
+   GRADE: FAIL
+
+B3 deposit of coins unmoved for 155 days or more -> short 5 min
+   73 trades on 54 days; gross -1.29 bps a trade (t -0.64), net of 14 bps -15.29 (t -6.32); wins 42%
+   placebo: share of day shifts with a gross mean at least as high 0.826 (shifted mean +0.22, sd 1.88)
+   by year: 2025: n 23, gross +0.37; 2026: n 50, gross -2.06
+   GRADE: FAIL
