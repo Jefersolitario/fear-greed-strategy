@@ -48,6 +48,8 @@ def check_parsers():
         "999 $BTC (80,337,663 USD) transferred from unknown wallet to #Binance Details": ("BTC", "to_exchange", -1),
         "928 $BTC (75,436,661 USD) transferred from #OKEX to unknown wallet": ("BTC", "from_exchange", 1),
         "0.5 #BTC (10,000 USD) transferred from Mt. Gox to #Kraken": ("BTC", "to_exchange", -1),
+        "20,000,000 #USDT (20,000,000 USD) transferred from #Binance to #CryptoCom": ("USDT", "inter_exchange", 0),
+        "700 #BTC (20,000,000 USD) transferred from #GateIO to unknown wallet": ("BTC", "from_exchange", 1),
         "2,000 #BTC (120,000,000 USD) transferred from US Government to unknown wallet": ("BTC", "unlabelled", 0),
     }
     for text, want in cases.items():

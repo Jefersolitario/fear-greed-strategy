@@ -1,1 +1,1 @@
-probe   # run 1: endpoint probe only
+alerts,prices,blocks   # run 2: alert history since 2023, prices, block-time sample

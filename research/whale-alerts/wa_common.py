@@ -65,11 +65,19 @@ def norm_entity(name: str) -> str:
     return re.sub(r"\s+", " ", name.replace("#", " ")).strip().lower()
 
 
+def entity_key(name: str) -> str:
+    """Letters and digits only, so that '#CryptoCom' and 'Crypto.com' are the same name."""
+    return re.sub(r"[^a-z0-9]", "", norm_entity(name))
+
+
+EXCHANGE_KEYS = frozenset(re.sub(r"[^a-z0-9]", "", e) for e in EXCHANGES)
+
+
 def entity_kind(name: str) -> str:
     n = norm_entity(name)
     if n.startswith("unknown") or n.startswith("multiple"):
         return "unknown"
-    return "exchange" if n in EXCHANGES else "other"
+    return "exchange" if entity_key(name) in EXCHANGE_KEYS else "other"
 
 
 def alert_kind(src: str, dst: str) -> tuple[str, int]:
