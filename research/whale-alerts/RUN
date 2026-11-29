@@ -1,1 +1,1 @@
-ages   # run 4: block time of the transaction that created each alert's largest input (queued behind run 3)
+ages,allother   # run 4: age of the coins spent, and every non-transfer message (mints, burns, dormant wallets)

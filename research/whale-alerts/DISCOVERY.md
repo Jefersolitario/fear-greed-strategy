@@ -57,3 +57,16 @@ internal transfers removed.
 **Holds:** 5, 15, 60 and 240 minutes. **Cost:** 14 bps a round trip, as before. **Direction:** as before (to an
 exchange = short, from an exchange = long), unless a filter is found that reverses it in discovery, which is
 then locked as its own rule.
+
+## Added on 29 Nov 2026, during discovery, before any return was joined to these alerts
+
+**G. Stablecoin alerts as a signal for Bitcoin.** The channel history already holds 8,364 USDT and USDC transfer
+alerts and the mint and burn messages. Dollars arriving at an exchange are buying power, so the sign is the
+reverse of the Bitcoin one: stablecoins **to** an exchange = long Bitcoin, **from** an exchange = short;
+a mint = long, a burn = short. Same split in time, same holds, same cost. Nothing about these alerts has been
+computed in any period, so 2025-26 is clean for them.
+
+**First pass, alert-only features (2023-24, `out/d/discovery.txt` of commit 4cac786):** 350 cells. Best t +3.67
+against a best-of-family placebo 95th percentile of +3.60. Three cells have a gross mean above the 14 bps cost,
+none of them with t of 2.5 and the same sign in both years. The deposit effect is real in size of evidence and
+too small in size of return: +2.7 to +3.4 bps at 5 minutes.
