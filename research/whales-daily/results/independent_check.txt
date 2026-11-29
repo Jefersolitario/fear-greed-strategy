@@ -1,0 +1,7 @@
+OK   A:V ge10k d1 h30 (slope %, t, n) | recomputed [-0.6877, -2.6298, 1480.0] | pipeline [-0.6877, -2.6298, 1480.0]
+OK   A:L ge1k d7 h7 (slope %, t, n) | recomputed [-0.4743, -2.1485, 4918.0] | pipeline [-0.4743, -2.1485, 4918.0]
+OK   B spent365 h7 (slope %, t, n) | recomputed [1.0268, 4.0954, 5438.0] | pipeline [1.0268, 4.0954, 5438.0]
+OK   rule A:V band1k_10k H7 L/S (Sharpe, pnl, maxDD, days) | recomputed [0.8414, 1193.9311, -365.1594, 1505.0] | pipeline [0.8414, 1193.9311, -365.1594, 1505.0]
+OK   buy-and-hold V (Sharpe, ann %) | recomputed [0.536, 30.6818] | pipeline [0.536, 30.6818]
+OK   rule B flat 7 days after event (Sharpe, ann %, days) | recomputed [0.7598, 44.1783, 5442.0] | pipeline [0.7598, 44.1783, 5442.0]
+ALL OK

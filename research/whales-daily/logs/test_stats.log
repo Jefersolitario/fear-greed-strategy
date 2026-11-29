@@ -1,0 +1,13 @@
+unit checks ok
+n=1480 h= 1 null                        rejects at 5%: placebo   6.0%   Newey-West   6.0%
+n=1480 h= 1 planted 0.25% a day per sd  rejects at 5%: placebo  69.0%   Newey-West  71.5%
+n=1480 h= 7 null                        rejects at 5%: placebo   6.0%   Newey-West   8.0%
+n=1480 h= 7 planted 0.25% a day per sd  rejects at 5%: placebo  48.0%   Newey-West  55.5%
+n=1480 h=30 null                        rejects at 5%: placebo   3.5%   Newey-West   3.0%
+n=1480 h=30 planted 0.25% a day per sd  rejects at 5%: placebo  12.0%   Newey-West  15.5%
+n=4900 h= 1 null                        rejects at 5%: placebo   5.0%   Newey-West   5.0%
+n=4900 h= 1 planted 0.25% a day per sd  rejects at 5%: placebo 100.0%   Newey-West 100.0%
+n=4900 h= 7 null                        rejects at 5%: placebo   8.5%   Newey-West   9.5%
+n=4900 h= 7 planted 0.25% a day per sd  rejects at 5%: placebo  86.0%   Newey-West  89.0%
+n=4900 h=30 null                        rejects at 5%: placebo   6.0%   Newey-West   7.5%
+n=4900 h=30 planted 0.25% a day per sd  rejects at 5%: placebo  26.0%   Newey-West  27.5%

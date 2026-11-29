@@ -1,0 +1,19 @@
+alerts: 44 BTC alerts, 2026-10-22 15:00 .. 2026-10-26 18:45 UTC, 62522 BTC, 5.09 bn USD
+  to_exchange   17 alerts,  18891 BTC | venues: {'Binance': 3, 'Coinbase': 6, 'Coinbase Institutional': 8}
+  from_exchange 17 alerts,  15042 BTC | venues: {'Coinbase': 1, 'Coinbase Institutional': 14, 'OKEX': 2}
+  unlabelled    10 alerts,  28589 BTC | venues: {}
+fast moves (>= 0.4% within 60 s) in the window: 71 trigger seconds
+  episode 10-23 14:16:43 .. 14:17:31 UTC, largest 60-s move -0.56% at 14:17:11, price 81111 | BTC alerts within 60 min before: 0, after: 0
+  episode 10-24 14:29:36 .. 14:29:49 UTC, largest 60-s move +0.45% at 14:29:48, price 80356 | BTC alerts within 60 min before: 0, after: 0
+  episode 10-24 15:11:02 .. 15:16:44 UTC, largest 60-s move -0.48% at 15:16:24, price 79342 | BTC alerts within 60 min before: 0, after: 0
+  episode 10-25 23:27:48 .. 23:27:50 UTC, largest 60-s move -0.42% at 23:27:50, price 79880 | BTC alerts within 60 min before: 0, after: 0
+  episode 10-26 13:38:04 .. 13:38:45 UTC, largest 60-s move +0.43% at 13:38:43, price 80093 | BTC alerts within 60 min before: 0, after: 1
+       alert 10-26 14:38    923 BTC  to_exchange   unknown -> Coinbase Institutional  (+60 min from the move)
+within  5 min: alerts followed by a fast move: 0 of 44 | alerts preceded by one: 0 | share of random minutes followed by one: 0.5% (expected 0.2 alerts)
+within 15 min: alerts followed by a fast move: 0 of 44 | alerts preceded by one: 0 | share of random minutes followed by one: 1.2% (expected 0.5 alerts)
+within 60 min: alerts followed by a fast move: 0 of 44 | alerts preceded by one: 1 | share of random minutes followed by one: 4.3% (expected 1.9 alerts)
+crude drift from alert-stamped prices (each stamp is uncertain by 1 to 8 bps because amounts are rounded):
+  next stamp 30 to 90 min later: to_exchange n=12 mean -11 bps (sd 37) | from_exchange n=4 mean +5 bps (sd 36) | unlabelled n=7 mean +2 bps (sd 12)
+  next stamp 120 to 360 min later: to_exchange n=14 mean -24 bps (sd 29) | from_exchange n=16 mean -16 bps (sd 36) | unlabelled n=10 mean -18 bps (sd 25)
+stamped price path: first 81861 (2026-10-22 15:00), min 79818, max 81939, last 80301 (2026-10-26 18:45)
+daily closes 00:00 UTC next day: {'2026-10-21': 84039, '2026-10-22': 81335, '2026-10-23': 81102, '2026-10-24': 80812, '2026-10-25': 80049, '2026-10-26': 80029, '2026-10-27': 80811}

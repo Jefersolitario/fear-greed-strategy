@@ -1,0 +1,57 @@
+=== E1. Best-of-30 check for the portfolio rules (one common shift for every rule and asset; 2,000 shifts)
+best of 30: ('top100', 30, 'long_flat') Sharpe 1.060 -> share of shifts whose best-of-30 is at least as high: 0.125
+best of the 15 long/short: ('top100', 30, 'long_short') Sharpe 0.812 -> family p 0.285
+best of the 15 long/flat: Sharpe 1.060 -> family p 0.043
+placebo best-of-30 Sharpe: median 0.75, 90th pct 1.11, 95th pct 1.28
+=== E2. The best rule (100 richest addresses, hold 30 days), sample V: where the PnL comes from
+-- long_flat: total PnL 5837 USD on 4,000 notional, Sharpe 1.06, maxDD -928
+   2021-05..2023-05   PnL    2326 ( 39.8% of total)  Sharpe  0.96   buy-and-hold PnL   -1697
+   2023-06..2025-06   PnL    3512 ( 60.2% of total)  Sharpe  1.15   buy-and-hold PnL    5843
+   2021               PnL     510 (  8.7% of total)  Sharpe  0.66   buy-and-hold PnL    -454
+   2022               PnL    1294 ( 22.2% of total)  Sharpe  1.06   buy-and-hold PnL   -2868
+   2023               PnL    1067 ( 18.3% of total)  Sharpe  0.79   buy-and-hold PnL    3215
+   2024               PnL    1691 ( 29.0% of total)  Sharpe  1.32   buy-and-hold PnL    4632
+   2025               PnL    1277 ( 21.9% of total)  Sharpe  1.51   buy-and-hold PnL    -379
+   Nov-Dec 2024       PnL    1245 ( 21.3% of total)  Sharpe  3.51   buy-and-hold PnL    3752
+   without Nov-Dec 2024: Sharpe 0.90, PnL 4592
+   per asset: eth Sharpe 0.18 PnL 300, xrp Sharpe 0.69 PnL 1476, doge Sharpe 0.83 PnL 2022, ada Sharpe 0.81 PnL 2040
+   leave one out: no eth 1.15, no xrp 0.95, no doge 0.86, no ada 0.94
+   best 20 days carry 120% of the PnL; days in the market (any asset): 76%
+-- long_short: total PnL 4859 USD on 4,000 notional, Sharpe 0.81, maxDD -1981
+   2021-05..2023-05   PnL    2965 ( 61.0% of total)  Sharpe  1.06   buy-and-hold PnL   -1697
+   2023-06..2025-06   PnL    1894 ( 39.0% of total)  Sharpe  0.59   buy-and-hold PnL    5843
+   2021               PnL     682 ( 14.0% of total)  Sharpe  0.84   buy-and-hold PnL    -454
+   2022               PnL    2843 ( 58.5% of total)  Sharpe  1.95   buy-and-hold PnL   -2868
+   2023               PnL     -37 ( -0.8% of total)  Sharpe -0.03   buy-and-hold PnL    3215
+   2024               PnL    -859 (-17.7% of total)  Sharpe -0.54   buy-and-hold PnL    4632
+   2025               PnL    2230 ( 45.9% of total)  Sharpe  3.21   buy-and-hold PnL    -379
+   Nov-Dec 2024       PnL    -889 (-18.3% of total)  Sharpe -1.88   buy-and-hold PnL    3752
+   without Nov-Dec 2024: Sharpe 1.07, PnL 5748
+   per asset: eth Sharpe 0.04 PnL 103, xrp Sharpe 0.29 PnL 926, doge Sharpe 0.50 PnL 1529, ada Sharpe 0.77 PnL 2301
+   leave one out: no eth 0.89, no xrp 0.76, no doge 0.66, no ada 0.51
+   best 20 days carry 142% of the PnL; days in the market (any asset): 98%
+=== E3. The same rule before the checked window (last-file data; XRP, DOGE, ADA never revised; ETH restated, shown for completeness)
+   eth  2016-08-07 .. 2021-05-07 (1735 days): long_flat Sharpe  0.34 (placebo p 0.87, in market 25%); long_short Sharpe -0.50 (placebo p 0.76, in market 58%) | buy-and-hold Sharpe 1.66
+   xrp  2014-08-17 .. 2021-05-07 (2456 days): long_flat Sharpe  0.51 (placebo p 0.41, in market 16%); long_short Sharpe -0.34 (placebo p 0.28, in market 72%) | buy-and-hold Sharpe 1.20
+   doge 2014-12-17 .. 2021-05-07 (2334 days): long_flat Sharpe  0.84 (placebo p 0.68, in market 49%); long_short Sharpe  0.38 (placebo p 0.65, in market 66%) | buy-and-hold Sharpe 1.31
+   ada  2018-10-02 .. 2021-05-07 (949 days): long_flat Sharpe  0.14 (placebo p 0.89, in market 26%); long_short Sharpe -1.23 (placebo p 0.93, in market 73%) | buy-and-hold Sharpe 1.59
+=== E4. Event study, sample V: mean forward return (%) after big up-moves and big down-moves of the 100 richest, per asset
+shape: (12, 8)
+┌───────┬────────┬─────┬──────┬──────────┬────────┬────────────┬──────────┐
+│ asset ┆ cohort ┆ h   ┆ n_up ┆ after_up ┆ n_down ┆ after_down ┆ all_days │
+│ ---   ┆ ---    ┆ --- ┆ ---  ┆ ---      ┆ ---    ┆ ---        ┆ ---      │
+│ str   ┆ str    ┆ i64 ┆ i64  ┆ f64      ┆ i64    ┆ f64        ┆ f64      │
+╞═══════╪════════╪═════╪══════╪══════════╪════════╪════════════╪══════════╡
+│ eth   ┆ top100 ┆ 1   ┆ 36   ┆ 0.028    ┆ 43     ┆ -0.562     ┆ -0.025   │
+│ eth   ┆ top100 ┆ 7   ┆ 36   ┆ -0.543   ┆ 43     ┆ -2.398     ┆ -0.227   │
+│ eth   ┆ top100 ┆ 30  ┆ 36   ┆ -6.220   ┆ 43     ┆ -1.281     ┆ -0.206   │
+│ xrp   ┆ top100 ┆ 1   ┆ 29   ┆ -0.279   ┆ 43     ┆ -0.217     ┆ 0.020    │
+│ xrp   ┆ top100 ┆ 7   ┆ 29   ┆ 1.297    ┆ 43     ┆ -0.505     ┆ 0.174    │
+│ xrp   ┆ top100 ┆ 30  ┆ 29   ┆ 7.264    ┆ 43     ┆ 0.171      ┆ 1.503    │
+│ doge  ┆ top100 ┆ 1   ┆ 28   ┆ 1.270    ┆ 30     ┆ -0.427     ┆ -0.096   │
+│ doge  ┆ top100 ┆ 7   ┆ 28   ┆ 1.050    ┆ 30     ┆ 3.200      ┆ -0.556   │
+│ doge  ┆ top100 ┆ 30  ┆ 28   ┆ 3.757    ┆ 30     ┆ 5.431      ┆ -1.662   │
+│ ada   ┆ top100 ┆ 1   ┆ 41   ┆ 0.625    ┆ 28     ┆ 1.134      ┆ -0.070   │
+│ ada   ┆ top100 ┆ 7   ┆ 41   ┆ 1.897    ┆ 28     ┆ 1.635      ┆ -0.515   │
+│ ada   ┆ top100 ┆ 30  ┆ 41   ┆ 4.693    ┆ 28     ┆ 1.494      ┆ -1.992   │
+└───────┴────────┴─────┴──────┴──────────┴────────┴────────────┴──────────┘

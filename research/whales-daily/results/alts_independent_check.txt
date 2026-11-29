@@ -1,0 +1,7 @@
+OK   ETH point-in-time signal rebuilt from git objects on 9 dates x 3 cohorts x (rz_d1, rz_d7, event): mismatches 0
+OK   ADA p001 d1 h1, V (slope %, t, n) | recomputed [0.2375, 2.1171, 1443.0] | pipeline [0.2375, 2.1171, 1443.0]
+OK   XRP p1 d1 h30, V (slope %, t, n) | recomputed [-0.8956, -1.9483, 1456.0] | pipeline [-0.8956, -1.9483, 1456.0]
+OK   pooled p01 d1 h1 (mean t, t per asset) | recomputed [0.7678, 0.4027, 0.9562, 0.7823, 0.93] | pipeline [0.7678, 0.4027, 0.9562, 0.7823, 0.93]
+OK   portfolio top100 H30 long_flat (Sharpe, ann %, maxDD) | recomputed [1.0599, 35.3931, -927.9939] | pipeline [1.0599, 35.3931, -927.9939]
+OK   portfolio top100 H30 long_short (Sharpe, ann %, maxDD) | recomputed [0.8115, 29.4606, -1981.1882] | pipeline [0.8115, 29.4606, -1981.1882]
+ALL OK

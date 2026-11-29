@@ -1,0 +1,340 @@
+# Copying big whale moves (Bitcoin, then ETH, XRP, DOGE, ADA): literature and backtest
+
+**Status (29 Nov 2026, updated the same day with four more coins and with a review of the resolution):** study finished for Bitcoin and for ETH, XRP, DOGE and ADA. Verdict for both, for the slow version of the idea: **no edge, evidence grade: none.** No strategy was built and nothing was added to the dashboard. No independent reviewer has run on this study; the session that ran it recomputed key numbers with separate code (sections 9 and 12.6).
+
+**Scope correction (29 Nov 2026, after the owner's review; section 13).** "No edge" holds for the **slow** version only: daily balance changes, traded 24 to 48 hours after the transfer and held 1 to 30 days. The owner's point is that the market reacts within minutes. Daily data cannot test that, and the study's own numbers show the link between whale balance changes and price sits inside the same day and is gone by the time the rule trades. The fast version is **untested**, not rejected.
+
+**The idea tested.** When a big address (a whale, who may own several addresses) makes a big move, copy its direction. Bitcoin first (sections 1 to 11), then the other large coins the data allows (section 12).
+
+**Where the files are.** Scripts, pre-registration and results are in the research session's workspace (`/home/claude/research/whales/`). They are not in any repository yet; the session had no write access to GitHub.
+
+Research only. No orders, no keys.
+
+## 1. Verdict
+
+**Copying the direction of big-address moves did not make money on Bitcoin, in either sample, at 1, 7 or 30 days.**
+
+- In the window where every value can be checked against what was published at the time (2021-05 to 2025-06), 0 of 30 tests survive false-discovery control. Four are nominally significant where chance gives about two, and three of those four point the wrong way (whales accumulate, price falls).
+- In the long history (2012 to 2025-06), 0 of 30 tests are nominally significant.
+- The 15 copy rules, long/short after 10 bps a side: median Sharpe 0.09 in the checked window and -0.10 in the long history. The best one (Sharpe 0.84) has Sharpe -0.21 in the long history. The owner's target is a Sharpe of 1 or more.
+- "Dormant whales waking up means sell" is backwards in the data: old coins moving was followed by higher returns in 2012 to 2020 and by nothing since 2021. Getting out after such days lost to buy-and-hold.
+- **Four more coins, same answer (section 12).** On ETH, XRP, DOGE and ADA, 0 of 30 pooled tests are even nominally significant and 0 of 120 per-coin tests survive false-discovery control. The four-coin copy portfolio has a median Sharpe of 0.12 after costs. One long-only variant reaches 1.06, but random timing produces a best-of-30 that good 12.5% of the time, and the same rule shows no timing skill on the same coins before 2021 and loses on Bitcoin. BNB could not be tested: its whale columns are empty after April 2019.
+
+What this does and does not cover:
+- It covers the free, daily, **address-level** proxy: how much supply sits in addresses of at least 100, 1K or 10K BTC and in the 100 richest addresses.
+- It does **not** cover entity-level whales (addresses clustered into owners, exchanges removed), nor intraday reactions to individual transfers. Neither is reachable from this environment. The owner's point that one whale owns several addresses is exactly what this data cannot handle (section 6).
+- Power: the long history would have caught an effect worth a Sharpe of about 0.8 with 80% probability; the checked window only one worth about 1.5 (section 7). So an edge of the size the owner is looking for should have shown in the long history.
+
+## 2. What others have found
+
+Published work, summarised from abstracts and summaries; not re-checked.
+
+| Source | What it tested | Result |
+|---|---|---|
+| [Presto Research, Jan 2025](https://www.okx.com/en-us/learn/prestoresearch-datafocus01092025) | Large deposits to Binance (from 20M USD for BTC and ETH, 8M for SOL), 2021 to 2024, drawdown over the next 1 and 6 hours | R-squared 0.002 to 0.054 across 12 scenarios. Their conclusion: not usable as a trade signal. |
+| [QuantInsti project, 2026](https://blog.quantinsti.com/does-whale-activity-predict-bitcoin-a-pre-registered-machine-learning-test-epat-project/) | Pre-registered machine-learning test of next-day BTC direction with whale and on-chain features, Nov 2020 to May 2026, 0.15% a side | Not confirmed. Out-of-sample AUC 0.49 to 0.53; locked strategy Sharpe -1.37 on the test period. Its data is network-level, not wallet-labelled. |
+| [Philadelphia Fed WP 26-42, Sept 2026](https://www.philadelphiafed.org/the-economy/banking-and-financial-markets/how-do-large-sophisticated-cryptocurrency-trades-impact-broader-defi-market-dynamics) | Whale Alert signals matched to BTC and ETH transactions, Dec 2017 to Dec 2025 | Small wallets trade in the whale's direction within minutes, and BTC volatility rises for about 24 hours. The summary reports no return or profit for followers. |
+| [Sak, 2026](https://dergipark.org.tr/tr/download/article-file/5483714) | Days with net inflow above 50 BTC into the 100 largest non-custodial wallets, 2018 to Mar 2025 | Higher returns after such days (+0.79% at 7 days, +2.44% at 28); a long-only rule with Sharpe 0.56 to 0.60. Weakness: the wallets are picked from a snapshot taken at the end of the sample, and the effect is weaker in 2022 to 2025. |
+| Magner and Sanhueza, Finance Research Letters 2025 ([listed here](https://whale-alert.io/research.html)) | Whale Alert exchange transfers and the 15 largest coins | Spillover mainly 6 and 24 hours after a transfer. About co-movement, not about a tradeable direction. |
+| [Herremans and Low, 2022](https://arxiv.org/pdf/2211.08281) | Whale Alert tweets and exchange data | They help forecast volatility spikes, not direction. |
+| [BIS Working Paper 1049](https://www.bis.org/publ/work1049.pdf) | Holdings by size of holder around price falls | Holders of 1,000 BTC or more were selling while small holders bought before steep falls. A description after the fact, not a trading test. |
+
+Read together: large transfers are followed by more volatility and by small traders herding. The two tests with proper out-of-sample discipline find no directional edge. The one paper with a positive directional result chooses its whales with hindsight.
+
+The on-chain study of 22 Nov 2026 in this project already found nothing in exchange inflows and outflows once first-published values are used, and showed that today's flow history is rewritten.
+
+## 3. Data and audit
+
+| Item | Finding |
+|---|---|
+| Whale holdings | Coin Metrics community file `csv/btc.csv`, fork `wds33817/data`: supply in addresses of at least 100, 1K and 10K BTC, and in the 100 richest addresses. Daily, 2010 to 2025-06-18. Published from 2021-05-07; dropped from the free file after 2025-06. Licence CC BY-NC 4.0. |
+| Revisions | 1,482 committed versions compared cell by cell with the last one (7.8 million cells per column): **zero changes** in the four cohort columns, including the back-history to 2010. |
+| Publication delay | A day's values appeared a median 13.4 hours after the day ended, 99th percentile 41.8 hours. 1,480 of 1,505 days (98.3%) were public by the close of the next day. |
+| Old coins moving | Open Bitcoin Metrics, BTC spent after at least 365 days unspent, full-node derived, 2009 to 2026-11-24. 176 versions since 2026-05-15, zero changes. The newest row is a median 4.1 days behind the commit. Licence CC BY 4.0. |
+| Price | Coin Metrics daily close to 2026-05-23, then the closes stored in `Jefersolitario/fear-greed-strategy` (Binance, Coinbase) to 2026-11-28. |
+| Same files, exchange flows | 220 of 1,514 real-time days already revised by 2025-06. Not used. |
+| Not reachable | Transaction-level alerts (Whale Alert), entity-labelled balances (Glassnode, CryptoQuant, Arkham, Nansen), any exchange or node API. Only GitHub can be reached from this environment. |
+
+Because the cohort series are a deterministic function of the chain and were never revised, the long history is reproducible. It still cannot be checked against a file published before 2021, so by the rule of the on-chain study it is secondary.
+
+## 4. Method (fixed in `PREREG.md` before any return was computed)
+
+- **Cohorts (5):** at least 100 BTC, at least 1K, at least 10K, the 1K to 10K band, the 100 richest addresses.
+- **Signal:** change in the cohort's share of supply over 1 and 7 days, as a robust z-score (median and MAD of the previous 365 days, clipped at 4).
+- **Big move:** a 1-day change larger in size than 95% of the previous 365 days. Its sign is the direction. In 2021 to 2025 that means roughly 14,000 BTC or more in a day for the 1K cohort, about 18 events a year per cohort.
+- **Timing:** the state at the end of day D is traded at the close of D+1.
+- **Tests (30 per sample):** regression of the next 1, 7 and 30 days' return on the signal, Newey-West errors; the p-value that counts is a placebo (the signal shifted in time by at least 60 days, 2,000 times); Benjamini-Hochberg at 10% across the 30.
+- **Copy rules (15):** take the direction of the latest big move and hold 1, 7 or 30 days; long/short is primary, long/flat secondary; 10 bps a side, 1,000 USD constant notional; placebo by shifting the positions in time.
+- **Samples:** V = 2021-05-07 to 2025-06-18, published in real time (headline). L = 2012 to 2025-06-18 (secondary).
+- **Second family, old coins moving:** days when the BTC spent after at least a year unspent is in the top 5% of the previous year. Hypothesis: distribution, so be flat or short afterwards. 3 tests, 3 rules, 2012 to 2026-11.
+- **Grade rule:** "supported" needs a survivor in V with a positive slope, a profitable rule with placebo p below 0.05, and the same sign in L. "Lead" needs a survivor in L or in the second family with the same sign in the recent period and in two of three sub-periods.
+
+The placebo test was checked on simulated data before use: it rejects 3.5% to 8.5% of true nulls at a nominal 5% and finds a planted effect of 0.25% a day in 69% (V size) to 100% (L size) of runs.
+
+## 5. Results
+
+### 5.1 Regressions, family A (copy the balance changes)
+
+| | V, 2021-05 to 2025-06 | L, 2012 to 2025-06 |
+|---|---|---|
+| Daily observations | 1,480 | 4,918 |
+| Tests | 30 | 30 |
+| Placebo p below 0.05 | 4 (the placebo itself produces 1.9 with \|t\| above 1.96) | 0 |
+| ...of which in the copy direction | 1 | 0 |
+| Benjamini-Hochberg survivors | 0 (smallest q 0.15) | 0 (smallest q 0.86) |
+| Slopes in the copy direction | 16 of 30 | 11 of 30 |
+| Median t | +0.16 | -0.43 |
+
+The four nominal hits in V are one pattern seen four times, at 30 days:
+- addresses of at least 10K BTC growing was followed by lower returns (-0.69% per sd, t -2.63, p 0.005; 7-day change t -2.56), and the same for the 100 richest (t -2.17);
+- the 1K to 10K band growing was followed by higher returns (t +2.30, p 0.049). The band is the 1K cohort minus the 10K cohort, so this is the mirror of the first line: the two signals correlate -0.79, and 38 of 69 big moves of the 10K cohort are a big move of the band in the opposite direction on the same day.
+- It comes from 2021-05 to 2023-05 only (t -2.7 and -3.9 for the 10K cohort) and is absent in 2023-06 to 2025-06 (t -0.4, -0.2) and in the long history (t +0.1). Addresses of this size are mostly exchange and custodian cold wallets, so this is the "coins leaving exchanges" story for one cycle, and it says fade, not copy.
+
+With 7- and 30-day momentum as controls nothing changes (5 of 30 and 2 of 30 with \|t\| above 1.96); the signals are almost unrelated to past returns (median R-squared 1.5% in V, 0.1% in L).
+
+### 5.2 Copy rules, long/short, after costs (Sharpe)
+
+| Cohort | Hold | V | L |
+|---|---|---|---|
+| at least 100 BTC | 1 / 7 / 30 days | 0.19 / 0.43 / 0.21 | 0.06 / 0.29 / 0.35 |
+| at least 1K | 1 / 7 / 30 | 0.08 / 0.18 / 0.01 | -0.37 / -0.22 / -0.36 |
+| at least 10K | 1 / 7 / 30 | -0.03 / -0.47 / -0.88 | 0.26 / 0.44 / 0.30 |
+| 1K to 10K band | 1 / 7 / 30 | -0.11 / **0.84** / 0.47 | -0.62 / -0.21 / 0.09 |
+| 100 richest | 1 / 7 / 30 | 0.09 / 0.18 / -0.67 | -0.13 / -0.10 / -0.24 |
+| Buy-and-hold, same days | | 0.54 | 1.34 |
+
+- V: Sharpe above zero in 10 of 15, median 0.09; 1 of 15 with placebo p below 0.05 (chance 0.75); 1 above buy-and-hold.
+- L: above zero in 7 of 15, median -0.10; 2 with placebo p below 0.05 (the 10K cohort at 1 and 7 days), and both are negative in V; none above buy-and-hold.
+- The sign of the Sharpe agrees between V and L for 6 of 15 rules. Only the 100 BTC cohort is positive in both at every holding period, at 0.06 to 0.43, with placebo p 0.18 to 0.42: not distinguishable from trading the same number of days at random.
+- Best rule: 1K to 10K band, hold 7 days, V: +29% a year on notional, max drawdown -365 USD per 1,000, 106 trades, placebo p 0.030. It is the best of 15, it is the mirror pattern of 5.1, and its Sharpe in L is -0.21.
+- Long/flat: V 7 of 15 above zero, median -0.13, none with placebo p below 0.05. L 14 of 15 above zero (it is long-only in a rising market), median 0.63, none better than its placebo, none above buy-and-hold.
+
+Event study, mean return after big up-moves minus after big down-moves (`results/event_study.csv`):
+- V at 7 days: in the copy direction for 4 of 5 cohorts (+0.7 to +3.5 points; the 10K cohort -2.7), but the largest t is 1.66 on about 75 events.
+- V at 30 days: against copying for 3 of 5 cohorts (1K, 10K, 100 richest).
+- L at 7 days: in the copy direction for 2 of 5, largest \|t\| 0.8.
+
+### 5.3 Old coins on the move (dormant whales)
+
+| | 1 day | 7 days | 30 days |
+|---|---|---|---|
+| Slope per 1 sd, 2012 to 2026-11 | +0.11% | +1.03% | +2.82% |
+| t / placebo p | 2.14 / 0.070 | 4.10 / 0.0015 | 3.42 / 0.014 |
+| t by period: 2012-16 / 2017-20 / 2021-25 / 2026 | 1.6 / 2.2 / -0.6 / -0.5 | 2.6 / 3.4 / 0.5 / -0.3 | 2.0 / 3.5 / -0.2 / 0.5 |
+
+- All three pass false-discovery control, **with the opposite sign to the hypothesis**: more old coins moving was followed by higher returns, not lower.
+- It is not only momentum (t 3.86 at 7 days with momentum controls), but it is entirely before 2021. From 2021 to 2026: +0.13% at 7 days, t 0.6.
+- The copy rule as stated loses. Flat for 7 days after an event: Sharpe 0.76 against 1.22 for buy-and-hold, and worse than 95% of random timings. Short after an event: -47% a year at 7 days, -83% at 30.
+- With the free source's real delay of four days the picture is the same (t 3.4 / 4.2 / 3.1).
+- Post hoc, not a test: the reverse rule (long for 7 or 30 days after an event) has Sharpe 0.43 and 0.36 in 2021 to 2026 against 0.50 for buy-and-hold. Nothing to trade.
+
+Under the grade rule this is not a lead: the sign is the opposite of the idea, and it fails the recent-period check.
+
+**Grade: none.**
+
+## 6. Why the address-level proxy is weak
+
+- The biggest one-day moves are not trades. The 1K cohort moved by 153,504 BTC on 2014-03-15 and by 77,277 BTC on 2022-02-01; the 10K cohort lost 206,556 BTC on 2014-03-07. Moves of that size are wallet reorganisations. (The March 2014 dates fit the Mt. Gox wallet movements and 1 Feb 2022 fits the transfer of the seized Bitfinex-hack coins. That attribution is from memory and was not verified in this study.)
+- A typical day in 2021 to 2025: the 1K cohort changes by a median 3,156 BTC; the 95th percentile is 14,099 BTC.
+- An exchange splitting or merging cold wallets, a custodian moving coins for an ETF and a real buyer look the same. Removing that noise needs addresses clustered into entities and labelled, which only paid vendors provide, and their histories are recomputed when labels change. Glassnode says so itself and sells point-in-time versions for that reason (see the on-chain study).
+
+## 7. What the tests could see
+
+Smallest effect detectable with 80% power at a nominal 5%, before any multiple-testing penalty (1K cohort, 1-day change):
+- V: 0.19% a day per sd of signal, a daily correlation of 0.079, worth a Sharpe of about 1.5 for a linear timing rule; 0.53% over 7 days; 1.8% over 30.
+- L: 0.14% a day, correlation 0.042, a Sharpe of about 0.8; 0.38% over 7 days; 0.94% over 30.
+
+So V alone cannot rule out a moderate edge. L can rule out one of the size the owner wants, provided the pre-2021 data is accepted.
+
+## 8. Not tested, and what could not be verified
+
+- Entity-level whales and anything intraday. The one question the literature leaves partly open is the first minutes after an individual large transfer; Presto found nothing at 1 and 6 hours for Binance deposits.
+- Large coins without data. ETH, XRP, DOGE and ADA are now tested (section 12). SOL, TRX and USDT have no whale columns in this source, and BNB's are empty after 2019-04-22 (an earlier version of this document listed BNB as testable; that was wrong).
+- Could not verify: values before 2021-05 against anything published then; that a commit time is the moment of public visibility; the fork against upstream after 2022-06 (the on-chain study checked eight forks on the same hash chain); the price splice on 2026-05-24, where no overlap between the two sources exists (it touches only the last six months of the old-coins family).
+- Licence: the Coin Metrics file is non-commercial.
+
+## 9. Checks
+
+- Six key numbers recomputed from the raw CSV files with pandas and statsmodels, sharing no code with the pipeline: three regressions (slope, t, n), two rules (Sharpe, PnL, drawdown, days) and buy-and-hold. All match to four decimals (`results/independent_check.txt`).
+- A second run of the test and rule scripts gives byte-identical result files.
+- Order of work in the local git history: `522d676` audit and pre-registration; `13454cc` and `f25e6ff` scripts; `3e4fe6c` first run on returns; `e3eeba1` diagnostics and checks.
+- One change after the pre-registration and before the first run: the rule placebo shifts the trading costs together with the positions instead of charging them on one day.
+- The mirror pattern in 5.1, the event study in 5.2, the momentum controls and the reverse rule in 5.3, and sections 6 and 7 are post-hoc diagnostics. They explain results and add no test.
+
+## 10. Files (in the study folder)
+
+- `PREREG.md`, `REPORT.md` (this document); `scripts/a0` to `a3` (version index and audits), `b1` (panels), `b2` (regressions), `b3` (rules), `b4` (summary), `c1` (diagnostics), `c2` (independent check), `stats.py`, `config.py`; `tests/test_stats.py`.
+- `results/tests.csv`, `rules.csv`, `rule_curves.parquet`, `tests_price_controls.csv`, `event_study.csv`, `summary.txt`, `diagnostics.txt`, `independent_check.txt`.
+- `data/audit/` (header inventory, version-against-final comparison, first-published values), `data/panel_A.parquet`, `panel_B.parquet`, `price.parquet`; `logs/`.
+
+## 11. Next step
+
+Close the daily, address-level line, for Bitcoin and for the four other coins. More backtesting of this data will not change the answer. Two things would be new information:
+
+1. **A recorder instead of a backtest**, for the part free history cannot answer: log individual large transfers with their timestamps as they happen and measure the price in the following minutes, the way the weekend recorder works. It needs a data source this environment cannot reach, so it would run from one of the owner's repositories.
+2. **Untested idea, flagged only:** on Hyperliquid every account's positions are public, so there "copy the whale" has an unambiguous direction and timestamp without guessing who owns which address. Nothing about it was checked here, and choosing accounts from a leaderboard is selection with hindsight unless the choice is made before the test period.
+
+The one rule worth a second look (section 12.4) cannot be followed forward: the source stopped publishing these columns in June 2025.
+
+## 12. Extension: ETH, XRP, DOGE and ADA
+
+Run on 29 Nov 2026 after the Bitcoin result, at the owner's request. The plan is the addendum in `PREREG.md`, committed (`fc9a9d2`) after the audit of the files and before any altcoin return was computed.
+
+### 12.1 Audit and what it changed
+
+| Coin | Whale columns | Published by the close of the next day |
+|---|---|---|
+| ETH | **Restated on 2024-03-28.** 70% of the days published in real time now carry another value, by a median 17% (smallest cohort) to 41% (100 richest). | 1,478 of 1,505 days (98.2%) |
+| XRP | Zero revised cells in 1,476 versions. | 1,456 (96.7%) |
+| DOGE | Zero revised cells in 1,482 versions. | 1,478 (98.2%) |
+| ADA | Zero revised cells in 1,484 versions. | 1,443 (95.9%) |
+| BNB | **No data.** The columns are in the header but empty after 2019-04-22. Dropped. | n/a |
+
+- Because of ETH, every signal in the checked window is computed from the version of the file that was public at the decision (the last commit before the close of D+1), using that version's own history. For the three never-revised coins this reproduces the last-file signal on every day (zero mismatches), which checks the machinery.
+- For ETH the two differ: the real-time signal and the one from today's file correlate 0.65 to 0.94, and 58% to 85% of real-time big moves are the same big move in today's file. Here it does not change the conclusion (2 of 30 nominal either way).
+- XRP's escrow schedule shows in one cohort: 32% of the big moves of the 100 richest fall on calendar days 1 to 3 (10% expected). The other XRP cohorts are at 3% to 9%. No exclusion was made, as fixed in advance.
+
+### 12.2 Method
+
+Identical to Bitcoin, with scale-free cohorts so coins can be compared: addresses holding at least 0.001%, 0.01% and 0.1% of supply, the band between the last two, and the 100 richest. Added for power: a pooled test (the mean of the four coins' t-statistics, with one common time-shift placebo that keeps the coins' co-movement) and a four-coin portfolio of the copy rules (1,000 USD per coin). Headline window V = 2021-05-07 to 2025-06-18.
+
+### 12.3 Results
+
+| | V, 2021-05 to 2025-06 | L, long history |
+|---|---|---|
+| Per-coin tests | 120 | 120 |
+| Placebo p below 0.05 | 5 (chance 6) | 2 (chance 6) |
+| ...in the copy direction | 3 | 0 |
+| Benjamini-Hochberg survivors | 0 (smallest q 0.94) | 0 (smallest q 0.86) |
+| Slopes in the copy direction | 57 of 120 | 36 of 120 |
+| Median t | -0.05 | -0.53 |
+| **Pooled tests (30)** | **0 with p below 0.05; smallest p 0.14; mean t between -0.60 and +0.77** | not run |
+
+- The five nominal hits in V: ETH, at least 0.1% of supply, at 7 days (t 2.30) and 1 day (t 1.98); ADA, smallest cohort, at 1 day (t 2.12); and XRP, at least 0.1%, at 30 days twice, against copying (t -1.95, -1.93).
+- Returns relative to Bitcoin (supplementary): 1 of 30 pooled tests nominal, 0 survivors.
+- L starts 2016-07 (ETH, not evidence because of the restatement), 2014-08 (XRP), 2014-12 (DOGE), 2018-09 (ADA).
+
+Copy rules after 10 bps a side (Sharpe):
+
+| | Above zero | Median | Best | Placebo p below 0.05 |
+|---|---|---|---|---|
+| Per coin, long/short, V (60 rules) | 33 | 0.06 | 0.77 | 2 (chance 3) |
+| Per coin, long/short, L (60) | 19 | -0.12 | 0.51 | 0 |
+| Four-coin portfolio, long/short, V (15) | 10 | 0.12 (0.02 at 20 bps) | 0.81 | 1 |
+| Four-coin portfolio, long/flat, V (15, secondary) | 13 | 0.36 (0.24 at 20 bps) | 1.06 | 2 |
+| Equal-weight buy-and-hold of the four, V | | 0.32 | | |
+
+In L no per-coin long/short rule beats its own buy-and-hold (0.78 to 1.11).
+
+**Grade: none.** No pooled or per-coin test survives.
+
+### 12.4 The one rule that looks good, and why it is not a finding
+
+Long for 30 days after a big up-move of the 100 richest addresses, otherwise flat, four coins: Sharpe 1.06, +35% a year on notional, max drawdown -928 USD on 4,000, placebo p 0.005, Sharpe 1.03 at 20 bps. Its long/short version: 0.81, placebo p 0.049.
+
+Against it:
+- **It is the best of 30.** Shifting all rules together in time, the best of the 30 portfolio rules reaches a Sharpe of 1.06 or more in 12.5% of random timings (median best-of-30: 0.75). Within the 15 long/short rules, the pre-registered primary, the best (0.81) is matched in 28.5%.
+- **The regressions do not show it.** Pooled mean t for the 100 richest at 30 days: -0.50 and +0.28.
+- **It is not about direction.** After big *down*-moves of the 100 richest, 30-day returns were also above average in DOGE (+5.4% against -1.7% on all days) and ADA (+1.5% against -2.0%). Up minus down is positive in 2 of 4 coins.
+- **No timing skill before 2021 on the same coins.** Long/flat Sharpe 0.34 (ETH), 0.51 (XRP), 0.84 (DOGE), 0.14 (ADA) against buy-and-hold 1.66, 1.20, 1.31, 1.59; placebo p 0.41 to 0.89. Long/short was negative in 3 of 4.
+- **It loses on Bitcoin in the same window:** -0.29 long/flat, -0.67 long/short.
+
+For it:
+- Positive in each calendar year 2021 to 2025 (Sharpe 0.66 to 1.51), including +1,294 USD in 2022 when buy-and-hold of the four lost 2,868.
+- Not one episode: Sharpe 0.90 without November and December 2024.
+- Positive in all four coins (ETH 0.18, XRP 0.69, DOGE 0.83, ADA 0.81).
+
+It is what the best of 30 tries looks like about one time in eight. It would need new data to become a lead, and the free source ended in June 2025.
+
+### 12.5 What this adds to the Bitcoin result
+
+Five coins, two samples, 330 pre-registered regressions on balance changes (60 for Bitcoin, 240 per coin for the other four, 30 pooled): none survives, and nominal hits are at or below chance in every family except Bitcoin's checked window (4 against about 2, three of them pointing the wrong way). The address-level proxy carries no usable directional signal at 1 to 30 days.
+
+### 12.6 Checks
+
+- ETH's point-in-time signal was rebuilt for 9 dates (including the days around the 2024-03-28 restatement) straight from the file versions in git, with pandas: 81 values, zero mismatches.
+- Recomputed with pandas and statsmodels, sharing no code with the pipeline: two per-coin regressions, one pooled test with its four t-statistics, and the best portfolio rule in both modes (Sharpe, annual return, drawdown). All match to four decimals (`results/alts_independent_check.txt`).
+- A second run of the test and rule scripts gives byte-identical result files.
+- Order of work: `fc9a9d2` audit and addendum; then panels and scripts; then the first run on returns; then diagnostics.
+- Sections 12.4 and the hindsight contrast in 12.1 are post-hoc diagnostics.
+
+### 12.7 Files added
+
+`scripts/d1` and `d2` (audit), `d3` (point-in-time panels), `d4` (tests), `d5` (rules and portfolio), `d6` (summary), `d7` (diagnostics), `d8` (independent check), `config_alts.py`; `results/alts_tests.csv`, `alts_pooled.csv`, `alts_rules.csv`, `alts_portfolio_rules.csv`, `alts_portfolio_curves.parquet`, `alts_summary.txt`, `alts_diagnostics.txt`, `alts_independent_check.txt`; `data/audit_alts/`, `data/alts/`.
+
+## 13. Review: was this the right resolution? (29 Nov 2026)
+
+The owner's challenge: the market responds quickly to these moves, so is a daily backtest the right resolution, and what does the whale tracker on X show?
+
+**Answer: no. For a fast effect the study used the wrong resolution, the wrong object and the wrong holding period.** Everything in sections 1 to 12 stands as a test of the slow version. It says nothing about the first minutes after a transfer. Everything in this section is post hoc.
+
+### 13.1 How late the daily rule was
+
+- The signal is the net change of a cohort's balance over a whole UTC day. A transfer at 09:00 is first visible when the day ends, 15 hours later.
+- The public file had that day's value a median 13.4 hours after the day ended.
+- The rule traded at the close of the next day. So the trade came **24 to 48 hours after the transfer** (36 on average), and then held for 1 to 30 days.
+- A net daily change is also not a transfer. A deposit and a withdrawal on the same day cancel, the direction of each transfer is lost, and there is no exchange label, so "sent to an exchange" and "taken off an exchange" cannot be told apart.
+
+### 13.2 What the study's own data says about timing
+
+For each of the 25 coin-cohort pairs (5 coins, 5 cohorts), the 1-day balance change of day D against the return of day D (same day), D+1 (zero latency), D+2 (what the study traded) and D+3:
+
+| Return of | \|t\| above 1.96, V | Mean \|t\|, V | \|t\| above 1.96, L | Mean \|t\|, L |
+|---|---|---|---|---|
+| the same day | **5 of 25** | **1.29** | **6 of 25** | **1.26** |
+| the next day | 4 | 0.82 | 0 | 0.47 |
+| the day the study traded | 2 | 0.76 | 1 | 0.73 |
+| one day later | 1 | 0.71 | 3 | 0.82 |
+
+Pure noise gives a mean \|t\| of 0.80 and, by the time-shift placebo, 1.3 hits in 25 (95th percentile 3).
+
+- **Only the same day stands out.** By the day the rule traded, the relation is indistinguishable from noise. This is the owner's point, seen in the study's own numbers.
+- **The same-day sign depends on who the whale is.** Bitcoin, checked window: addresses of at least 100 BTC gain coins on up days (t +3.6); addresses of at least 10K BTC and the 100 richest gain coins on *down* days (t -2.4, -2.5), which is what exchange wallets filling during a sell-off look like. XRP's 100 richest: -3.3. Across the 25 pairs the sign is in the copy direction for 16 (V) and 12 (L).
+- Copying a big move on the same day would have shown +52 bps per event on average in V (15 of 25 pairs positive) and +23 in L (13 of 25), against -14 to +18 on the later days. This is **not** a tradeable number: daily data cannot say whether the transfer came before the price move or after it. That ordering is exactly what a minute-level test measures.
+
+### 13.3 The whale tracker
+
+- **X could not be opened.** The owner's Chrome was not connected to this session and X refuses automated reading. Whale Alert's own Telegram channel carries the same alerts and can be read; its public preview shows the time of each alert to the minute, but no dates.
+- **The Telegram mirror is a month stale.** The newest message is dated 27 Oct 2026 by reconstruction (counting midnights, a quiet weekend on 24 and 25 Oct, and prices that match the daily closes of 22 to 26 Oct and only those). Whale Alert's own web feed page showed no rows and a date range ending 26 Oct. Press coverage shows the X account still posting in mid-November, so this week's alerts were not visible from here.
+- **Sample read:** 100 consecutive messages, 22 Oct 15:00 to 27 Oct 00:10 UTC. 44 are Bitcoin alerts: 62,522 BTC, 5.09 billion USD; 22 on the Friday, 13 on the Monday, none over the weekend.
+
+| Kind | Alerts | BTC | Counterparty |
+|---|---|---|---|
+| To an exchange (the "sell" reading) | 17 | 18,891 | Coinbase Institutional 8, Coinbase 6, Binance 3 |
+| From an exchange (the "buy" reading) | 17 | 15,042 | Coinbase Institutional 14, OKX 2, Coinbase 1 |
+| Unknown wallet to unknown wallet (no direction) | 10 | 28,589 | none |
+
+- **Most alerts carry no usable direction.** 46% of the volume is unknown to unknown. Of the 34 labelled alerts, 22 are Coinbase Institutional, which is Coinbase's custody and prime arm: those wallets hold client coins, so a transfer need not be a sale or a purchase (this reading is general knowledge, not checked here). They arrive in identical repeated lots (four of 633 BTC within 16 minutes, three of 645, three of 628). The tracker has the same entity problem as the address data, at higher speed.
+
+### 13.4 First look at the right resolution (small sample, descriptive)
+
+The Bitcoin-shocks study in `fear-greed-strategy` stored every second since 2023 in which Bitcoin moved 0.4% or more within 60 seconds (Binance 1-second closes). Against the 44 dated alerts:
+
+| Window after the alert | Alerts followed by a fast move | Expected by chance |
+|---|---|---|
+| 5 minutes | 0 of 44 | 0.2 |
+| 15 minutes | 0 of 44 | 0.5 |
+| 60 minutes | 0 of 44 | 1.9 |
+
+- Five fast-move episodes happened in those days; none came within an hour after an alert, and one alert came 60 minutes after one.
+- So alerts worth 5 billion USD did not produce a visible jump within the hour. That rules out only a **large, fast** response in one quiet week. A drift of 5 to 30 bps, which is what would have to pay for costs, cannot be seen with this file.
+- The prices stamped in the alerts themselves give a crude drift: after transfers to an exchange -11 bps at 30 to 90 minutes (12 alerts, standard error about 11) and -24 at 2 to 6 hours; after transfers from an exchange +5 (4 alerts) and -16. The whole market was sliding from 81,900 to 80,300, each stamp is uncertain by 1 to 8 bps, and the difference between the two groups is -8 bps with a t of about -0.7. Nothing can be concluded.
+- Times are taken as UTC. The dates are reconstructed, not read.
+
+### 13.5 The test that would answer it
+
+Not possible from this environment: it reaches only GitHub. It needs the route the Bitcoin-shocks study used (a research branch and a workflow in the owner's repository, public data only).
+
+- **Events:** every Whale Alert Bitcoin alert since 2023 with its post time to the second, and the block time of the transaction. Three clocks matter: the transaction reaching the network, its confirmation, and the alert. A follower trades on the third; anyone watching the chain directly has the first.
+- **Prices:** Binance 1-second closes from 10 minutes before to 24 hours after each alert.
+- **Measures:** return in the copy direction (to an exchange = sell, from an exchange = buy) at 10 seconds, 1, 5, 15 and 60 minutes, 4 and 24 hours from the alert; the same from the block time; and the move in the 10 minutes *before* the alert, which shows whether the alert is already late.
+- **Controls:** random times matched on hour of day and recent volatility; inference by day, since alerts cluster.
+- **Cuts fixed in advance:** to and from exchanges; with and without Coinbase Institutional; size buckets; unlabelled transfers as a no-direction control.
+- **Bar to clear:** about 14 bps a round trip for a taker on Bitcoin perpetuals (5 bps fee and 2 bps half-spread a side, the convention of the Bitcoin-shocks study), entering a few seconds after the alert.
+- **Also from the shocks file:** whether fast moves follow alerts more often than chance, on all alerts since 2023 instead of 44.
+
+### 13.6 What stands and what changes
+
+- Stands: the audit, the point-in-time construction, the checks, and the negative for the slow version (0 of 330 pre-registered tests).
+- Changes: the headline. The study answered "does copying daily whale balance changes over days pay?" The owner asked "does copying whale moves pay?", and the fast half of that question is open.
+- Files: `scripts/e1_latency_ladder.py`, `scripts/f1_tracker_sample.py`, `results/latency_ladder.txt`, `results/tracker_sample.txt`, `data/tracker/whale_alert_btc_sample.csv` (the 44 alerts as transcribed).
