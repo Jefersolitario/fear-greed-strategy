@@ -1,0 +1,24 @@
+{
+ "alerts": 6764,
+ "answered": 6764,
+ "http": {
+  "https://blockstream.info/api": {
+   "calls": 704,
+   "note": "stopped: https://blockstream.info/api/tx/382c84c499f820509f9a6c5c15d59c8af5d7049d7733b7fbba58c51897c92b54/status: HTTP 429 four times",
+   "retries": 0,
+   "status": {
+    "200": 700,
+    "429": 4
+   }
+  },
+  "https://mempool.space/api": {
+   "calls": 2580,
+   "retries": 0,
+   "status": {
+    "200": 2580
+   }
+  }
+ },
+ "left": 0,
+ "utc": "2026-11-29T16:51:20Z"
+}
