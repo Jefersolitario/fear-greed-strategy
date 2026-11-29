@@ -96,17 +96,21 @@ def main():
 
     for key, r in ref["rules"].items():
         print(key)
-        if key.startswith("S1"):
-            sig = a.loc[a["rank"] >= 0.90, "ts"]
+        if key.startswith("S"):
+            sig = a.loc[a["rank"] >= (0.90 if key.startswith("S1") else 0.75), "ts"]
             net, share = state_rule(px, list(sig), 1440, lo, hi)
             compare("net bps a day", float(net.mean()), r["net_bps_day"], 0.05)
             compare("share of time in the market", share, r["in_market"], 0.002)
             compare("Sharpe", float(net.mean() / net.std(ddof=1) * np.sqrt(365)), r["sharpe_net"], 0.02)
         elif key.startswith("B"):
             f = pd.read_csv(os.path.join(C.OUT, "d", "features.csv.gz"))
-            f = f[(f["dir"] == -1) & (f["has_tx"] == 1) & (f["internal_any"] == 0)]
-            f = f[f["size_pct"] >= 0.9] if key.startswith("B1") else f[f["pre60_bps"] >= 20]
-            y = event_rule(px, list(pd.to_datetime(f["t"], unit="s", utc=True)), 60, lo, hi)
+            f = f[(f["dir"] == -1) & (f["has_tx"] == 1)]
+            if key.startswith("B3"):
+                f, hold = f[f["age_days"] >= 155], 5
+            else:
+                f, hold = f[f["internal_any"] == 0], 60
+                f = f[f["size_pct"] >= 0.9] if key.startswith("B1") else f[f["pre60_bps"] >= 20]
+            y = event_rule(px, list(pd.to_datetime(f["t"], unit="s", utc=True)), hold, lo, hi)
             compare("trades", float(len(y)), float(r["n"]), 0.5)
             compare("gross bps a trade", float(y.mean()), r["gross_bps"], 0.02)
         else:

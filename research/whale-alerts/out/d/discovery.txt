@@ -1,15 +1,15 @@
-discovery sample: 2420 directional Bitcoin alerts before 2025-01-01 (1194 deposits, 1226 withdrawals); with their transaction: 2406; with a first-seen time: 0; with coin age: 0
+discovery sample: 2420 directional Bitcoin alerts before 2025-01-01 (1194 deposits, 1226 withdrawals); with their transaction: 2406; with a first-seen time: 0; with coin age: 2406
 alert posted after the block by: median 102 s (10th pct 67, 90th pct 160); alerts whose block time is after the post: 9
 internal-transfer flags, deposits / withdrawals: rep_lot 100 / 167; link_same 13 / 7; round_trip 230 / 104; sweep 16 / 0; batch 0 / 482; returns_to_sender 81 / 200; internal_any 361 / 816
-cells tried: 2084 (209 subsets x 2 clocks x 5 holds), each with at least 80 alerts
+cells tried: 2314 (232 subsets x 2 clocks x 5 holds), each with at least 80 alerts
 
 === Best-of-family check (day-shift placebo, discovery period)
-all cells: 2084 cells. best t +4.52 | placebo best-of-family: median +3.28, 95th pct +4.14, share of shifts at least as high 0.02
-all cells: worst t -4.19 | placebo worst-of-family: median -3.33, 5th pct -4.28, share at least as low 0.07
+all cells: 2314 cells. best t +4.52 | placebo best-of-family: median +3.30, 95th pct +4.18, share of shifts at least as high 0.02
+all cells: worst t -4.19 | placebo worst-of-family: median -3.37, 5th pct -4.28, share at least as low 0.07
 all cells: best mean +95.7 bps | placebo best-of-family mean: median +97.2, 95th pct +186.8, share at least as high 0.55
-holds up to 60 minutes: 1252 cells. best t +4.52 | placebo best-of-family: median +2.85, 95th pct +3.76, share of shifts at least as high 0.00
-holds up to 60 minutes: worst t -4.19 | placebo worst-of-family: median -2.93, 5th pct -3.69, share at least as low 0.00
-holds up to 60 minutes: best mean +19.5 bps | placebo best-of-family mean: median +13.1, 95th pct +23.6, share at least as high 0.13
+holds up to 60 minutes: 1390 cells. best t +4.52 | placebo best-of-family: median +2.91, 95th pct +3.76, share of shifts at least as high 0.00
+holds up to 60 minutes: worst t -4.19 | placebo worst-of-family: median -2.95, 5th pct -3.73, share at least as low 0.00
+holds up to 60 minutes: best mean +19.5 bps | placebo best-of-family mean: median +14.0, 95th pct +24.1, share at least as high 0.17
 
 === Top 30 by t (copy direction)
 cell                                                                                 clock       hold     n  days    mean     net      t   win    2023    2024
@@ -20,14 +20,17 @@ deposits (short) | chain: alert within 2 min of the block                       
 deposits (short) | chain: alert within 2 min of the block                            block         5m   848   339   +3.72  -10.28  +4.14  0.57   +1.65   +5.65
 deposits (short) | not internal & chain: alert is 90%+ of the transaction            block         5m   580   300   +2.92  -11.08  +3.93  0.58   +1.50   +4.80
 deposits (short) | chain: one input address                                          block         5m  1041   392   +2.87  -11.13  +3.89  0.56   +1.92   +3.66
+deposits (short) | chain: coins younger than 1 day                                   block         5m   490   250   +3.47  -10.53  +3.81  0.59   +0.69   +4.71
 both sides | not internal & venue: coinbase institutional                            alert        15m   196    76   +8.59   -5.41  +3.79  0.62    +nan   +8.59
 deposits (short) | not internal & counterparty: unknown wallet                       block         5m   806   360   +3.10  -10.90  +3.79  0.58   +2.37   +3.90
 deposits (short) | chain: high fee (top third)                                       block         5m   583   224   +3.45  -10.55  +3.79  0.62   +2.59   +4.49
 deposits (short) | chain: not internal (no flag)                                     block         5m   823   363   +3.00  -11.00  +3.73  0.57   +2.28   +3.81
 deposits (short) | not internal & all                                                block         5m   823   363   +3.00  -11.00  +3.73  0.57   +2.28   +3.81
 deposits (short) | chain: alert is 90%+ of the transaction                           block         5m   815   331   +2.64  -11.36  +3.73  0.58   +1.37   +3.87
+deposits (short) | not internal & chain: coins younger than 1 day                    alert         5m   353   213   +4.24   -9.76  +3.69  0.59   +0.77   +6.05
 deposits (short) | not a repeated lot                                                alert         5m  1094   418   +2.71  -11.29  +3.67  0.58   +1.21   +4.10
 deposits (short) | not internal & size: top third (90-day rank)                      block         5m   439   241   +3.11  -10.89  +3.67  0.59   +1.72   +4.74
+deposits (short) | not internal & chain: coins younger than 1 day                    block         5m   353   213   +4.29   -9.71  +3.64  0.59   +0.90   +6.06
 deposits (short) | chain: repeat counterparty address                                block         5m   251   179   +3.78  -10.22  +3.63  0.58   +0.78   +5.54
 deposits (short) | venue: not coinbase institutional                                 block         5m   986   387   +2.75  -11.25  +3.62  0.55   +1.83   +3.88
 deposits (short) | chain: 1-2 outputs                                                block         5m  1111   406   +2.63  -11.37  +3.61  0.56   +1.69   +3.48
@@ -35,14 +38,11 @@ deposits (short) | size: top third (90-day rank)                                
 deposits (short) | not internal & chain: one input address                           block         5m   716   339   +2.76  -11.24  +3.55  0.56   +2.38   +3.21
 deposits (short) | not internal & chain: alert is 90%+ of the transaction            alert         5m   580   300   +3.05  -10.95  +3.54  0.58   +1.07   +5.64
 deposits (short) | not internal & chain: alert within 2 min of the block             block         5m   597   289   +3.54  -10.46  +3.53  0.58   +2.05   +5.22
+deposits (short) | not internal & chain: coins younger than 1 day                    block        15m   353   213   +7.98   -6.02  +3.52  0.55   +0.78  +11.73
 deposits (short) | all                                                               alert         5m  1194   418   +3.36  -10.64  +3.49  0.58   +1.05   +5.36
 deposits (short) | counterparty: unknown wallet                                      alert         5m  1174   417   +3.41  -10.59  +3.48  0.59   +1.02   +5.48
 deposits (short) | not internal & chain: high fee (top third)                        block         5m   392   195   +3.62  -10.38  +3.45  0.62   +2.94   +4.98
 deposits (short) | first after 1 quiet hour                                          block         5m   846   403   +2.04  -11.96  +3.36  0.55   +1.22   +2.95
-deposits (short) | not internal & chain: alert within 2 min of the block             block        15m   597   289   +5.33   -8.67  +3.34  0.56   +1.43   +9.71
-deposits (short) | not internal & calm hour (bottom third)                           block         5m   292   195   +1.83  -12.17  +3.33  0.55   +1.50   +2.94
-deposits (short) | not internal & chain: alert within 2 min of the block             alert         5m   597   289   +3.29  -10.71  +3.28  0.58   +1.80   +4.96
-deposits (short) | chain: alert within 2 min of the block                            block        15m   848   339   +5.87   -8.13  +3.26  0.56   +1.40  +10.04
 
 === Top 20 by mean gross return (bps)
 cell                                                                                 clock       hold     n  days    mean     net      t   win    2023    2024
@@ -62,10 +62,10 @@ withdrawals (long) | hour's net flow agrees, 200M or more                       
 withdrawals (long) | chain: alert is 90%+ of the transaction                         alert      1440m   570   303  +44.59  +30.59  +3.02  0.54  +67.55  +33.91
 withdrawals (long) | repeated lot                                                    alert      1440m   167    68  +44.46  +30.46  +1.25  0.53 +115.64  +31.33
 withdrawals (long) | hour's net flow agrees, 200M or more                            block      1440m   165    90  +44.05  +30.05  +1.61  0.52  +54.00  +43.20
+both sides | not internal & chain: coins older than 1 year                           alert      1440m    87    64  +42.18  +28.18  +1.08  0.48  +99.92  +20.19
 withdrawals (long) | chain: alert is 90%+ of the transaction                         block      1440m   570   303  +41.84  +27.84  +2.83  0.53  +64.15  +31.45
 withdrawals (long) | repeated lot                                                    block      1440m   167    68  +40.95  +26.95  +1.16  0.51 +114.88  +27.32
 withdrawals (long) | not internal & size: top third (90-day rank)                    alert      1440m   150   114  +36.87  +22.87  +1.34  0.50  +57.91  +26.04
-withdrawals (long) | chain: repeat counterparty address                              alert      1440m   530   231  +36.29  +22.29  +1.73  0.53  +99.70  +19.68
 
 === Bottom 20 by t (fade direction)
 cell                                                                                 clock       hold     n  days    mean     net      t   win    2023    2024
@@ -74,6 +74,7 @@ withdrawals (long) | counterparty: unknown wallet                               
 withdrawals (long) | all                                                             block         5m  1224   401   -3.04  -17.04  -3.85  0.44   -2.43   -3.26
 withdrawals (long) | chain: internal (any flag)                                      block         5m   816   314   -3.42  -17.42  -3.78  0.44   -3.01   -3.54
 withdrawals (long) | venue: not coinbase institutional                               block         5m  1024   385   -2.78  -16.78  -3.72  0.44   -2.43   -2.94
+withdrawals (long) | chain: coins younger than 1 day                                 block         5m  1003   346   -3.23  -17.23  -3.71  0.45   -2.83   -3.34
 withdrawals (long) | not a repeated lot                                              block         5m  1057   401   -2.47  -16.47  -3.54  0.45   -2.26   -2.55
 withdrawals (long) | chain: repeat counterparty address                              block         5m   531   232   -3.13  -17.13  -3.50  0.43   -5.30   -2.57
 deposits (short) | not internal & first after 6 quiet hours                          alert      1440m   309   261  -52.17  -66.17  -3.49  0.40  -40.85  -70.99
@@ -88,19 +89,20 @@ withdrawals (long) | repeated lot                                               
 deposits (short) | not internal & first after 1 quiet hour                           alert      1440m   641   346  -37.61  -51.61  -3.25  0.42  -37.31  -38.02
 deposits (short) | not internal & first after 1 quiet hour                           block      1440m   641   346  -37.04  -51.04  -3.21  0.41  -36.43  -37.87
 withdrawals (long) | venue: retail spot exchanges                                    alert         5m   496   271   -2.26  -16.26  -3.19  0.42   -1.87   -2.46
-withdrawals (long) | venue: kraken                                                   block         5m   196   102   -3.89  -17.89  -3.13  0.38   +0.29   -4.77
 
-candidates (gross mean above the 14 bps cost, t >= 2.5, same sign in 2023 and 2024): 5 of 2084
+candidates (gross mean above the 14 bps cost, t >= 2.5, same sign in 2023 and 2024): 6 of 2314
 
 === Candidates
 cell                                                                                 clock       hold     n  days    mean     net      t   win    2023    2024
 withdrawals (long) | chain: alert is 90%+ of the transaction                         alert      1440m   570   303  +44.59  +30.59  +3.02  0.54  +67.55  +33.91
 deposits (short) | not internal & market moved against in the last hour (20 bps)     block        60m   252   160  +14.70   +0.70  +3.01  0.60  +15.44  +14.05
+deposits (short) | chain: coins older than 155 days                                  alert         5m    85    40  +16.29   +2.29  +2.88  0.85   +5.01  +19.32
 withdrawals (long) | chain: alert is 90%+ of the transaction                         block      1440m   570   303  +41.84  +27.84  +2.83  0.53  +64.15  +31.45
 deposits (short) | not internal & size: top tenth                                    alert        60m   170   111  +14.96   +0.96  +2.79  0.59  +12.42  +17.07
 deposits (short) | not internal & size: top tenth                                    block        60m   170   111  +14.79   +0.79  +2.78  0.60  +13.24  +16.07
    placebo for [withdrawals (long) | chain: alert is 90%+ of the transaction | alert | 1440m]: share of shifts with a mean at least as high 0.215 (shift mean +30.2, sd 16.4)
    placebo for [deposits (short) | not internal & market moved against in the last hour (20 bps) | block | 60m]: share of shifts with a mean at least as high 0.008 (shift mean -2.4, sd 4.5)
+   placebo for [deposits (short) | chain: coins older than 155 days | alert | 5m]: share of shifts with a mean at least as high 0.008 (shift mean -0.3, sd 3.8)
    placebo for [withdrawals (long) | chain: alert is 90%+ of the transaction | block | 1440m]: share of shifts with a mean at least as high 0.256 (shift mean +30.2, sd 16.5)
    placebo for [deposits (short) | not internal & size: top tenth | alert | 60m]: share of shifts with a mean at least as high 0.008 (shift mean -2.3, sd 4.4)
    placebo for [deposits (short) | not internal & size: top tenth | block | 60m]: share of shifts with a mean at least as high 0.008 (shift mean -2.3, sd 4.3)
@@ -170,9 +172,21 @@ deposits (short) | chain: alert is 90%+ of the transaction                      
 deposits (short) | chain: alert within 2 min of the block                            alert        15m   848   339   +5.49   -8.51  +3.22  0.55   +0.39  +10.24
 deposits (short) | chain: alert within 2 min of the block                            alert        60m   848   339   +7.99   -6.01  +2.78  0.56   +7.15   +8.77
 deposits (short) | chain: alert within 2 min of the block                            alert      1440m   848   339  -23.10  -37.10  -1.44  0.46  -20.11  -25.87
+deposits (short) | chain: coins 1-30 days                                            alert        15m   544   282   +1.27  -12.73  +0.80  0.51   -0.33   +4.13
+deposits (short) | chain: coins 1-30 days                                            alert        60m   544   282   +4.90   -9.10  +1.56  0.52   +4.63   +5.39
+deposits (short) | chain: coins 1-30 days                                            alert      1440m   544   282   -7.75  -21.75  -0.51  0.49  -15.66   +6.30
+deposits (short) | chain: coins older than 155 days                                  alert        15m    85    40  +16.37   +2.37  +1.39  0.66   +0.34  +20.68
+deposits (short) | chain: coins older than 155 days                                  alert        60m    85    40   +2.55  -11.45  +0.23  0.53   -8.31   +5.47
+deposits (short) | chain: coins older than 155 days                                  alert      1440m    85    40   -6.67  -20.67  -0.12  0.38  -20.92   -2.84
 deposits (short) | chain: coins seen at this exchange before                         alert        15m   230   124   +0.88  -13.12  +0.27  0.55   -0.46   +1.30
 deposits (short) | chain: coins seen at this exchange before                         alert        60m   230   124   +2.66  -11.34  +0.49  0.53   +5.16   +1.88
 deposits (short) | chain: coins seen at this exchange before                         alert      1440m   230   124  -12.79  -26.79  -0.45  0.46   +6.92  -18.99
+deposits (short) | chain: coins younger than 1 day                                   alert        15m   490   250   +3.74  -10.26  +1.81  0.53   -0.67   +5.70
+deposits (short) | chain: coins younger than 1 day                                   alert        60m   490   250   +4.57   -9.43  +1.30  0.55   +8.78   +2.69
+deposits (short) | chain: coins younger than 1 day                                   alert      1440m   490   250  -38.22  -52.22  -2.05  0.43  -25.59  -43.85
+deposits (short) | chain: coins younger than 1 hour                                  alert        15m   166   124   +4.99   -9.01  +1.21  0.50   -0.01   +8.73
+deposits (short) | chain: coins younger than 1 hour                                  alert        60m   166   124   +2.11  -11.89  +0.39  0.52   +7.88   -2.21
+deposits (short) | chain: coins younger than 1 hour                                  alert      1440m   166   124  -31.97  -45.97  -1.15  0.44  -42.00  -24.47
 deposits (short) | chain: counterparty never seen                                    alert        15m   785   335   +4.77   -9.23  +2.52  0.54   -0.30  +10.58
 deposits (short) | chain: counterparty never seen                                    alert        60m   785   335   +5.38   -8.62  +1.84  0.53   +3.99   +6.96
 deposits (short) | chain: counterparty never seen                                    alert      1440m   785   335  -30.49  -44.49  -2.11  0.43  -31.68  -29.13
@@ -284,9 +298,18 @@ withdrawals (long) | chain: alert is 90%+ of the transaction                    
 withdrawals (long) | chain: alert within 2 min of the block                          alert        15m   852   339   -1.77  -15.77  -1.30  0.50   -1.97   -1.69
 withdrawals (long) | chain: alert within 2 min of the block                          alert        60m   851   339   -6.10  -20.10  -2.10  0.46   -0.46   -8.37
 withdrawals (long) | chain: alert within 2 min of the block                          alert      1440m   848   338  +15.52   +1.52  +0.87  0.53  +35.63   +7.40
+withdrawals (long) | chain: coins 1-30 days                                          alert        15m   126    96   -0.85  -14.85  -0.32  0.50   -3.93   +1.78
+withdrawals (long) | chain: coins 1-30 days                                          alert        60m   125    95   -8.48  -22.48  -1.47  0.43   -7.38   -9.44
+withdrawals (long) | chain: coins 1-30 days                                          alert      1440m   125    95  +15.27   +1.27  +0.59  0.50  +27.68   +4.53
 withdrawals (long) | chain: coins seen at this exchange before                       alert        15m   104    73   -0.16  -14.16  -0.05  0.54   +0.51   -0.36
 withdrawals (long) | chain: coins seen at this exchange before                       alert        60m   104    73   +2.92  -11.08  +0.51  0.49  +11.78   +0.40
 withdrawals (long) | chain: coins seen at this exchange before                       alert      1440m   103    72   +0.76  -13.24  +0.02  0.49  +62.43  -16.98
+withdrawals (long) | chain: coins younger than 1 day                                 alert        15m  1003   346   -0.76  -14.76  -0.59  0.51   -1.13   -0.65
+withdrawals (long) | chain: coins younger than 1 day                                 alert        60m  1003   346   -7.15  -21.15  -2.46  0.45   -1.71   -8.73
+withdrawals (long) | chain: coins younger than 1 day                                 alert      1440m  1000   345  +14.20   +0.20  +0.74  0.52  +25.88  +10.79
+withdrawals (long) | chain: coins younger than 1 hour                                alert        15m   674   248   -0.98  -14.98  -0.58  0.52   -2.11   -0.68
+withdrawals (long) | chain: coins younger than 1 hour                                alert        60m   674   248   -7.26  -21.26  -2.29  0.45   -2.56   -8.47
+withdrawals (long) | chain: coins younger than 1 hour                                alert      1440m   672   247  +17.47   +3.47  +0.86  0.53  +28.34  +14.64
 withdrawals (long) | chain: counterparty never seen                                  alert        15m   678   290   -1.29  -15.29  -1.01  0.51   -2.06   -0.96
 withdrawals (long) | chain: counterparty never seen                                  alert        60m   677   290  -10.11  -24.11  -3.40  0.43   -5.87  -11.96
 withdrawals (long) | chain: counterparty never seen                                  alert      1440m   675   289   +0.60  -13.40  +0.03  0.50   -6.08   +3.53
@@ -410,9 +433,27 @@ both sides | chain: alert is 90%+ of the transaction                            
 both sides | chain: alert within 2 min of the block                                  alert        15m  1700   449   +1.85  -12.15  +2.19  0.52   -0.49   +3.31
 both sides | chain: alert within 2 min of the block                                  alert        60m  1699   449   +0.93  -13.07  +0.59  0.51   +4.31   -1.18
 both sides | chain: alert within 2 min of the block                                  alert      1440m  1696   448   -3.79  -17.79  -0.50  0.49   +0.71   -6.60
+both sides | chain: coins 1-30 days                                                  alert        15m   670   327   +0.87  -13.13  +0.67  0.51   -0.85   +3.52
+both sides | chain: coins 1-30 days                                                  alert        60m   669   326   +2.40  -11.60  +0.90  0.51   +2.91   +1.61
+both sides | chain: coins 1-30 days                                                  alert      1440m   669   326   -3.45  -17.45  -0.29  0.49   -9.47   +5.85
+both sides | chain: coins 30-155 days                                                alert        15m    80    69   +0.53  -13.47  +0.14  0.65   +2.89   -1.30
+both sides | chain: coins 30-155 days                                                alert        60m    80    69   -1.44  -15.44  -0.18  0.54   +1.59   -3.80
+both sides | chain: coins 30-155 days                                                alert      1440m    80    69  -42.13  -56.13  -1.32  0.33  -43.24  -41.26
+both sides | chain: coins older than 1 year                                          alert        15m   129    68  +12.03   -1.97  +1.51  0.59   +2.28  +14.85
+both sides | chain: coins older than 1 year                                          alert        60m   129    68   +7.71   -6.29  +0.95  0.53  +12.02   +6.46
+both sides | chain: coins older than 1 year                                          alert      1440m   129    68  +35.13  +21.13  +0.85  0.49 +103.35  +15.34
+both sides | chain: coins older than 155 days                                        alert        15m   163    89  +10.29   -3.71  +1.62  0.60   +1.16  +13.99
+both sides | chain: coins older than 155 days                                        alert        60m   163    89   +6.43   -7.57  +0.99  0.56   +5.46   +6.83
+both sides | chain: coins older than 155 days                                        alert      1440m   163    89  +18.68   +4.68  +0.55  0.45  +38.26  +10.75
 both sides | chain: coins seen at this exchange before                               alert        15m   334   173   +0.55  -13.45  +0.21  0.55   -0.17   +0.77
 both sides | chain: coins seen at this exchange before                               alert        60m   334   173   +2.74  -11.26  +0.64  0.52   +7.11   +1.41
 both sides | chain: coins seen at this exchange before                               alert      1440m   333   172   -8.60  -22.60  -0.40  0.47  +23.29  -18.36
+both sides | chain: coins younger than 1 day                                         alert        15m  1493   417   +0.72  -13.28  +0.72  0.52   -0.94   +1.28
+both sides | chain: coins younger than 1 day                                         alert        60m  1493   417   -3.30  -17.30  -1.63  0.49   +2.49   -5.26
+both sides | chain: coins younger than 1 day                                         alert      1440m  1490   416   -3.04  -17.04  -0.28  0.49   +5.27   -5.85
+both sides | chain: coins younger than 1 hour                                        alert        15m   840   298   +0.20  -13.80  +0.13  0.51   -1.40   +0.73
+both sides | chain: coins younger than 1 hour                                        alert        60m   840   298   -5.40  -19.40  -2.14  0.47   +0.97   -7.53
+both sides | chain: coins younger than 1 hour                                        alert      1440m   838   297   +7.68   -6.32  +0.49  0.51   +4.56   +8.72
 both sides | chain: counterparty never seen                                          alert        15m  1463   448   +1.96  -12.04  +1.84  0.52   -0.88   +4.08
 both sides | chain: counterparty never seen                                          alert        60m  1462   448   -1.79  -15.79  -1.10  0.48   +0.74   -3.69
 both sides | chain: counterparty never seen                                          alert      1440m  1460   447  -16.12  -30.12  -2.24  0.46  -23.24  -10.79
@@ -526,5 +567,7 @@ deposits not internal -> short                                   240m    823   0
 deposits not internal -> short                                  1440m    823   0.51   -19.42   -2.06    -7.09  -1.61   0.711    0.678
 withdrawals not internal -> long                                 240m    408   0.07    -7.51   -1.71    -9.85  -3.38   0.967    0.983
 withdrawals not internal -> long                                1440m    408   0.32    +6.61   +0.83    -1.91  -0.45   0.471    0.537
+deposits not internal, coins older than 155 days -> short        240m     51   0.01    -0.61   -0.56    -0.35  -0.50   0.314    0.289
+deposits not internal, coins older than 155 days -> short       1440m     51   0.05    -1.35   -0.44    +0.06  +0.03   0.273    0.256
 withdrawals not internal to a never-seen wallet -> long          240m    274   0.06    -6.72   -1.81    -8.42  -3.33   0.975    0.983
 withdrawals not internal to a never-seen wallet -> long         1440m    274   0.26    +2.49   +0.34    -4.70  -1.11   0.785    0.860

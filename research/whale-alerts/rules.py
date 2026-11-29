@@ -38,14 +38,13 @@ def btc_features():
 
 
 def locked_rules(M):
-    """name -> dict(kind='state'|'event', entry, sign, hold, t). Filled in from LOCKED.md; see that file for the words."""
+    """name -> dict(kind='state'|'event', entry, sign, hold, t). The five rules of LOCKED.md; see that file for the words."""
     S = stable_signals(M)
     out = {}
     m = S["rank"] >= 0.90
     out["S1 stablecoin alert in the top 10% by size -> long 24h"] = {"kind": "state", "entry": S["entry"][m], "sign": np.ones(int(m.sum())), "hold": 1440, "t": S["t"][m]}
-    on = S["surge_pct"] >= 0.75
-    out["S2 stablecoin surge (24h of alert USD in the top 25%) -> long"] = {"kind": "state", "entry": S["hour_entry"][on], "sign": np.ones(int(on.sum())), "hold": 60,
-                                                                           "t": S["hours"][on] * 3600}
+    m = S["rank"] >= 0.75
+    out["S2 stablecoin alert in the top 25% by size -> long 24h"] = {"kind": "state", "entry": S["entry"][m], "sign": np.ones(int(m.sum())), "hold": 1440, "t": S["t"][m]}
     F = btc_features()
     clean = (F["has_tx"] == 1) & (F["internal_any"] == 0) & (F["dir"] < 0)
     e = M.idx(F["t"] // 60) + 1
@@ -53,4 +52,6 @@ def locked_rules(M):
     out["B1 real deposit in the top 10% by size -> short 60 min"] = {"kind": "event", "entry": e[m], "sign": -np.ones(int(m.sum())), "hold": 60, "t": F["t"][m]}
     m = clean & (-F["pre60_bps"] <= -20)                         # the copy direction is short, so "against" = Bitcoin rose 20 bps or more
     out["B2 real deposit after Bitcoin rose 20 bps in the hour -> short 60 min"] = {"kind": "event", "entry": e[m], "sign": -np.ones(int(m.sum())), "hold": 60, "t": F["t"][m]}
+    m = (F["has_tx"] == 1) & (F["dir"] < 0) & (F["age_days"] >= 155)
+    out["B3 deposit of coins unmoved for 155 days or more -> short 5 min"] = {"kind": "event", "entry": e[m], "sign": -np.ones(int(m.sum())), "hold": 5, "t": F["t"][m]}
     return out

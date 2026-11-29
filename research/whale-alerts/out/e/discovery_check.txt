@@ -8,13 +8,13 @@ S1 stablecoin alert in the top 10% by size -> long 24h
    by year: 2023: net +15.66, Sharpe +3.34, alpha +11.55, holding +25.71; 2024: net +17.95, Sharpe +2.50, alpha +12.29, holding +21.70
    GRADE: PASS
 
-S2 stablecoin surge (24h of alert USD in the top 25%) -> long
-   in the market 0.25 of the time, 163 round trips
-   net +15.38 bps a day (t +3.03), Sharpe +2.14, total +112.4% against +173.3% for holding; max drawdown 14.1%
-   alpha +7.92 bps a day (t +2.07), beta 0.31
-   placebo: share of day shifts with net at least as high 0.058, with alpha at least as high 0.008 (shifted rules average +5.98 bps a day, sd 4.75; best shifted Sharpe +1.95)
-   by year: 2023: net +11.00, Sharpe +1.95, alpha +4.53, holding +25.71; 2024: net +19.74, Sharpe +2.33, alpha +11.98, holding +21.70
-   GRADE: FAIL
+S2 stablecoin alert in the top 25% by size -> long 24h
+   in the market 0.35 of the time, 152 round trips
+   net +18.13 bps a day (t +3.11), Sharpe +2.20, total +132.5% against +173.3% for holding; max drawdown 18.9%
+   alpha +8.88 bps a day (t +2.17), beta 0.39
+   placebo: share of day shifts with net at least as high 0.050, with alpha at least as high 0.008 (shifted rules average +10.69 bps a day, sd 4.39; best shifted Sharpe +2.10)
+   by year: 2023: net +21.78, Sharpe +3.44, alpha +14.08, holding +25.71; 2024: net +14.49, Sharpe +1.48, alpha +4.68, holding +21.70
+   GRADE: PASS
 
 B1 real deposit in the top 10% by size -> short 60 min
    170 trades on 111 days; gross +14.96 bps a trade (t +2.79), net of 14 bps +0.96 (t +0.18); wins 59%
@@ -26,4 +26,10 @@ B2 real deposit after Bitcoin rose 20 bps in the hour -> short 60 min
    252 trades on 160 days; gross +13.47 bps a trade (t +2.66), net of 14 bps -0.53 (t -0.11); wins 57%
    placebo: share of day shifts with a gross mean at least as high 0.017 (shifted mean -2.27, sd 4.68)
    by year: 2023: n 117, gross +15.88; 2024: n 135, gross +11.38
+   GRADE: FAIL
+
+B3 deposit of coins unmoved for 155 days or more -> short 5 min
+   85 trades on 40 days; gross +16.29 bps a trade (t +2.88), net of 14 bps +2.29 (t +0.59); wins 85%
+   placebo: share of day shifts with a gross mean at least as high 0.008 (shifted mean -0.33, sd 3.78)
+   by year: 2023: n 18, gross +5.01; 2024: n 67, gross +19.32
    GRADE: FAIL

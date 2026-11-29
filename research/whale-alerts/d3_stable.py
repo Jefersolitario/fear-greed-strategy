@@ -165,6 +165,29 @@ def main():
             say(f"candidates among mints and burns: {len(D.candidates(c2))}")
     else:
         say("\nmint and burn messages not collected yet")
+    # ---- family F: dormant Bitcoin addresses waking up (short) ----
+    path = os.path.join(C.OUT, "s1", "other_messages.csv.gz")
+    if os.path.exists(path):
+        pat = re.compile(r"dormant address containing ([\d,]+(?:\.\d+)?)\s*#?BTC\s*\(([\d,]+(?:\.\d+)?)\s*USD\).*?after ([\d.]+) years", re.I)
+        dm_ = []
+        with gzip.open(path, "rt", newline="") as f:
+            for r in csv.DictReader(f):
+                m = pat.search(r["text"])
+                tt = int(C.parse_utc(r["utc"]).timestamp())
+                if m and tt < P.SPLIT:
+                    dm_.append((tt, float(m[1].replace(",", "")), float(m[2].replace(",", "")), float(m[3])))
+        if len(dm_) >= 40:
+            dm_.sort()
+            tdo = np.array([x[0] for x in dm_], np.int64); usd_do = np.array([x[2] for x in dm_]); yrs = np.array([x[3] for x in dm_])
+            S3 = D.Search(tdo, -np.ones(len(dm_)), min_n=40)
+            say(f"\ndormant Bitcoin addresses activated before 2025-01-01: {len(dm_)} (short Bitcoin)")
+            for aname, am in {"all": np.ones(len(dm_), bool), "5M USD or more": usd_do >= 5e6, "50M USD or more": usd_do >= 5e7, "asleep 10 years or more": yrs >= 10}.items():
+                S3.add(f"dormant wallets (short) | {aname}", am)
+            c3 = S3.run()
+            if c3:
+                D.report_family(S3, "dormant wallets", say)
+                D.show(say, "Dormant wallets, every cell", sorted(c3, key=lambda c: (c["cell"], c["H"])), 100)
+                say(f"candidates among dormant wallets: {len(D.candidates(c3))}; fade candidates: {len([c for c in c3 if -c['mean'] > C.ROUND_TRIP_BPS and c['t'] <= -2.5 and c['mean_2023'] < 0 and c['mean_2024'] < 0])}")
     with open(os.path.join(C.OUT, "d", "stable_discovery.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
 
