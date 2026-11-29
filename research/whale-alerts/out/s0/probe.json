@@ -1,0 +1,1047 @@
+{
+ "binance": {
+  "btc_1m_2023": {
+   "first": [
+    1672704000000,
+    "16672.78000000",
+    "16674.12000000",
+    "16655.44000000",
+    "16665.79000000"
+   ],
+   "gaps": 0,
+   "last": [
+    1672763940000,
+    "16647.32000000",
+    "16657.63000000",
+    "16646.54000000",
+    "16655.27000000"
+   ],
+   "n": 1000
+  },
+  "btc_1m_2026": {
+   "first": [
+    1793030400000,
+    "80427.69000000",
+    "80444.00000000",
+    "80374.00000000",
+    "80374.01000000"
+   ],
+   "gaps": 0,
+   "last": [
+    1793090340000,
+    "79813.68000000",
+    "79852.01000000",
+    "79813.68000000",
+    "79818.01000000"
+   ],
+   "n": 1000
+  },
+  "btc_1s_2023": {
+   "first": [
+    1672704000000,
+    "16672.78000000",
+    "16672.92000000",
+    "16672.29000000",
+    "16672.92000000"
+   ],
+   "gaps": 0,
+   "last": [
+    1672704999000,
+    "16685.36000000",
+    "16685.36000000",
+    "16685.06000000",
+    "16685.21000000"
+   ],
+   "n": 1000
+  },
+  "btc_1s_2026": {
+   "first": [
+    1793030640000,
+    "80376.01000000",
+    "80376.01000000",
+    "80376.00000000",
+    "80376.01000000"
+   ],
+   "gaps": 0,
+   "last": [
+    1793031639000,
+    "80253.79000000",
+    "80253.80000000",
+    "80253.79000000",
+    "80253.80000000"
+   ],
+   "n": 1000
+  }
+ },
+ "binance_stats": {
+  "calls": 4,
+  "max_used_weight_1m": 8,
+  "retries": 0,
+  "status": {
+   "200": 4
+  }
+ },
+ "explorers": {
+  "blockstream.info": {
+   "body": "{\"confirmed\":true,\"block_height\":978000,\"block_hash\":\"000000000000000000009b1a0ad2061875defef57afe452ed9cc2582fef62918\",\"block_time\":1795911109}",
+   "status": 200
+  },
+  "hash": "82d4a709fee2526dfa2d72922fe52342426b17cf67f31ed89ad4e00c66a22300",
+  "mempool.space": {
+   "body": "{\"confirmed\":true,\"block_height\":978000,\"block_hash\":\"000000000000000000009b1a0ad2061875defef57afe452ed9cc2582fef62918\",\"block_time\":1795911109}",
+   "status": 200
+  }
+ },
+ "meta": {
+  "git_sha": "be1e8cdc8306253a014f738d7a97cb2d0d337309",
+  "python": "3.13.18",
+  "run_id": "46271051183",
+  "utc": "2026-11-29T14:07:18Z"
+ },
+ "telegram": [
+  {
+   "before": null,
+   "bytes": 103818,
+   "first_utc": "2026-11-27T21:47:30+00:00",
+   "last_utc": "2026-11-29T08:47:30+00:00",
+   "max_id": 105392,
+   "min_id": 105373,
+   "n_alerts": 12,
+   "n_btc_alerts": 8,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "raw_html_snippet": "_more\" data-before=\"105373\"></a></div><div class=\"tgme_widget_message_wrap js-widget_message_wrap\"><div class=\"tgme_widget_message text_not_supported_wrap js-widget_message\" data-post=\"whale_alert_io/105373\" data-view=\"eyJjIjotMTMwOTA0Mzk4OCwicCI6MTA1MzczLCJ0IjoxNzk1OTYxMjM5LCJoIjoiYTg4YmU4MDUzMThkMmYzODNhIn0\">\n  <div class=\"tgme_widget_message_user\"><a href=\"https://t.me/whale_alert_io\"><i class=\"tgme_widget_message_user_photo bgcolor0\" data-content=\"W\"><img src=\"https://cdn4.telesco.pe/file/QHMwm95sqN7G402WP7D9x2w8wjxhG2RawYogkHal5uPIw37LzCFmZtgJ5HPRXNPPC36R80Lum6BcYFTCUPuo_zzcNPpAnnhzHFlwbnTzu2114SkHKm6AakR5yhU6Gi7WNW4Dw0R1KSWJnFUOWKfypU1q6QLTxM73UhGSX8RIDHSbggUeHUqv7VJvjjXxt8JFhPQqlWJfhzYdLaZ6kx75dri6JSTD9guKyu7bTsbsGACziTAsm7ZS2rmz6pskGNPjeRJFE7tdEi1rz7HJkKxmvdXKNFXcu69XBzQbggZ6s061tFlqAorIqRKZ7Cokd2JWxuDQRiUB6a19BODKBp1a-Q.jpg\"></i></a></div>\n  <div class=\"tgme_widget_message_bubble\">\n    \n        <i class=\"tgme_widget_message_bubble_tail\">\n      <svg class=\"bubble_icon\" width=\"9px\" height=\"20px\" viewBox=\"0 0 9 20\">\n        <g fill=\"none\">\n          <path class=\"background\" fill=\"#ffffff\" d=\"M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z\"></path>\n          <path class=\"border_1x\" fill=\"#d7e3ec\" d=\"M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z\"></path>\n          <path class=\"border_2x\" d=\"M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z\"></path>\n          <path class=\"border_3x\" d=\"M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z\"></path>\n        </g>\n      </svg>\n    </i>\n    <div class=\"tgme_widget_message_author accent_color\"><a class=\"tgme_widget_message_owner_name\" href=\"https://t.me/whale_alert_io\"><span dir=\"auto\">Whale Alert</span></a></div>\n\n\n<div class=\"tgme_widget_message_text js-message_text\" dir=\"auto\"><i class=\"emoji\" style=\"background-image:url('//telegram.org/img/emoji/40/F09F9AA8.png')\"><b>\ud83d\udea8</b></i> <i class=\"emoji\" style=\"background-image:url('//telegram.org/img/emoji/40/F09F9AA8.png')\"><b>\ud83d\udea8</b></i> <i class=\"emoji\" style=\"background-image:url('//telegram.org/img/emoji/40/F09F9AA8.png')\"><b>\ud83d\udea8</b></i> <i class=\"emoji\" style=\"background-image:url('//telegram.org/img/emoji/40/F09F9AA8.png')\"><b>\ud83d\udea8</b></i> <i class=\"emoji\" style=\"background-image:url('//telegram.org/img/emoji/40/F09F9AA8.png')\"><b>\ud83d\udea8</b></i> <i class=\"emoji\" style=\"background-image:url('//telegram.org/img/emoji/40/F09F9AA8.png')\"><b>\ud83d\udea8</b></i> <i class=\"emoji\" style=\"background-image:url('//telegram.org/img/emoji/40/F09F9AA8.png')\"><b>\ud83d\udea8</b></i> <i class=\"emoji\" ",
+   "sample": [
+    {
+     "id": 105373,
+     "links": [
+      "https://whale-alert.io/transaction/bitcoin/e3d8275a6dc07f91f763e7a3a13a6d711e2a118e78338e50eb088ea412f552cf"
+     ],
+     "parsed": {
+      "amount": 5357.0,
+      "dir": 0,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "unlabelled",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "BTC",
+      "usd": 320377524.0
+     },
+     "text": "5,357 $BTC (320,377,524 USD) transferred from unknown wallet to unknown wallet Details",
+     "utc": "2026-11-27T21:47:30+00:00"
+    },
+    {
+     "id": 105374,
+     "links": [
+      "https://whale-alert.io/transaction/solana/2W3VJ4Vf9cKJ6VbGr4WpufpfRGHZBaDTU6zvYJZdsbA4K2eNiz2hUHAHFmEYgfFSMV7PnYyCiPNvhdewx7fJbZsS"
+     ],
+     "parsed": null,
+     "text": "250,000,000 $USDC (250,084,625 USD) minted at USDC Treasury Details",
+     "utc": "2026-11-27T22:25:48+00:00"
+    },
+    {
+     "id": 105375,
+     "links": [
+      "https://whale-alert.io/transaction/solana/45G8zyrymW8X4eod6QkzezccccLGaBdcNeRMv7pLg843T2fuSjYrRzrG31jdLAE7im26D23ABMLSyxXeXFJ3x6RF"
+     ],
+     "parsed": null,
+     "text": "250,000,000 $USDC (250,082,750 USD) minted at USDC Treasury Details",
+     "utc": "2026-11-27T22:28:57+00:00"
+    },
+    {
+     "id": 105376,
+     "links": [
+      "https://whale-alert.io/transaction/bitcoin/2084d53371325e9be657ff9e57b5f0aa311e2630f78870bb12782ff4accd597c"
+     ],
+     "parsed": null,
+     "text": "A dormant address containing 0.05 $BTC (2,992 USD) has just been activated after 16.4 years! Details",
+     "utc": "2026-11-27T23:36:46+00:00"
+    }
+   ]
+  },
+  {
+   "before": 100000,
+   "bytes": 100387,
+   "first_utc": "2026-04-25T10:16:17+00:00",
+   "last_utc": "2026-04-27T21:13:20+00:00",
+   "max_id": 99999,
+   "min_id": 99980,
+   "n_alerts": 10,
+   "n_btc_alerts": 5,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 99980,
+     "links": [
+      "https://whale-alert.io/stories/93ab01482b8816/BNB-Chain-becomes-largest-host-for-onchain-AI-agents-150000-deployments-after-43750-rise-peak-agent-traffic-523k-txday-and-18M-agent-DEX-volume"
+     ],
+     "parsed": null,
+     "text": "BNB Chain becomes largest host for on chain AI agents 150,000 deployments after 43,750% rise; peak agent traffic ~523k tx/day and $18M+ agent DEX volume Read Analysis",
+     "utc": "2026-04-25T10:16:17+00:00"
+    },
+    {
+     "id": 99981,
+     "links": [
+      "https://whale-alert.io/stories/94ab01ec5b84d4/KelpDAO-rsETH-exploited-for-290M-Ripple-CTO-Emeritus-questions-LayerZeros-DVN-based-explanation"
+     ],
+     "parsed": null,
+     "text": "KelpDAO rsETH exploited for >$290M; Ripple CTO Emeritus questions LayerZero's DVN-based explanation Read Analysis",
+     "utc": "2026-04-25T10:34:59+00:00"
+    },
+    {
+     "id": 99982,
+     "links": [
+      "https://whale-alert.io/stories/b6ab01146b737c/Litecoin-rolls-back-13-blocks-after-MWEB-zero-day-attackers-used-fork-window-to-attempt-double-spends-against-cross-chain-swaps"
+     ],
+     "parsed": null,
+     "text": "Litecoin rolls back 13 blocks after MWEB zero-day; attackers used fork window to attempt double-spends against cross-chain swaps Read Analysis",
+     "utc": "2026-04-26T08:02:58+00:00"
+    },
+    {
+     "id": 99983,
+     "links": [
+      "https://whale-alert.io/stories/bdab0172193395/Analyst-XRPs-201724-ascending-triangle-points-to-1357-breakout-090-named-ultimate-floor-as-35M-XRP-leave-exchanges-and-ETFs-add-829M"
+     ],
+     "parsed": null,
+     "text": "Analyst: XRP s 2017 24 ascending triangle points to $13.57 breakout; $0.90 named ultimate floor as 35M XRP leave exchanges and ETFs add $82.9M Read Analysis",
+     "utc": "2026-04-26T11:42:26+00:00"
+    }
+   ]
+  },
+  {
+   "before": 90000,
+   "bytes": 102695,
+   "first_utc": "2025-07-18T15:26:44+00:00",
+   "last_utc": "2025-07-18T18:07:37+00:00",
+   "max_id": 89999,
+   "min_id": 89980,
+   "n_alerts": 18,
+   "n_btc_alerts": 6,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 89980,
+     "links": [
+      "?q=%23USDC",
+      "?q=%23Coinbase"
+     ],
+     "parsed": {
+      "amount": 174000000.0,
+      "dir": -1,
+      "dst": "coinbase",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "USDC",
+      "usd": 173939621.0
+     },
+     "text": "174,000,000 #USDC (173,939,621 USD) transferred from unknown wallet to #Coinbase Details",
+     "utc": "2025-07-18T15:26:44+00:00"
+    },
+    {
+     "id": 89981,
+     "links": [
+      "?q=%23USDC",
+      "?q=%23Coinbase"
+     ],
+     "parsed": {
+      "amount": 174000000.0,
+      "dir": -1,
+      "dst": "coinbase",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "USDC",
+      "usd": 173939621.0
+     },
+     "text": "174,000,000 #USDC (173,939,621 USD) transferred from unknown wallet to #Coinbase Details",
+     "utc": "2025-07-18T15:27:55+00:00"
+    },
+    {
+     "id": 89982,
+     "links": [
+      "?q=%23USDC",
+      "?q=%23Coinbase"
+     ],
+     "parsed": {
+      "amount": 174000000.0,
+      "dir": -1,
+      "dst": "coinbase",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "USDC",
+      "usd": 173939621.0
+     },
+     "text": "174,000,000 #USDC (173,939,621 USD) transferred from unknown wallet to #Coinbase Details",
+     "utc": "2025-07-18T15:29:07+00:00"
+    },
+    {
+     "id": 89983,
+     "links": [
+      "?q=%23ADA",
+      "https://whale-alert.io/transaction/cardano/8ad3d454f3496a35cb0d07b0fd32f687f66338b7d60e787fc0a22939e5d8833e"
+     ],
+     "parsed": null,
+     "text": "A fee of 3,700,001 #ADA (3,031,266 USD) has just been paid for a single transaction! Details",
+     "utc": "2025-07-18T15:42:00+00:00"
+    }
+   ]
+  },
+  {
+   "before": 80000,
+   "bytes": 97073,
+   "first_utc": "2024-06-21T11:28:13+00:00",
+   "last_utc": "2024-06-21T21:13:55+00:00",
+   "max_id": 79999,
+   "min_id": 79980,
+   "n_alerts": 20,
+   "n_btc_alerts": 0,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 79980,
+     "links": [
+      "?q=%23USDT",
+      "?q=%23Binance"
+     ],
+     "parsed": {
+      "amount": 49999994.0,
+      "dir": 0,
+      "dst": "huobi",
+      "dst_kind": "exchange",
+      "kind": "inter_exchange",
+      "src": "binance",
+      "src_kind": "exchange",
+      "sym": "USDT",
+      "usd": 50027718.0
+     },
+     "text": "49,999,994 #USDT (50,027,718 USD) transferred from #Binance to #Huobi Details",
+     "utc": "2024-06-21T11:28:13+00:00"
+    },
+    {
+     "id": 79981,
+     "links": [
+      "?q=%23USDT",
+      "?q=%23Binance"
+     ],
+     "parsed": {
+      "amount": 49999994.0,
+      "dir": 0,
+      "dst": "huobi",
+      "dst_kind": "exchange",
+      "kind": "inter_exchange",
+      "src": "binance",
+      "src_kind": "exchange",
+      "sym": "USDT",
+      "usd": 50018718.0
+     },
+     "text": "49,999,994 #USDT (50,018,718 USD) transferred from #Binance to #Huobi Details",
+     "utc": "2024-06-21T11:40:23+00:00"
+    },
+    {
+     "id": 79982,
+     "links": [
+      "?q=%23USDT",
+      "?q=%23Huobi"
+     ],
+     "parsed": {
+      "amount": 200693776.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "huobi",
+      "src_kind": "exchange",
+      "sym": "USDT",
+      "usd": 201014886.0
+     },
+     "text": "200,693,776 #USDT (201,014,886 USD) transferred from #Huobi to unknown wallet Details",
+     "utc": "2024-06-21T11:54:18+00:00"
+    },
+    {
+     "id": 79983,
+     "links": [
+      "?q=%23XRP",
+      "?q=%23Binance"
+     ],
+     "parsed": {
+      "amount": 51627816.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "binance",
+      "src_kind": "exchange",
+      "sym": "XRP",
+      "usd": 25261186.0
+     },
+     "text": "51,627,816 #XRP (25,261,186 USD) transferred from #Binance to unknown wallet Details",
+     "utc": "2024-06-21T13:00:28+00:00"
+    }
+   ]
+  },
+  {
+   "before": 70000,
+   "bytes": 98032,
+   "first_utc": "2023-03-22T11:39:25+00:00",
+   "last_utc": "2023-03-23T01:39:46+00:00",
+   "max_id": 69999,
+   "min_id": 69980,
+   "n_alerts": 17,
+   "n_btc_alerts": 3,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 69980,
+     "links": [
+      "?q=%23USDT",
+      "?q=%23Bitfinex"
+     ],
+     "parsed": {
+      "amount": 52999997.0,
+      "dir": 0,
+      "dst": "kraken",
+      "dst_kind": "exchange",
+      "kind": "inter_exchange",
+      "src": "bitfinex",
+      "src_kind": "exchange",
+      "sym": "USDT",
+      "usd": 53135595.0
+     },
+     "text": "52,999,997 #USDT (53,135,595 USD) transferred from #Bitfinex to #Kraken Details",
+     "utc": "2023-03-22T11:39:25+00:00"
+    },
+    {
+     "id": 69981,
+     "links": [
+      "?q=%23ETH",
+      "?q=%23Bitfinex"
+     ],
+     "parsed": {
+      "amount": 40142.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "bitfinex",
+      "src_kind": "exchange",
+      "sym": "ETH",
+      "usd": 71811570.0
+     },
+     "text": "40,142 #ETH (71,811,570 USD) transferred from #Bitfinex to unknown wallet Details",
+     "utc": "2023-03-22T11:41:25+00:00"
+    },
+    {
+     "id": 69982,
+     "links": [
+      "?q=%23MATIC",
+      "?q=%23Polygon"
+     ],
+     "parsed": {
+      "amount": 5098600.0,
+      "dir": 0,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "unlabelled",
+      "src": "polygon",
+      "src_kind": "other",
+      "sym": "MATIC",
+      "usd": 5823243.0
+     },
+     "text": "5,098,600 #MATIC (5,823,243 USD) transferred from #Polygon to unknown wallet Details",
+     "utc": "2023-03-22T11:43:55+00:00"
+    },
+    {
+     "id": 69983,
+     "links": [
+      "?q=%23BUSD",
+      "https://whale-alert.io/transaction/ethereum/0x57dc3972f44e09822e36dc5654cb9c18251db7579cde9a00b20c11040790cb86"
+     ],
+     "parsed": null,
+     "text": "55,661,211 #BUSD (55,855,893 USD) burned at Paxos Treasury Details",
+     "utc": "2023-03-22T13:33:35+00:00"
+    }
+   ]
+  },
+  {
+   "before": 60000,
+   "bytes": 99862,
+   "first_utc": "2022-03-25T07:20:20+00:00",
+   "last_utc": "2022-03-25T14:05:21+00:00",
+   "max_id": 59999,
+   "min_id": 59980,
+   "n_alerts": 18,
+   "n_btc_alerts": 0,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 59980,
+     "links": [
+      "?q=%23ETH",
+      "?q=%23Bitfinex"
+     ],
+     "parsed": {
+      "amount": 27262.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "bitfinex",
+      "src_kind": "exchange",
+      "sym": "ETH",
+      "usd": 85655162.0
+     },
+     "text": "27,262 #ETH (85,655,162 USD) transferred from #Bitfinex to unknown wallet Details",
+     "utc": "2022-03-25T07:20:20+00:00"
+    },
+    {
+     "id": 59981,
+     "links": [
+      "?q=%23ETH",
+      "?q=%23Bitfinex"
+     ],
+     "parsed": {
+      "amount": 18753.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "bitfinex",
+      "src_kind": "exchange",
+      "sym": "ETH",
+      "usd": 58920121.0
+     },
+     "text": "18,753 #ETH (58,920,121 USD) transferred from #Bitfinex to unknown wallet Details",
+     "utc": "2022-03-25T07:20:21+00:00"
+    },
+    {
+     "id": 59982,
+     "links": [
+      "?q=%23USDT",
+      "?q=%23Binance"
+     ],
+     "parsed": {
+      "amount": 20000000.0,
+      "dir": 1,
+      "dst": "cryptocom",
+      "dst_kind": "other",
+      "kind": "from_exchange",
+      "src": "binance",
+      "src_kind": "exchange",
+      "sym": "USDT",
+      "usd": 20000000.0
+     },
+     "text": "20,000,000 #USDT (20,000,000 USD) transferred from #Binance to #CryptoCom Details",
+     "utc": "2022-03-25T07:27:49+00:00"
+    },
+    {
+     "id": 59983,
+     "links": [
+      "?q=%23USDT",
+      "?q=%23FTX"
+     ],
+     "parsed": {
+      "amount": 300000000.0,
+      "dir": -1,
+      "dst": "ftx",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "tether treasury",
+      "src_kind": "other",
+      "sym": "USDT",
+      "usd": 300000000.0
+     },
+     "text": "300,000,000 #USDT (300,000,000 USD) transferred from Tether Treasury to #FTX Details",
+     "utc": "2022-03-25T07:52:53+00:00"
+    }
+   ]
+  },
+  {
+   "before": 50000,
+   "bytes": 98182,
+   "first_utc": "2021-10-07T16:13:22+00:00",
+   "last_utc": "2021-10-07T17:56:38+00:00",
+   "max_id": 49999,
+   "min_id": 49980,
+   "n_alerts": 20,
+   "n_btc_alerts": 4,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 49980,
+     "links": [
+      "?q=%23USDT",
+      "?q=%23Binance"
+     ],
+     "parsed": {
+      "amount": 35099975.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "binance",
+      "src_kind": "exchange",
+      "sym": "USDT",
+      "usd": 35099975.0
+     },
+     "text": "35,099,975 #USDT (35,099,975 USD) transferred from #Binance to unknown wallet Details",
+     "utc": "2021-10-07T16:13:22+00:00"
+    },
+    {
+     "id": 49981,
+     "links": [
+      "?q=%23BTC",
+      "?q=%23Bitstamp"
+     ],
+     "parsed": {
+      "amount": 393.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "bitstamp",
+      "src_kind": "exchange",
+      "sym": "BTC",
+      "usd": 21162060.0
+     },
+     "text": "393 #BTC (21,162,060 USD) transferred from #Bitstamp to unknown wallet Details",
+     "utc": "2021-10-07T16:26:07+00:00"
+    },
+    {
+     "id": 49982,
+     "links": [
+      "?q=%23USDT",
+      "http://Curve.fi/"
+     ],
+     "parsed": {
+      "amount": 24990939.0,
+      "dir": 0,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "unlabelled",
+      "src": "curve.fi",
+      "src_kind": "other",
+      "sym": "USDT",
+      "usd": 24990939.0
+     },
+     "text": "24,990,939 #USDT (24,990,939 USD) transferred from Curve.fi to unknown wallet Details",
+     "utc": "2021-10-07T16:29:49+00:00"
+    },
+    {
+     "id": 49983,
+     "links": [
+      "?q=%23USDT",
+      "https://whale-alert.io/transaction/ethereum/8153e9d6f7035eaa362412ffd34a4de386497ab17f4926e1c9435e2b15ff54b9"
+     ],
+     "parsed": {
+      "amount": 24984965.0,
+      "dir": 0,
+      "dst": "compound tether",
+      "dst_kind": "other",
+      "kind": "unlabelled",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "USDT",
+      "usd": 24984965.0
+     },
+     "text": "24,984,965 #USDT (24,984,965 USD) transferred from unknown wallet to Compound Tether Details",
+     "utc": "2021-10-07T16:51:24+00:00"
+    }
+   ]
+  },
+  {
+   "before": 40000,
+   "bytes": 96682,
+   "first_utc": "2021-05-22T00:55:11+00:00",
+   "last_utc": "2021-05-22T04:01:40+00:00",
+   "max_id": 39999,
+   "min_id": 39980,
+   "n_alerts": 15,
+   "n_btc_alerts": 2,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 39980,
+     "links": [
+      "?q=%23LEO",
+      "?q=%23FTX"
+     ],
+     "parsed": {
+      "amount": 3000000.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "ftx",
+      "src_kind": "exchange",
+      "sym": "LEO",
+      "usd": 7727037.0
+     },
+     "text": "3,000,000 #LEO (7,727,037 USD) transferred from #FTX to unknown wallet Details",
+     "utc": "2021-05-22T00:55:11+00:00"
+    },
+    {
+     "id": 39981,
+     "links": [
+      "?q=%23ETH",
+      "?q=%23Kraken"
+     ],
+     "parsed": {
+      "amount": 9500.0,
+      "dir": -1,
+      "dst": "kraken",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "ETH",
+      "usd": 23107907.0
+     },
+     "text": "9,500 #ETH (23,107,907 USD) transferred from unknown wallet to #Kraken Details",
+     "utc": "2021-05-22T00:55:53+00:00"
+    },
+    {
+     "id": 39982,
+     "links": [
+      "?q=%23LEO",
+      "?q=%23Bitfinex"
+     ],
+     "parsed": {
+      "amount": 3000085.0,
+      "dir": -1,
+      "dst": "bitfinex",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "LEO",
+      "usd": 7728119.0
+     },
+     "text": "3,000,085 #LEO (7,728,119 USD) transferred from unknown wallet to #Bitfinex Details",
+     "utc": "2021-05-22T01:01:58+00:00"
+    },
+    {
+     "id": 39983,
+     "links": [
+      "?q=%23ETH",
+      "?q=%23Kraken"
+     ],
+     "parsed": {
+      "amount": 8183.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "kraken",
+      "src_kind": "exchange",
+      "sym": "ETH",
+      "usd": 20004386.0
+     },
+     "text": "8,183 #ETH (20,004,386 USD) transferred from #Kraken to unknown wallet Details",
+     "utc": "2021-05-22T01:05:58+00:00"
+    }
+   ]
+  },
+  {
+   "before": 30000,
+   "bytes": 97843,
+   "first_utc": "2021-03-23T22:27:35+00:00",
+   "last_utc": "2021-03-24T02:51:51+00:00",
+   "max_id": 29999,
+   "min_id": 29980,
+   "n_alerts": 20,
+   "n_btc_alerts": 4,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 29980,
+     "links": [
+      "?q=%23XTZ",
+      "?q=%23BtcTurk"
+     ],
+     "parsed": {
+      "amount": 800000.0,
+      "dir": 0,
+      "dst": "btcturk exchange",
+      "dst_kind": "other",
+      "kind": "unlabelled",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "XTZ",
+      "usd": 3272189.0
+     },
+     "text": "800,000 #XTZ (3,272,189 USD) transferred from unknown wallet to #BtcTurk Exchange Details",
+     "utc": "2021-03-23T22:27:35+00:00"
+    },
+    {
+     "id": 29981,
+     "links": [
+      "?q=%23SNX",
+      "?q=%23FTX"
+     ],
+     "parsed": {
+      "amount": 200000.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "ftx",
+      "src_kind": "exchange",
+      "sym": "SNX",
+      "usd": 3479065.0
+     },
+     "text": "200,000 #SNX (3,479,065 USD) transferred from #FTX to unknown wallet Details",
+     "utc": "2021-03-23T22:31:30+00:00"
+    },
+    {
+     "id": 29982,
+     "links": [
+      "?q=%23ETH",
+      "?q=%23Gemini"
+     ],
+     "parsed": {
+      "amount": 5963.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "gemini",
+      "src_kind": "exchange",
+      "sym": "ETH",
+      "usd": 9909855.0
+     },
+     "text": "5,963 #ETH (9,909,855 USD) transferred from #Gemini to unknown wallet Details",
+     "utc": "2021-03-23T23:04:01+00:00"
+    },
+    {
+     "id": 29983,
+     "links": [
+      "?q=%23BTC",
+      "?q=%23Coinbase"
+     ],
+     "parsed": {
+      "amount": 4000.0,
+      "dir": -1,
+      "dst": "coinbase",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "BTC",
+      "usd": 219046531.0
+     },
+     "text": "4,000 #BTC (219,046,531 USD) transferred from unknown wallet to #Coinbase Details",
+     "utc": "2021-03-23T23:51:55+00:00"
+    }
+   ]
+  },
+  {
+   "before": 20000,
+   "bytes": 95649,
+   "first_utc": "2021-01-07T09:30:31+00:00",
+   "last_utc": "2021-01-07T11:57:17+00:00",
+   "max_id": 19999,
+   "min_id": 19980,
+   "n_alerts": 20,
+   "n_btc_alerts": 11,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 19980,
+     "links": [
+      "?q=%23BTC",
+      "?q=%23Binance"
+     ],
+     "parsed": {
+      "amount": 300.0,
+      "dir": -1,
+      "dst": "binance",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "huobi global",
+      "src_kind": "other",
+      "sym": "BTC",
+      "usd": 11090879.0
+     },
+     "text": "300 #BTC (11,090,879 USD) transferred from Huobi Global to #Binance Details",
+     "utc": "2021-01-07T09:30:31+00:00"
+    },
+    {
+     "id": 19981,
+     "links": [
+      "?q=%23BTC",
+      "?q=%23Huobi"
+     ],
+     "parsed": {
+      "amount": 300.0,
+      "dir": 0,
+      "dst": "binance",
+      "dst_kind": "exchange",
+      "kind": "inter_exchange",
+      "src": "huobi",
+      "src_kind": "exchange",
+      "sym": "BTC",
+      "usd": 11111425.0
+     },
+     "text": "300 #BTC (11,111,425 USD) transferred from #Huobi to #Binance Details",
+     "utc": "2021-01-07T09:42:29+00:00"
+    },
+    {
+     "id": 19982,
+     "links": [
+      "?q=%23USDT",
+      "https://whale-alert.io/transaction/ethereum/4b25747343749d40ed0bcd67be8d49be1f576d040b98a8f903b04d4272a1550f"
+     ],
+     "parsed": {
+      "amount": 10000000.0,
+      "dir": 0,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "unlabelled",
+      "src": "tether treasury",
+      "src_kind": "other",
+      "sym": "USDT",
+      "usd": 9998719.0
+     },
+     "text": "10,000,000 #USDT (9,998,719 USD) transferred from Tether Treasury to unknown wallet Details",
+     "utc": "2021-01-07T09:44:43+00:00"
+    },
+    {
+     "id": 19983,
+     "links": [
+      "?q=%23OKB",
+      "?q=%23OKEx"
+     ],
+     "parsed": {
+      "amount": 164999.0,
+      "dir": 0,
+      "dst": "ftx",
+      "dst_kind": "exchange",
+      "kind": "inter_exchange",
+      "src": "okex",
+      "src_kind": "exchange",
+      "sym": "OKB",
+      "usd": 1254776.0
+     },
+     "text": "164,999 #OKB (1,254,776 USD) transferred from #OKEx to #FTX Details",
+     "utc": "2021-01-07T09:50:30+00:00"
+    }
+   ]
+  },
+  {
+   "before": 10000,
+   "bytes": 92499,
+   "first_utc": "2020-04-24T10:23:31+00:00",
+   "last_utc": "2020-04-24T18:05:22+00:00",
+   "max_id": 9999,
+   "min_id": 9980,
+   "n_alerts": 13,
+   "n_btc_alerts": 8,
+   "n_datetime_attrs": 20,
+   "n_messages": 20,
+   "sample": [
+    {
+     "id": 9980,
+     "links": [
+      "?q=%23BTC",
+      "?q=%23Binance"
+     ],
+     "parsed": {
+      "amount": 2500.0,
+      "dir": -1,
+      "dst": "binance",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "BTC",
+      "usd": 18737789.0
+     },
+     "text": "2,500 #BTC (18,737,789 USD) transferred from unknown wallet to #Binance Details",
+     "utc": "2020-04-24T10:23:31+00:00"
+    },
+    {
+     "id": 9981,
+     "links": [
+      "?q=%23BTC",
+      "?q=%23Binance"
+     ],
+     "parsed": {
+      "amount": 1330.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "binance",
+      "src_kind": "exchange",
+      "sym": "BTC",
+      "usd": 10020314.0
+     },
+     "text": "1,330 #BTC (10,020,314 USD) transferred from #Binance to unknown wallet Details",
+     "utc": "2020-04-24T13:06:08+00:00"
+    },
+    {
+     "id": 9982,
+     "links": [
+      "?q=%23BTC",
+      "?q=%23Binance"
+     ],
+     "parsed": {
+      "amount": 980.0,
+      "dir": -1,
+      "dst": "binance",
+      "dst_kind": "exchange",
+      "kind": "to_exchange",
+      "src": "unknown wallet",
+      "src_kind": "unknown",
+      "sym": "BTC",
+      "usd": 7322453.0
+     },
+     "text": "980 #BTC (7,322,453 USD) transferred from unknown wallet to #Binance Details",
+     "utc": "2020-04-24T13:21:56+00:00"
+    },
+    {
+     "id": 9983,
+     "links": [
+      "?q=%23BTC",
+      "?q=%23OKEx"
+     ],
+     "parsed": {
+      "amount": 750.0,
+      "dir": 1,
+      "dst": "unknown wallet",
+      "dst_kind": "unknown",
+      "kind": "from_exchange",
+      "src": "okex",
+      "src_kind": "exchange",
+      "sym": "BTC",
+      "usd": 5638804.0
+     },
+     "text": "750 #BTC (5,638,804 USD) transferred from #OKEx to unknown wallet Details",
+     "utc": "2020-04-24T13:35:35+00:00"
+    }
+   ]
+  }
+ ],
+ "telegram_stats": {
+  "calls": 11,
+  "retries": 0,
+  "status": {
+   "200": 11
+  }
+ }
+}
