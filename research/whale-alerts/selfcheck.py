@@ -121,7 +121,23 @@ def check_prices():
     assert {r[0] for r in rows} == {1, 2}, rows
 
 
+def check_chain():
+    import s4_chain as S4
+    tx = {"txid": "ab" * 32, "fee": 1500, "weight": 800, "status": {"confirmed": True, "block_height": 800000, "block_time": 1690000000},
+          "vin": [{"txid": "11" * 32, "vout": 0, "prevout": {"scriptpubkey_address": "bc1qsender", "value": 60_000_000_000}},
+                  {"txid": "22" * 32, "vout": 1, "prevout": {"scriptpubkey_address": "bc1qsender", "value": 40_000_000_000}},
+                  {"txid": "33" * 32, "vout": 0, "prevout": {"scriptpubkey_address": "bc1qother", "value": 1_000_000}}],
+          "vout": [{"scriptpubkey_address": "bc1qexchange", "value": 99_000_000_000}, {"scriptpubkey_address": "bc1qsender", "value": 1_000_998_500}]}
+    d = S4.compact(tx)
+    assert (d["ni"], d["no"], d["nia"], d["noa"], d["bt"], d["fee"]) == (3, 2, 2, 2, 1690000000, 1500), d
+    assert d["in"][0] == ("bc1qsender", 100_000_000_000) and d["out"][0] == ("bc1qexchange", 99_000_000_000)
+    assert d["prev"][0] == ["11" * 32, 60_000_000_000] and d["vi"] - d["vo"] == 1500
+    rows, m = S2.event_rows(Fake(), [(1, 1_700_000_100, "to_exchange")], cap_requests=100, workers=1, offsets=(-300, 0, 5, 900))
+    assert [abs(float(x) - f(1_700_000_100 + o)) < 0.006 for x, o in zip(rows[0][2:], (-300, 0, 5, 900))] == [True] * 4
+
+
 if __name__ == "__main__":
+    check_chain()
     check_parsers()
     check_storage()
     check_prices()

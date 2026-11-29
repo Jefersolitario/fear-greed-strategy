@@ -63,11 +63,12 @@ def fetch_minutes(client, start_ms: int, end_ms: int, workers: int = 8):
     return filled, {"bars": int(got), "minutes": int(n), "gaps_filled": int(gaps), "leading_missing": lead}
 
 
-def merge_windows(times: list[int], pad: int = PAD) -> list[list[int]]:
-    """Merged half-open second ranges [a, b) that cover [t - pad, t + pad] for every t."""
+def merge_windows(times: list[int], pad: int = PAD, pad_after: int | None = None) -> list[list[int]]:
+    """Merged half-open second ranges [a, b) that cover [t - pad, t + pad_after] for every t."""
+    pad_after = pad if pad_after is None else pad_after
     out: list[list[int]] = []
     for t in sorted(times):
-        a, b = t - pad, t + pad + 1
+        a, b = t - pad, t + pad_after + 1
         if out and a <= out[-1][1]:
             out[-1][1] = max(out[-1][1], b)
         else:
@@ -87,15 +88,16 @@ def fetch_seconds(client, a: int, b: int) -> np.ndarray:
     return C.forward_fill(arr)[0]
 
 
-def event_rows(client, alerts, cap_requests: int, workers: int = 8, budget_s: float = 1e9):
+def event_rows(client, alerts, cap_requests: int, workers: int = 8, budget_s: float = 1e9, offsets=C.OFFSETS):
     """One row per alert: the 1-second price at each offset. Directional alerts first if the cap binds."""
+    before, after = -min(offsets), max(offsets)
     rng = np.random.default_rng(C.SEED + 2)
     directional = [a for a in alerts if a[2] in ("to_exchange", "from_exchange")]
     others = [a for a in alerts if a[2] not in ("to_exchange", "from_exchange")]
     chosen = list(directional)
 
     def n_requests(sel):
-        return sum(-(-(b - a) // 1000) for a, b in merge_windows([t for _, t, _ in sel]))
+        return sum(-(-(b - a) // 1000) for a, b in merge_windows([t for _, t, _ in sel], before, after))
 
     order = rng.permutation(len(others))
     lo, hi = 0, len(others)
@@ -109,7 +111,7 @@ def event_rows(client, alerts, cap_requests: int, workers: int = 8, budget_s: fl
             else:
                 hi = mid - 1
         chosen += [others[i] for i in order[:lo]]
-    windows = merge_windows([t for _, t, _ in chosen])
+    windows = merge_windows([t for _, t, _ in chosen], before, after)
     starts = [w[0] for w in windows]
     by_win: dict[int, list] = {}
     for mid, t, kind in chosen:
@@ -127,7 +129,7 @@ def event_rows(client, alerts, cap_requests: int, workers: int = 8, budget_s: fl
         arr = fetch_seconds(client, a, b)
         rows = []
         for mid, t in by_win.get(k, []):
-            rows.append([mid, t] + [f"{arr[t + o - a]:.2f}" if np.isfinite(arr[t + o - a]) else "" for o in C.OFFSETS])
+            rows.append([mid, t] + [f"{arr[t + o - a]:.2f}" if np.isfinite(arr[t + o - a]) else "" for o in offsets])
         done[0] += 1
         if done[0] % 500 == 0:
             log(f"  windows {done[0]}/{len(windows)}")

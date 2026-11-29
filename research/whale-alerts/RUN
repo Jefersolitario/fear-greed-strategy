@@ -1,1 +1,1 @@
-alerts,prices,blocks   # run 2: alert history since 2023, prices, block-time sample
+others,chain,blockpx   # run 3: non-transfer messages from the cache, every alert transaction from the chain, block-clock prices

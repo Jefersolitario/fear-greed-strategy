@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: claude/research-whale-alerts   # the branch head, so a queued run sees the outputs of the run before it
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
