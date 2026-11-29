@@ -1,0 +1,80 @@
+=== A. Timing or regime? Rule: long for 24h after a stablecoin exchange alert of 100M USD or more; alerts moved by k days
+   k  net/day alpha/day  Sharpe
+ -10   +13.00     +4.84   +1.67
+  -9    +2.68     -5.88   +0.33
+  -8    -0.75    -11.39   -0.09
+  -7   +12.72     +2.72   +1.48
+  -6   +14.44     +5.68   +1.82
+  -5   +14.73     +4.52   +1.70
+  -4   +15.01     +4.93   +1.77
+  -3   +15.16     +5.74   +1.83
+  -2   +10.65     -0.89   +1.16
+  -1    +5.95     -5.25   +0.66
+  +0   +19.95    +11.15   +2.47   <- as it happened
+  +1   +14.35     +4.15   +1.67
+  +2    +4.86     -4.47   +0.59
+  +3   +14.21     +4.05   +1.64
+  +4   +15.07     +7.34   +2.01
+  +5    +2.05     -6.07   +0.27
+  +6    +6.33     -2.87   +0.76
+  +7    +4.48     -4.18   +0.57
+  +8    +6.40     -1.21   +0.85
+  +9    +9.05     +0.20   +1.16
+ +10    +6.49     -2.80   +0.79
+
+=== B. Threshold and hold grid (any direction -> long): alpha a day (bps) / t / placebo p of the alpha
+ threshold alerts                  6h                 12h                 24h                 48h                 72h
+        0M   2664   -9.4 /-2.16 /0.223   +2.4 /+0.56 /0.008   +1.8 /+0.48 /0.099   -2.6 /-0.90 /0.562   -3.1 /-1.49 /0.860
+       50M   2661   -9.5 /-2.17 /0.231   +2.4 /+0.56 /0.008   +1.8 /+0.47 /0.099   -2.6 /-0.90 /0.562   -3.1 /-1.49 /0.860
+      100M    680   -4.8 /-1.48 /0.496   +2.7 /+0.78 /0.033  +11.1 /+2.53 /0.008   +7.6 /+1.77 /0.041   +5.9 /+1.38 /0.099
+      150M    374   -0.9 /-0.34 /0.231   +4.9 /+1.69 /0.017  +11.8 /+3.28 /0.008   +9.5 /+2.39 /0.008   +9.2 /+2.08 /0.008
+      200M    222   -0.8 /-0.34 /0.306   +4.2 /+1.60 /0.025  +10.4 /+3.38 /0.008   +9.0 /+2.49 /0.025   +8.9 /+2.12 /0.025
+      300M     74   +0.4 /+0.30 /0.157   +3.0 /+1.82 /0.017   +4.8 /+2.45 /0.008   +5.6 /+1.94 /0.008   +4.8 /+1.64 /0.107
+      500M     29   +1.4 /+1.86 /0.017   +1.8 /+1.51 /0.033   +2.5 /+1.86 /0.025   +3.4 /+1.83 /0.017   +3.8 /+1.92 /0.025
+same, to exchanges only
+        0M   1566   -8.0 /-1.86 /0.198   -1.5 /-0.37 /0.099   +0.5 /+0.14 /0.124   -1.4 /-0.46 /0.364   -2.6 /-1.21 /0.752
+       50M   1563   -8.1 /-1.87 /0.198   -1.5 /-0.36 /0.099   +0.5 /+0.14 /0.124   -1.4 /-0.46 /0.364   -2.6 /-1.21 /0.752
+      100M    418   -1.8 /-0.63 /0.215   +4.6 /+1.41 /0.017  +12.3 /+2.90 /0.008  +12.7 /+2.88 /0.008  +11.4 /+2.49 /0.008
+      200M    142   +1.3 /+0.79 /0.041   +4.4 /+1.86 /0.017   +8.9 /+3.10 /0.008   +7.1 /+2.09 /0.066   +8.8 /+2.21 /0.025
+      500M     13   +0.7 /+2.11 /0.066   +1.3 /+1.16 /0.025   +2.0 /+1.56 /0.025   +2.1 /+1.38 /0.066   +2.3 /+1.39 /0.107
+same, from exchanges only
+        0M   1098   -1.4 /-0.37 /0.025   +7.2 /+1.59 /0.008   +5.6 /+1.16 /0.017   +3.6 /+0.93 /0.066   +1.8 /+0.56 /0.132
+       50M   1098   -1.4 /-0.37 /0.025   +7.2 /+1.59 /0.008   +5.6 /+1.16 /0.017   +3.6 /+0.93 /0.066   +1.8 /+0.56 /0.132
+      100M    262   -0.7 /-0.25 /0.198   +4.6 /+1.72 /0.008   +8.7 /+2.80 /0.008   +6.9 /+1.73 /0.058   +1.3 /+0.30 /0.347
+      200M     80   -0.8 /-0.45 /0.488   +2.9 /+1.49 /0.017   +6.2 /+2.88 /0.008   +8.3 /+2.90 /0.008   +4.0 /+1.24 /0.157
+      500M     16   +1.1 /+1.86 /0.017   +2.0 /+2.01 /0.017   +2.4 /+2.04 /0.017   +3.6 /+2.42 /0.008   +4.1 /+2.48 /0.008
+
+=== C. Is it more than price momentum?
+hourly grid, 17352 hours; forward 24h return (bps); share of hours with the rule on: 0.34
+   mean forward 24h return with the rule on +58.0, off +6.2
+   const +6.232 (t +0.65), rule on +51.749 (t +3.17)
+   const +5.852 (t +0.60), rule on +51.503 (t +3.22), past 24h -0.023 (t -0.55), past 3d +0.025 (t +1.06), past 7d -0.005 (t -0.27)
+   const -20.143 (t -1.23), rule on +42.940 (t +2.53), past 24h -0.025 (t -0.61), past 3d +0.023 (t +0.98), past 7d -0.003 (t -0.20), activity 24h +0.039 (t +1.83)
+   const +1.306 (t +0.13), log(1+alerts in 24h) +59.207 (t +4.43), past 24h -0.028 (t -0.69), past 3d +0.025 (t +1.08), past 7d -0.009 (t -0.52)
+   Bitcoin's move in the 24h before the rule switched on: mean +49.7 bps; in the hour before +8.4 bps
+   momentum rule (long for the next hour whenever the past 1d return is in its top 34%): mean forward 24h +35.6 bps vs +17.6 off
+   momentum rule (long for the next hour whenever the past 3d return is in its top 34%): mean forward 24h +43.2 bps vs +13.7 off
+   momentum rule (long for the next hour whenever the past 7d return is in its top 34%): mean forward 24h +31.5 bps vs +19.7 off
+   rule on and Bitcoin up over the last 24h: +65.7 (0.18 of hours); rule on and Bitcoin down: +49.2 (0.16); rule off and up: +9.6; rule off and down: +2.4
+
+=== D. Half-years, rule: 100M or more, any direction, 24h
+   2023H1: net +31.57 bps a day, Sharpe +3.47, alpha +15.90; holding Bitcoin +33.75 a day
+   2023H2: net +11.83 bps a day, Sharpe +2.15, alpha  +6.91; holding Bitcoin +17.80 a day
+   2024H1: net +21.95 bps a day, Sharpe +2.83, alpha +15.86; holding Bitcoin +21.71 a day
+   2024H2: net +14.66 bps a day, Sharpe +1.55, alpha  +5.10; holding Bitcoin +21.70 a day
+   whole period: in the market 0.34 of the time, 154 round trips, net +19.95 bps a day, Sharpe 2.47; worst day -686 bps, max drawdown 20.2%
+   entering 0 minutes later: net +19.95 bps a day, alpha +11.15
+   entering 5 minutes later: net +19.38 bps a day, alpha +10.49
+   entering 60 minutes later: net +20.71 bps a day, alpha +11.68
+   entering 240 minutes later: net +21.45 bps a day, alpha +12.41
+
+=== E. Best of the family of state rules under the placebo (19 event sets x 3 holds)
+   largest standardised alpha in the family: +3.20 (stable: to exchange >=100M -> long 1440m); placebo best-of-family: median +2.10, 95th pct +2.89, max +3.71; share of shifts at least as high 0.017
+      stable: to exchange >=100M -> long 1440m                   standardised alpha +3.20, Sharpe +2.66
+      stable: any exchange alert >=100M -> long 1440m            standardised alpha +2.95, Sharpe +2.47
+      stable: to exchange >=100M -> long 2880m                   standardised alpha +2.92, Sharpe +2.68
+      stable: from exchange >=100M -> long 1440m                 standardised alpha +2.60, Sharpe +2.27
+      stable: from exchange -> long 1440m                        standardised alpha +2.50, Sharpe +1.96
+      stable: Tether Treasury on either side -> long 1440m       standardised alpha +2.44, Sharpe +2.06
+      stable: USDT exchange alert -> long 1440m                  standardised alpha +2.36, Sharpe +2.04
+      stable: from exchange -> long 240m                         standardised alpha +2.15, Sharpe +0.43
