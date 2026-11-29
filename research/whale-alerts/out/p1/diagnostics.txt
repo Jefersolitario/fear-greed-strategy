@@ -1,0 +1,47 @@
+=== G1. Copy-signed return by size of the alert (post hoc)
+  USD size of directional alerts: median 66M, 90th pct 179M, 99th pct 718M, max 3162M
+  below the median                               n= 3407 | 5 min  +0.46 bps (t +1.23) | 15 min  +0.60 bps (t +0.97) | 60 min  -0.67 bps (t -0.56)
+  median to 90th percentile                      n= 2725 | 5 min  +0.61 bps (t +1.64) | 15 min  -0.02 bps (t -0.03) | 60 min  -1.00 bps (t -0.94)
+  top 10%                                        n=  682 | 5 min  -0.15 bps (t -0.21) | 15 min  +0.60 bps (t +0.37) | 60 min  +4.92 bps (t +1.74)
+  top 1%                                         n=   69 | 5 min  +1.43 bps (t +1.00) | 15 min  +0.79 bps (t +0.32) | 60 min  -4.09 bps (t -0.75)
+=== G2. Deposits to an exchange (copy = short), by venue and by year (post hoc)
+  to binance                                     n=  448 | 5 min  +0.28 bps (t +0.31) | 15 min  -1.25 bps (t -0.93) | 60 min  -2.92 bps (t -1.04)
+  to coinbase                                    n=  951 | 5 min  +2.21 bps (t +2.07) | 15 min  +2.67 bps (t +1.71) | 60 min  +1.23 bps (t +0.48)
+  to coinbase institutional                      n= 1193 | 5 min  +0.87 bps (t +1.32) | 15 min  +0.09 bps (t +0.08) | 60 min  -0.34 bps (t -0.15)
+  to kraken                                      n=  204 | 5 min  +1.89 bps (t +1.73) | 15 min  +3.01 bps (t +1.30) | 60 min +12.35 bps (t +2.75)
+  to bitfinex                                    n=   66 | 5 min  +2.68 bps (t +1.47) | 15 min  +2.42 bps (t +0.74) | 60 min  +7.31 bps (t +1.08)
+  to okex                                        n=   62 | 5 min  +1.28 bps (t +1.29) | 15 min  +1.84 bps (t +1.22) | 60 min  -4.86 bps (t -1.33)
+  to gemini                                      n=   58 | 5 min  +2.38 bps (t +1.15) | 15 min  +4.31 bps (t +1.07) | 60 min  +5.48 bps (t +0.63)
+  to robinhood                                   n=   64 | 5 min  +7.26 bps (t +1.42) | 15 min  +7.57 bps (t +1.26) | 60 min  +8.50 bps (t +1.03)
+  to an exchange, 2023                           n=  554 | 5 min  +1.05 bps (t +1.61) | 15 min  +0.21 bps (t +0.20) | 60 min  +5.63 bps (t +2.56)
+  to an exchange, 2024                           n=  640 | 5 min  +5.36 bps (t +3.16) | 15 min  +6.74 bps (t +2.64) | 60 min  +3.81 bps (t +0.89)
+  to an exchange, 2025                           n=  842 | 5 min  +1.26 bps (t +2.55) | 15 min  +1.18 bps (t +1.20) | 60 min  +1.14 bps (t +0.50)
+  to an exchange, 2026                           n= 1142 | 5 min  -0.40 bps (t -0.55) | 15 min  -1.60 bps (t -1.48) | 60 min  -2.06 bps (t -0.87)
+=== G3. Withdrawals from an exchange (copy = long), by venue and by year (post hoc)
+  from binance                                   n=  414 | 5 min  -0.23 bps (t -0.28) | 15 min  -0.49 bps (t -0.22) | 60 min  -2.85 bps (t -0.97)
+  from coinbase                                  n=  749 | 5 min  +0.37 bps (t +0.52) | 15 min  +0.90 bps (t +0.59) | 60 min  -1.05 bps (t -0.33)
+  from coinbase institutional                    n= 1230 | 5 min  -0.32 bps (t -0.61) | 15 min  +0.39 bps (t +0.39) | 60 min  +0.86 bps (t +0.35)
+  from kraken                                    n=  743 | 5 min  -0.84 bps (t -1.38) | 15 min  -2.53 bps (t -2.43) | 60 min  -2.21 bps (t -1.04)
+  from bitfinex                                  n=   63 | 5 min  -4.63 bps (t -2.01) | 15 min  +1.26 bps (t +0.31) | 60 min  -1.29 bps (t -0.19)
+  from okex                                      n=   61 | 5 min  -0.41 bps (t -0.39) | 15 min  +2.19 bps (t +1.09) | 60 min  -9.75 bps (t -2.17)
+  from gemini                                    n=   97 | 5 min  +1.32 bps (t +0.75) | 15 min  -2.59 bps (t -0.82) | 60 min -10.70 bps (t -2.00)
+  from robinhood                                 n=   70 | 5 min  +1.93 bps (t +1.01) | 15 min  +4.81 bps (t +0.86) | 60 min  -9.31 bps (t -0.96)
+  from an exchange, 2023                         n=  324 | 5 min  -1.23 bps (t -1.47) | 15 min  -1.46 bps (t -0.88) | 60 min  -1.10 bps (t -0.30)
+  from an exchange, 2024                         n=  902 | 5 min  -0.94 bps (t -1.35) | 15 min  -0.41 bps (t -0.28) | 60 min  -8.14 bps (t -2.43)
+  from an exchange, 2025                         n= 1072 | 5 min  +0.44 bps (t +0.96) | 15 min  -0.15 bps (t -0.19) | 60 min  -0.38 bps (t -0.20)
+  from an exchange, 2026                         n= 1338 | 5 min  -0.53 bps (t -1.18) | 15 min  -0.14 bps (t -0.13) | 60 min  +1.70 bps (t +0.72)
+=== G4. Distribution of the copy-signed return per trade, all directional alerts
+   5 min: sd 17.5 bps | 5th pct -25.1 | 25th -6.9 | 75th +8.0 | 95th +26.3 | share above the 14 bps cost 14.1% | share below -14 bps 12.4%
+  15 min: sd 31.0 bps | 5th pct -43.3 | 25th -12.8 | 75th +13.4 | 95th +44.6 | share above the 14 bps cost 24.2% | share below -14 bps 23.5%
+  60 min: sd 59.2 bps | 5th pct -88.8 | 25th -24.8 | 75th +24.9 | 95th +84.2 | share above the 14 bps cost 34.8% | share below -14 bps 34.6%
+=== G5. Is the market more active after the alert than before it? Mean absolute move (bps), 1-second prices
+  directional  60 s before 5.02 | 60 s after (t..t+60) 5.02 | 5 min before 11.64 | 5 min after 11.50 | 10 min before 16.39 | 10 min after 16.29
+  unlabelled   60 s before 4.98 | 60 s after (t..t+60) 5.04 | 5 min before 11.23 | 5 min after 11.74 | 10 min before 15.91 | 10 min after 16.50
+=== G6. Fast moves (0.4 percent within 60 s) BEFORE the alert against after it (6729 directional alerts)
+  within  5 min: before the alert 4.03% | after the alert 3.74%
+  within 15 min: before the alert 7.48% | after the alert 7.71%
+  within 60 min: before the alert 17.51% | after the alert 17.34%
+=== G7. The 44 alerts read by hand on 29 Nov (dates reconstructed) against the collected history
+  found 44 of 44 by message id; date and minute identical: 44; amount and USD identical: 44
+=== G8. Alerts per day and clustering
+  directional alerts per active day: median 4, 90th pct 14, max 45 | share of alerts within 60 s of the previous one: 5.9%, within 10 min: 22.4%
