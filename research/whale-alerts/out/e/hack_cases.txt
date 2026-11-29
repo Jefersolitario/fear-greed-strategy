@@ -1,0 +1,86 @@
+
+=== Binance hack, 29 Oct 2026 (theft began 20:05 UTC on XRP, 20:20 on Ethereum and Bitcoin, per the public timeline)
+tracker posts from the exchange in the window (UTC), Bitcoin's price at the post, and how the rules read a Bitcoin alert:
+   20:06:03   XRP    236M  binance -> unknown new wallet   BTC 80,278
+   20:11:34   SOL     95M  binance -> unknown new wallet   BTC 80,262
+   20:23:53  USDT    612M  binance -> unknown wallet   BTC 80,333
+   20:26:14   ETH     65M  binance -> unknown wallet   BTC 80,318
+   20:30:28   BTC    614M  binance -> unknown new wallet   BTC 80,396   copy rule: LONG; same-entity flag: no
+   20:31:29   BTC    237M  binance -> unknown new wallet   BTC 80,429   copy rule: LONG; same-entity flag: no
+   20:32:30   BTC    378M  binance -> unknown new wallet   BTC 80,465   copy rule: LONG; same-entity flag: no
+   20:33:30   BTC    113M  binance -> unknown new wallet   BTC 80,213   copy rule: LONG; same-entity flag: no
+   20:42:49  USDC    780M  binance -> unknown wallet   BTC 79,627
+   23:03:27  USDT    303M  binance -> unknown wallet   BTC 78,847
+   23:55:25  HYPE    197M  unknown wallet -> binance   BTC 78,115
+Bitcoin from the first post of the window:
+   +   5 min: -0.02%   (price 80,262)
+   +  15 min: +0.17%   (price 80,417)
+   +  30 min: -0.43%   (price 79,934)
+   +  60 min: -1.54%   (price 79,050)
+   + 120 min: -1.84%   (price 78,814)
+   + 240 min: -2.73%   (price 78,115)
+   + 480 min: -2.95%   (price 77,948)
+   +1440 min: -4.19%   (price 76,986)
+   low of the next 24h: -5.04% after 1367 minutes
+Bitcoin between the marks:
+   19:05 UTC  one hour before the theft                                  BTC 80,846
+   20:05 UTC  theft begins (XRP)                                         BTC 80,412   (-0.54% since the previous mark)
+   20:06 UTC  tracker's first post: XRP leaves Binance                   BTC 80,278   (-0.17% since the previous mark)
+   20:30 UTC  tracker's first Bitcoin post: 7,636 BTC leave Binance      BTC 80,396   (+0.15% since the previous mark)
+   20:34 UTC  last of the four Bitcoin posts                             BTC 80,069   (-0.41% since the previous mark)
+   21:01 UTC  Tether freezes wallets                                     BTC 78,876   (-1.50% since the previous mark)
+   21:10 UTC  tracker posts the first freeze                             BTC 79,175   (+0.38% since the previous mark)
+   21:41 UTC  tracker's first post labelled as the hack                  BTC 79,487   (+0.39% since the previous mark)
+   00:00 UTC  midnight                                                   BTC 77,992   (-1.90% since the previous mark)
+   08:00 UTC  next morning                                               BTC 78,186   (+0.25% since the previous mark)
+largest 5-minute falls in the window: 20:01 -0.70%; 20:40 -1.26%; 23:42 -0.66%; 00:18 -0.82%
+
+=== Bybit hack, 21 Feb 2025 (cold wallet drained 14:13-14:16 UTC; the chief executive confirmed at 15:44 UTC)
+tracker posts from the exchange in the window (UTC), Bitcoin's price at the post, and how the rules read a Bitcoin alert:
+   14:22:02   ETH   1133M  bybit -> unknown wallet   BTC 99,068
+   16:00:12  USDT    561M  unknown wallet -> bybit   BTC 98,104
+   18:01:56   XRP    103M  unknown wallet -> bybit   BTC 96,952
+   19:44:47   ETH    106M  bitget -> bybit   BTC 95,591
+Bitcoin from the first post of the window:
+   +   5 min: -0.02%   (price 99,045)
+   +  15 min: -0.48%   (price 98,595)
+   +  30 min: -0.49%   (price 98,584)
+   +  60 min: -0.54%   (price 98,538)
+   + 120 min: -0.36%   (price 98,708)
+   + 240 min: -2.03%   (price 97,075)
+   + 480 min: -3.62%   (price 95,550)
+   +1440 min: -2.40%   (price 96,717)
+   low of the next 24h: -4.18% after 397 minutes
+Bitcoin between the marks:
+   13:15 UTC  one hour before                                            BTC 99,317
+   14:16 UTC  drain                                                      BTC 99,087   (-0.23% since the previous mark)
+   15:16 UTC  one hour later                                             BTC 99,191   (+0.11% since the previous mark)
+   15:44 UTC  chief executive confirms                                   BTC 97,233   (-1.99% since the previous mark)
+   16:44 UTC  one hour after confirmation                                BTC 98,436   (+1.23% since the previous mark)
+   23:59 UTC  end of day                                                 BTC 96,175   (-2.32% since the previous mark)
+largest 5-minute falls in the window: 15:21 -1.36%; 15:33 -0.50%; 19:15 -0.48%; 19:37 -0.74%
+
+=== The same footprint in the whole history: within 30 minutes, withdrawals from one exchange to non-exchange wallets in at least 3 different coins, 500M USD or more in total
+   found 12 bursts since 2023; Bitcoin after the alert that completes the burst:
+   2023-12-26 10:00 binance                 3 alerts, 3 coins,  0.50bn USD   +1h +0.55%  +4h +0.72%  +24h +0.76%
+   2024-03-08 08:28 binance                 3 alerts, 3 coins,  1.07bn USD   +1h +0.13%  +4h +0.60%  +24h +1.88%
+   2024-11-26 07:48 binance                 4 alerts, 4 coins,  0.52bn USD   +1h -1.06%  +4h -2.15%  +24h -0.22%
+   2025-02-05 18:18 kraken                  3 alerts, 3 coins,  0.87bn USD   +1h -0.19%  +4h -0.29%  +24h -0.67%
+   2025-02-14 05:56 coincheck               3 alerts, 3 coins,  0.58bn USD   +1h +0.10%  +4h +0.48%  +24h +0.92%
+   2025-05-15 11:56 coinbase                3 alerts, 3 coins,  0.96bn USD   +1h +0.23%  +4h +0.89%  +24h +1.29%
+   2025-07-31 18:33 kraken                  3 alerts, 3 coins,  0.69bn USD   +1h -0.61%  +4h -1.35%  +24h -3.14%
+   2025-08-12 07:34 binance                 4 alerts, 3 coins,  0.65bn USD   +1h -0.27%  +4h -0.35%  +24h +0.25%
+   2025-08-14 07:21 binance                 4 alerts, 4 coins,  0.61bn USD   +1h +0.09%  +4h -0.68%  +24h -2.33%
+   2026-03-22 11:14 okex                    9 alerts, 3 coins,  1.46bn USD   +1h -0.52%  +4h +0.30%  +24h +3.64%
+   2026-10-29 20:23 binance                 3 alerts, 3 coins,  0.94bn USD   +1h -1.17%  +4h -4.15%  +24h -4.43%
+   2026-11-01 08:28 binance                 3 alerts, 3 coins,  0.56bn USD   +1h -0.00%  +4h -0.24%  +24h +0.11%
+   mean +1h -0.23%, +4h -0.52%, +24h -0.16%; share followed by a fall over 24h: 42% of 12
+
+=== Alerts that name a seller with a known reason to sell, or a hacker (any coin): Bitcoin afterwards
+   mtgox                       11 alerts on   5 days: +15 min  -26.8 bps, +1h  -37.6, +4h  -26.6, +24h   +12.6
+   ftx estate / alameda        17 alerts on   8 days: +15 min  +10.1 bps, +1h   +4.4, +4h   +6.8, +24h   -64.6
+   celsius                      9 alerts on   7 days: +15 min   +7.4 bps, +1h  +13.7, +4h  -22.0, +24h   +67.0
+   genesis trading             16 alerts on   9 days: +15 min   +8.2 bps, +1h  -17.8, +4h  -23.2, +24h   -82.9
+   hack or exploit wallets     13 alerts on   7 days: +15 min   -7.7 bps, +1h   +5.9, +4h -102.5, +24h   +50.9
+   jump trading                26 alerts on  19 days: +15 min   +2.3 bps, +1h  -18.4, +4h  -71.1, +24h   -32.3
+   wintermute                  89 alerts on  68 days: +15 min   +0.7 bps, +1h   -7.8, +4h   -7.1, +24h   -23.9

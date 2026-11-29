@@ -1,6 +1,6 @@
 # Copying big whale moves (Bitcoin, then ETH, XRP, DOGE, ADA): literature and backtest
 
-**Status (29 Nov 2026; updated the same day with four more coins, a review of the resolution, a minute-level test and a filter search):** finished. Verdict: **no edge at any horizon tested, from 10 seconds to 30 days, with or without filters. Evidence grade: none.** The filter search (section 15) removed the exchanges' own transfers using each alert's real transaction, tested the block clock, and searched about 3,000 filter combinations on 2023-24. Five rules were locked in writing and tested once on 2025-26: all five failed, including a stablecoin rule with a Sharpe of 2.8 in the search period and -1.2 in the test. No strategy was built and nothing was added to the dashboard. No independent reviewer has run on this study; the session that ran it recomputed key numbers with separate code.
+**Status (29 Nov 2026; updated the same day with four more coins, a review of the resolution, a minute-level test and a filter search):** finished. Verdict: **no edge at any horizon tested, from 10 seconds to 30 days, with or without filters. Evidence grade: none.** The filter search (section 15) removed the exchanges' own transfers using each alert's real transaction, tested the block clock, and searched about 3,000 filter combinations on 2023-24. Five rules were locked in writing and tested once on 2025-26: all five failed, including a stablecoin rule with a Sharpe of 2.8 in the search period and -1.2 in the test. Section 16 (same day) looks at the two exchange hacks in the sample: the on-chain footprint was public 30 to 60 minutes before Bitcoin fell 2% to 5%, but the copy rule read both the wrong way. That is an event alarm resting on two cases, not a tested strategy, and it narrows the verdict to the systematic trade. No strategy was built and nothing was added to the dashboard. No independent reviewer has run on this study; the session that ran it recomputed key numbers with separate code.
 
 **Three versions of the idea, all tested.**
 - **Slow (sections 1 to 12):** daily balance changes of big addresses, traded 24 to 48 hours after the transfer, held 1 to 30 days. No edge on Bitcoin, ETH, XRP, DOGE or ADA.
@@ -524,3 +524,86 @@ Public Whale Alert messages do not give a tradeable direction for Bitcoin, on th
 ### 15.11 Where this leaves the idea
 
 Anonymous transfers are closed: daily balances, live alerts, filtered alerts and stablecoin flows all give nothing that survives a test on unseen data. What has not been tested is a different kind of whale: accounts whose positions and past PnL are public (for example on Hyperliquid), where skill can be measured before copying. That is a new study, not a filter on this one.
+
+## 16. The hack cases: what the average hides (29 Nov 2026)
+
+The owner's objection to section 15: it is hard to believe there is no edge; look at how the market reacted when the Binance hackers moved the coins; and there are firms that specialise in tracking addresses, so maybe it is harder to compete now and people hide their moves.
+
+**Answer: the objection is right about the events and it narrows the verdict.** In the two exchange hacks inside the sample, the on-chain footprint was public 30 to 60 minutes before Bitcoin fell, and the fall was 2% to 5%. What sections 14 and 15 closed is the *systematic* trade: copying the direction of every large alert. In both hacks that rule pointed the wrong way. Everything in this section is post hoc and descriptive: two events are not a test.
+
+### 16.1 Binance, 29 Oct 2026
+
+About 6.3 billion USD was taken from Binance on ten blockchains in about 20 minutes, attributed to the North Korean group TraderTraitor ([Wikipedia](https://en.wikipedia.org/wiki/2026_Binance_hack), [Fortune](https://fortune.com/2026/10/30/what-we-know-about-binance-hack-biggest-crypto-heist/)). Times of the theft are from the public timeline (16:05 ET = 20:05 UTC). Tracker posts and prices are from this study's data.
+
+| UTC | Event | Bitcoin |
+|---|---|---|
+| 20:00 to 20:05 | Bitcoin slips 0.5% as the first theft transactions go out (cause not established) | 80,849 to 80,412 |
+| 20:05 | Theft begins on the XRP Ledger | 80,412 |
+| 20:06:03 | **Tracker's first post: 236M USD of XRP, Binance to an unknown new wallet** | 80,278 |
+| 20:11 to 20:26 | Posts: 95M of SOL, 612M of USDT, 65M of ETH leave Binance | about 80,300 |
+| 20:30 to 20:33 | Four posts: 16,687 BTC (1.34 billion USD) leave Binance for new wallets | 80,396 to 80,213 |
+| 20:40 to 20:45 | **The move: -1.3% in five minutes** | 79,885 to 78,885 |
+| 21:01 | Tether freezes wallets (public timeline); the tracker posts the freezes from 21:10 | 78,876 |
+| 21:41 | Tracker's first post that carries the hack label | 79,487 |
+| +4 hours, +24 hours from the first post | | -2.7%, -4.2% (low -5.0% after 23 hours) |
+
+- **The footprint was public 27 to 34 minutes before the main move.** Five posts in four coins had gone out before Bitcoin had moved 0.1%.
+- **The copy rule read it as bullish.** Coins leaving an exchange = long. It would have bought on each of the four Bitcoin posts, around 80,200 to 80,465. The same-entity flags of section 15 did not mark any of them.
+- **The label came late.** By the time the tracker itself named the hack, 95 minutes after its first post, Bitcoin was already 1.0% lower; it lost another 1.9% by midnight.
+
+### 16.2 Bybit, 21 Feb 2025
+
+The cold wallet was drained at 14:13 to 14:16 UTC and the chief executive confirmed at 15:44 UTC ([Bybit's timeline](https://www.bybit.com/en/learn/this-week-in-bybit/bybit-security-incident-timeline), [SlowMist](https://slowmist.medium.com/slowmist-hacker-techniques-and-questions-behind-bybits-nearly-1-5-billion-theft-09f0b59da2e2)). The outflows were first flagged in public by the investigator ZachXBT ([Forklog](https://forklog.com/en/week-in-review-a-record-hack-altseasons-onset-and-shifts-at-the-sec/)); the sources read give no time for his post.
+
+- 14:22:02: the tracker posts 1.13 billion USD of ETH, Bybit to an unknown wallet. Bitcoin 99,068.
+- For the next 58 minutes Bitcoin does nothing (+0.1%).
+- 15:21 to 15:26: -1.4% in five minutes, before the official confirmation. Kaiko reports the same for liquidity: it worsened before Bybit confirmed ([Kaiko](https://research.kaiko.com/insights/bybit-hack-by-the-numbers)).
+- At the confirmation -1.9%; eight hours after the post -3.6%.
+- Only Bitcoin prices were collected in this study. Ether, the coin that was stolen, fell about 3% to 4% on the day according to press reports.
+
+### 16.3 Can the footprint be made into a rule? Not with this history
+
+The Binance footprint as a mechanical rule: within 30 minutes, withdrawals from one exchange to non-exchange wallets in at least three coins, 500 million USD or more.
+
+- It fires 12 times since 2023. Bitcoin was lower 24 hours later after 5 of the 12; mean -0.16%, and positive without the Binance hack itself.
+- It misses Bybit, which was one coin in one transfer.
+- The other eleven are routine: reserve moves at Binance, Kraken, Coinbase, OKX.
+
+A rule fitted to two events whose outcome is known cannot be tested on those two events. What separated the hacks from the routine bursts was not in the transfer: it was someone recognising that the destination and the pattern were wrong.
+
+### 16.4 Alerts that name a seller
+
+| Named party | Alerts / days | Bitcoin after 15 min | 1 hour | 24 hours |
+|---|---|---|---|---|
+| Mt. Gox | 11 / 5 | -27 bps | -38 bps | +13 bps |
+| FTX estate, Alameda | 17 / 8 | +10 | +4 | -65 |
+| Genesis Trading | 16 / 9 | +8 | -18 | -83 |
+| Hack and exploit wallets | 13 / 7 | -8 | +6 | +51 |
+| Jump Trading | 26 / 19 | +2 | -18 | -32 |
+| Wintermute | 89 / 68 | +1 | -8 | -24 |
+
+Five to nineteen days each: too few to test, and no t-statistics were computed. Mt. Gox is the one that looks like a reaction. The German government's sales of June and July 2024 are not labelled by this tracker. Published accounts of them say Bitcoin fell about 10% over the weeks of selling, that the largest transfers came after most of the fall, and that the price rose on some days of heavy transfers ([Gemini](https://www.gemini.com/blog/crypto-for-sale-price-impacts-of-germanys-btc-liquidation-mt-gox-and-etf), [The Block](https://www.theblock.co/news/business/2024-07-10-german-government-bitcoin-transfers-july-10-304426)). The market traded the story of a known seller more than the individual transfers.
+
+### 16.5 Is it harder to compete, and do people hide? What the sources say
+
+Read from search summaries and one fetched page; not re-checked beyond that.
+
+- **Specialists are faster than a public feed.** ZachXBT flagged Bybit before the exchange did, and Arkham pays bounties for such work ([Cointelegraph](https://cointelegraph.com/news/zach-xbt-identifies-lazarus-group-bybit-hack-arkham-bounty)). The Philadelphia Fed paper of section 2 finds small wallets following Whale Alert signals within minutes.
+- **Copying is mostly unprofitable where it has been measured.** Bitquery: 74% of the six-figure gains on Pump.fun could not have been reproduced by a copier ([CryptoSlate](https://cryptoslate.com/pump-funs-biggest-winners-may-be-impossible-to-copy-as-752-million-study-exposes-hidden-trading-gap/)). A tracker's own simulation: most whale-copy strategies lose to buy-and-hold ([Deep Blue Alpha](https://dev.to/deepbluealpha/simulating-whale-copy-trading-the-data-says-most-strategies-fail-2fd9), a vendor blog).
+- **The vendor evidence in favour is thin.** Nansen's own study (Ethereum tokens, March 2020 to March 2022) found one of six indicators built on its labels beat holding ETH, calls itself preliminary, and says the labels are mainly for discovery ([Nansen](https://www.nansen.ai/research/trading-crypto-with-nansen-smart-money)). It is a seller testing its own product in a bull market.
+- **The big buyers left the chain.** Institutions buy through OTC desks and ETFs, which do not show as exchange flows ([Decrypt](https://decrypt.co/328136/chain-metrics-miss-full-picture-institutional-bitcoin-buying), [CoinDesk via KuCoin](https://www.kucoin.com/news/flash/foreign-media-etfs-are-undermining-the-relevance-of-on-chain-metrics)).
+- **Those who must move on-chain split and mix.** The Bybit thieves moved the ether in 40 transfers of 10,000 ([Kaiko](https://research.kaiko.com/insights/bybit-hack-by-the-numbers)); the Binance thieves sent more than 600 million USD through THORChain and about 342 million through a coinjoin ([Crypto Briefing, citing TRM Labs](https://cryptobriefing.com/thorchain-north-korea-binance-hack-laundering)).
+- **This study's own data agrees.** 55% of directional alerts are exchange housekeeping, Coinbase's custody arm is in 36% of them, and the small reaction to a post that existed in 2023-24 (2.2 bps) is gone in 2025-26.
+
+So yes to both. A third reason sits beside them: the marginal buyer and seller of Bitcoin now trade where a block explorer cannot see.
+
+### 16.6 What changes in the verdict
+
+- **Stands:** copying the direction of large transfers has no edge, at any speed, with or without filters.
+- **Corrected:** "anonymous transfers are closed" (15.11) was too broad. Rare, recognisable events are not closed: an exchange being drained, a known forced seller starting to move. In the two hacks here the window was 30 to 60 minutes and the move 2% to 5%.
+- **What kind of edge that is:** about one event a year in this sample, a judgement about what a transfer *is* and not which way it goes, and a race against specialists who do it for a living. It cannot be given a Sharpe from two cases. It is an alarm for a person, not a strategy for the dashboard.
+- **Not checked:** prices of ETH, BNB or XRP around the hacks; the time of the first public post on X in either case; whether Binance perpetuals were tradeable during the Binance hack (trading was halted at some point that evening).
+
+### 16.7 Files
+
+`research/whale-alerts/p4_hack_cases.py`, output `out/e/hack_cases.txt`.
