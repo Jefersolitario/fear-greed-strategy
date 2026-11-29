@@ -1,12 +1,14 @@
 # Copying big whale moves (Bitcoin, then ETH, XRP, DOGE, ADA): literature and backtest
 
-**Status (29 Nov 2026, updated the same day with four more coins and with a review of the resolution):** study finished for Bitcoin and for ETH, XRP, DOGE and ADA. Verdict for both, for the slow version of the idea: **no edge, evidence grade: none.** No strategy was built and nothing was added to the dashboard. No independent reviewer has run on this study; the session that ran it recomputed key numbers with separate code (sections 9 and 12.6).
+**Status (29 Nov 2026; updated the same day with four more coins, a review of the resolution and a minute-level test):** finished. Verdict: **no edge at any horizon tested, from 10 seconds to 30 days. Evidence grade: none.** No strategy was built and nothing was added to the dashboard. No independent reviewer has run on this study; the session that ran it recomputed key numbers with separate code (sections 9, 12.6 and 14.6).
 
-**Scope correction (29 Nov 2026, after the owner's review; section 13).** "No edge" holds for the **slow** version only: daily balance changes, traded 24 to 48 hours after the transfer and held 1 to 30 days. The owner's point is that the market reacts within minutes. Daily data cannot test that, and the study's own numbers show the link between whale balance changes and price sits inside the same day and is gone by the time the rule trades. The fast version is **untested**, not rejected.
+**Two versions of the idea, both tested.**
+- **Slow (sections 1 to 12):** daily balance changes of big addresses, traded 24 to 48 hours after the transfer, held 1 to 30 days. No edge on Bitcoin, ETH, XRP, DOGE or ADA.
+- **Fast (sections 13 and 14):** the owner objected that the market reacts within minutes, and the review agreed that daily data cannot test that. The fast version was then run on every Whale Alert Bitcoin alert since 2023 with 1-second prices. Copying an alert earns less than half a basis point over the next 1 to 15 minutes against a cost of 14, and the market is no more active after an alert than just before it.
 
 **The idea tested.** When a big address (a whale, who may own several addresses) makes a big move, copy its direction. Bitcoin first (sections 1 to 11), then the other large coins the data allows (section 12).
 
-**Where the files are.** Scripts, pre-registration and results are in the research session's workspace (`/home/claude/research/whales/`). They are not in any repository yet; the session had no write access to GitHub.
+**Where the files are.** Branch `claude/research-whale-alerts` of `Jefersolitario/fear-greed-strategy`: `research/whales-daily/` (the daily study: scripts, pre-registration, results) and `research/whale-alerts/` (the minute-level study: pre-specification, collectors, workflow outputs, analysis, report).
 
 Research only. No orders, no keys.
 
@@ -295,7 +297,7 @@ Pure noise gives a mean \|t\| of 0.80 and, by the time-shift placebo, 1.3 hits i
 ### 13.3 The whale tracker
 
 - **X could not be opened.** The owner's Chrome was not connected to this session and X refuses automated reading. Whale Alert's own Telegram channel carries the same alerts and can be read; its public preview shows the time of each alert to the minute, but no dates.
-- **The Telegram mirror is a month stale.** The newest message is dated 27 Oct 2026 by reconstruction (counting midnights, a quiet weekend on 24 and 25 Oct, and prices that match the daily closes of 22 to 26 Oct and only those). Whale Alert's own web feed page showed no rows and a date range ending 26 Oct. Press coverage shows the X account still posting in mid-November, so this week's alerts were not visible from here.
+- **Correction (same day): the Telegram mirror is live.** The first version of this section said it had been stale since 27 Oct. That was wrong: the web reader used for this review returned an old snapshot of the page. Read from GitHub's servers a few hours later, the channel's newest alert was from 29 Nov. The snapshot itself was genuine. Its dates had been reconstructed (counting midnights, a quiet weekend on 24 and 25 Oct, prices matching the daily closes), and all 44 Bitcoin alerts in it match the full history collected later: same date, minute, amount and USD value.
 - **Sample read:** 100 consecutive messages, 22 Oct 15:00 to 27 Oct 00:10 UTC. 44 are Bitcoin alerts: 62,522 BTC, 5.09 billion USD; 22 on the Friday, 13 on the Monday, none over the weekend.
 
 | Kind | Alerts | BTC | Counterparty |
@@ -323,6 +325,8 @@ The Bitcoin-shocks study in `fear-greed-strategy` stored every second since 2023
 
 ### 13.5 The test that would answer it
 
+**Run the same day with the owner's go-ahead; results in section 14.** As written before the run:
+
 Not possible from this environment: it reaches only GitHub. It needs the route the Bitcoin-shocks study used (a research branch and a workflow in the owner's repository, public data only).
 
 - **Events:** every Whale Alert Bitcoin alert since 2023 with its post time to the second, and the block time of the transaction. Three clocks matter: the transaction reaching the network, its confirmation, and the alert. A follower trades on the third; anyone watching the chain directly has the first.
@@ -336,5 +340,73 @@ Not possible from this environment: it reaches only GitHub. It needs the route t
 ### 13.6 What stands and what changes
 
 - Stands: the audit, the point-in-time construction, the checks, and the negative for the slow version (0 of 330 pre-registered tests).
-- Changes: the headline. The study answered "does copying daily whale balance changes over days pay?" The owner asked "does copying whale moves pay?", and the fast half of that question is open.
+- Changes: the headline. The study answered "does copying daily whale balance changes over days pay?" The owner asked "does copying whale moves pay?", and the fast half of that question was open when this review was written. Section 14 answers it.
 - Files: `scripts/e1_latency_ladder.py`, `scripts/f1_tracker_sample.py`, `results/latency_ladder.txt`, `results/tracker_sample.txt`, `data/tracker/whale_alert_btc_sample.csv` (the 44 alerts as transcribed).
+
+## 14. The minute-level test: copying Whale Alert on Bitcoin, 2023 to 2026 (29 Nov 2026)
+
+Run with the owner's go-ahead on a research branch of `fear-greed-strategy`, by the route of the Bitcoin-shocks study: a workflow on GitHub's servers reads public pages and public market data and commits compact outputs. Full report: `research/whale-alerts/REPORT.md` on that branch.
+
+**Verdict: no. Evidence grade: none.** The market does not respond to a Whale Alert Bitcoin alert in a way a follower can trade.
+
+### 14.1 What was fixed before the data
+
+`PRESPEC.md`, committed before any alert or price was collected. The owner's choices: Whale Alert; both sides (coins to an exchange = short, coins off an exchange = long, wallet-to-wallet ignored); Binance perpetuals at taker cost, **14 bps a round trip**; Bitcoin only.
+
+- **Alerts:** Whale Alert's public Telegram channel, post times to the second. X cannot be read by a program; whether a post appears on both in the same second is not verified.
+- **Prices:** Binance spot BTCUSDT: every 1-minute bar, and 1-second bars from 10 minutes before to 10 minutes after each alert.
+- **Entry:** the first minute boundary after the post (primary), and 5 seconds after the post (second clock).
+- **Placebo:** every alert moved by the same whole number of days, all 120 shifts within 60 days, keeping time of day, direction and clustering.
+- **Split:** selection before 2025, evaluation after.
+
+### 14.2 Data
+
+- 37,303 channel messages since 2023-01-01; **10,536 Bitcoin alerts** from 3 Jan 2023 to 29 Nov 2026.
+- **6,814 directional alerts** on 1,102 days, worth 713 billion USD: 3,178 to an exchange, 3,636 from one. 3,722 carry no direction.
+- Coinbase Institutional is a party to 36% of the directional alerts. Median size 66 million USD.
+- 1-second prices for every alert; block times for a random 2,500. No request was refused.
+
+### 14.3 Results
+
+Copy-signed return of all directional alerts, before costs:
+
+| Hold | Mean (bps) | t by day | Placebo p | 2023-24 | 2025-26 |
+|---|---|---|---|---|---|
+| 1 min | +0.07 | 0.78 | 0.44 | +0.32 | -0.06 |
+| 5 min | +0.46 | 1.78 | 0.041 | +1.14 | +0.08 |
+| 15 min | +0.35 | 0.85 | 0.35 | +1.48 | -0.27 |
+| 60 min | -0.25 | -0.31 | 0.71 | -0.89 | +0.11 |
+| 4 hours | -0.88 | -0.52 | 0.58 | -1.98 | -0.27 |
+| 24 hours | -0.81 | -0.23 | 0.82 | -2.88 | +0.33 |
+
+- **No horizon survives false-discovery control** (smallest q 0.25), and the largest mean is 3% of the cost.
+- **The first seconds:** from 5 seconds after the post, +0.04 bps at 10 seconds, +0.08 at one minute, +0.58 at five. Between the post and 5 seconds later: -0.01.
+- **Nothing changes at the alert.** Mean absolute move in the 60 seconds before the post 5.02 bps, in the 60 seconds after 5.02; over five minutes 11.6 and 11.5. A move of 0.4% within a minute precedes 4.0% of alerts within five minutes and follows 3.7%.
+- **Every tradeable cell loses.** All 15 pre-specified cells (all alerts, without Coinbase Institutional, large alerts, deposits only, withdrawals only; holds of 5, 15 and 60 minutes) lose 9 to 20 bps a trade after costs in 2023-24 and 13 to 15 in 2025-26. The cell chosen on 2023-24 loses 14.7 bps a trade in 2025-26.
+- **One real, tiny and fading effect.** After coins go to an exchange the price falls 1.45 bps in five minutes (placebo p 0.008). By year: +1.1, +5.4, +1.3, -0.4 bps for 2023 to 2026. After withdrawals the sign is wrong at every horizon.
+- **Size does not help.** Top 10% of alerts: -0.15 bps at five minutes. Top 1% (69 alerts): +1.4, t 1.0. Post hoc.
+- **The alert is late and the pre-move goes the other way.** The post comes a median 142 seconds after its block (80% between 75 and 250 seconds). In the ten minutes before the post the price moved 1.0 bp against the copy direction (t -3.0): coins go to exchanges into small strength and leave into small weakness.
+- **Alerts arrive at busy times, they do not cause them.** Moves after alerts are 16% to 19% larger than at the same clock time on other days, but no larger than in the minutes just before the alert, and a fast move that follows an alert is in the copy direction 50% to 54% of the time.
+
+### 14.4 How sure
+
+- Power: on simulated data a planted drift of 2 bps over five minutes was found in 100% of runs, so an effect big enough to pay 14 bps could not have been missed.
+- The placebo rejects 4% to 9% of true nulls at a nominal 5% (slightly liberal, which works against a null result).
+- 6,812 trades per horizon; a single trade is noise: at 15 minutes 24.2% gain more than 14 bps and 23.5% lose more than 14.
+
+### 14.5 What it does not show
+
+- Fills: bar prices on spot, not order-book prices on the perpetual.
+- X's own timing. If X is ahead of Telegram, the minutes before the post show nothing to gain there.
+- Other coins, other trackers, and accounts that name a known trader. Only Whale Alert on Bitcoin was tested.
+
+### 14.6 Checks and deviations
+
+- Three deviations, all recorded before any price was read: exchange names compared on letters and digits only; the placebo enumerates its 120 shifts; the median size comes from the selection period.
+- Six family rows, one cell, the pre-alert mean and two second-clock windows recomputed with pandas: all match to four decimals. A second run gives identical tables.
+- Order of work in the branch: pre-specification and collectors `be1e8cd`; probe; analysis script and calibration `f6b3603`; data `fd6dd67`; results `6986511`.
+- Exchanges missing from the fixed list (Coinbene, HashKey, FixedFloat, Paxful) appear in 30 of 10,536 alerts; no sensitivity run was made.
+
+### 14.7 Where this leaves the idea
+
+Copying whales from public alerts is closed for Bitcoin: no edge from 10 seconds to 30 days, on address balances or on Whale Alert. What is still untested is narrower: other coins at minute level, and accounts with a track record (for example public positions on Hyperliquid), where the question is skill of a named trader and not the size of a transfer.
