@@ -1,0 +1,37 @@
+{
+ "first_seen": {
+  "have": 0,
+  "http": {
+   "calls": 267,
+   "retries": 0,
+   "status": {
+    "200": 267
+   }
+  },
+  "note": ""
+ },
+ "have": 10670,
+ "http": {
+  "https://blockstream.info/api": {
+   "calls": 704,
+   "note": "stopped: https://blockstream.info/api/tx/e3c47f4d687d118e0fa00a6bd5eda1abc8b618ae696521afcb41bb74beaca012: HTTP 429 four times",
+   "retries": 0,
+   "status": {
+    "200": 700,
+    "429": 4
+   }
+  },
+  "https://mempool.space/api": {
+   "calls": 4635,
+   "retries": 0,
+   "status": {
+    "200": 4635
+   }
+  }
+ },
+ "left": 0,
+ "run_id": "46277709498",
+ "seconds_used": 3164.9,
+ "utc": "2026-11-29T16:11:55Z",
+ "wanted": 10670
+}

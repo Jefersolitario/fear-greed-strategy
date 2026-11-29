@@ -1,0 +1,33 @@
+{
+ "block": {
+  "alerts_requested": 10446,
+  "alerts_total": 10446,
+  "requests_planned": 14721,
+  "rows": 10446,
+  "windows": 6922
+ },
+ "http": {
+  "calls": 14721,
+  "max_used_weight_1m": 3000,
+  "retries": 0,
+  "status": {
+   "200": 14721
+  }
+ },
+ "offsets_s": [
+  -300,
+  -120,
+  -60,
+  -10,
+  0,
+  5,
+  10,
+  30,
+  60,
+  120,
+  300,
+  600,
+  900
+ ],
+ "utc": "2026-11-29T16:11:55Z"
+}
