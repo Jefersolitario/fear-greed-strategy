@@ -1,0 +1,64 @@
+name: research-whale-alerts
+
+# Research only: public pages and public market data, no API key, no account, no orders.
+# Runs only on the research branch, and only when research/whale-alerts/RUN changes. RUN names the stages.
+on:
+  push:
+    branches: ["claude/research-whale-alerts"]
+    paths:
+      - "research/whale-alerts/RUN"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-whale-alerts
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: github.ref == 'refs/heads/claude/research-whale-alerts'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -r research/whale-alerts/requirements.txt
+      - name: Self-check (no network)
+        working-directory: research/whale-alerts
+        run: python selfcheck.py
+      - name: Restore the page cache (not committed)
+        uses: actions/cache/restore@v4
+        with:
+          path: research/whale-alerts/cache
+          key: whale-alerts-cache-v1-${{ github.run_id }}
+          restore-keys: whale-alerts-cache-v1-
+      - name: Stages
+        working-directory: research/whale-alerts
+        env:
+          WA_BUDGET_MIN: "200"
+        run: python run_stage.py
+      - name: Save the page cache
+        if: always() && hashFiles('research/whale-alerts/cache/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: research/whale-alerts/cache
+          key: whale-alerts-cache-v1-${{ github.run_id }}
+      - name: Commit compact outputs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/whale-alerts/out || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "research(whale-alerts): outputs of stage(s) $(head -1 research/whale-alerts/RUN | cut -d'#' -f1 | xargs)" \
+                     -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01P1dahgKNStxjE6sfrH9fSd"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin claude/research-whale-alerts && git push origin HEAD:claude/research-whale-alerts && break
+            sleep $((i * 5))
+          done
