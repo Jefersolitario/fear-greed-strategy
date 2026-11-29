@@ -159,9 +159,9 @@ def state_daily(M, entry, sign, W, i0, i1, cost_side_bps=C.ROUND_TRIP_BPS / 2):
     order = np.argsort(entry, kind="stable")
     e = np.asarray(entry)[order] - i0
     s = np.asarray(sign)[order].astype(np.int8)
-    ok = (e >= 0) & (e < n)
+    ok = (e + W > 0) & (e < n)                          # an alert shortly before the window still holds a position inside it
     for a, sg in zip(e[ok], s[ok]):                      # later alerts overwrite: last signal wins
-        pos[a:min(a + W, n)] = sg
+        pos[max(a, 0):min(a + W, n)] = sg
     pos = pos[:n]
     r = np.diff(M.lo[i0:i1 + 1]) * 1e4 if i1 + 1 <= M.n else np.concatenate([np.diff(M.lo[i0:i1]) * 1e4, [0.0]])
     r = r[:n]

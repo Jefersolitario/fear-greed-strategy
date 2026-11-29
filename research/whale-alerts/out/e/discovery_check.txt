@@ -1,0 +1,29 @@
+=== DISCOVERY CHECK, 2023-01-01 to 2024-12-31: 731 days. Holding Bitcoin throughout: +173.3% (log), +23.71 bps a day, Sharpe +1.79
+
+S1 stablecoin alert in the top 10% by size -> long 24h
+   in the market 0.21 of the time, 113 round trips
+   net +16.81 bps a day (t +3.93), Sharpe +2.77, total +122.9% against +173.3% for holding; max drawdown 14.6%
+   alpha +11.60 bps a day (t +3.27), beta 0.22
+   placebo: share of day shifts with net at least as high 0.017, with alpha at least as high 0.008 (shifted rules average +5.33 bps a day, sd 4.07; best shifted Sharpe +2.26)
+   by year: 2023: net +15.66, Sharpe +3.34, alpha +11.55, holding +25.71; 2024: net +17.95, Sharpe +2.50, alpha +12.29, holding +21.70
+   GRADE: PASS
+
+S2 stablecoin surge (24h of alert USD in the top 25%) -> long
+   in the market 0.25 of the time, 163 round trips
+   net +15.38 bps a day (t +3.03), Sharpe +2.14, total +112.4% against +173.3% for holding; max drawdown 14.1%
+   alpha +7.92 bps a day (t +2.07), beta 0.31
+   placebo: share of day shifts with net at least as high 0.058, with alpha at least as high 0.008 (shifted rules average +5.98 bps a day, sd 4.75; best shifted Sharpe +1.95)
+   by year: 2023: net +11.00, Sharpe +1.95, alpha +4.53, holding +25.71; 2024: net +19.74, Sharpe +2.33, alpha +11.98, holding +21.70
+   GRADE: FAIL
+
+B1 real deposit in the top 10% by size -> short 60 min
+   170 trades on 111 days; gross +14.96 bps a trade (t +2.79), net of 14 bps +0.96 (t +0.18); wins 59%
+   placebo: share of day shifts with a gross mean at least as high 0.008 (shifted mean -2.34, sd 4.38)
+   by year: 2023: n 77, gross +12.42; 2024: n 93, gross +17.07
+   GRADE: FAIL
+
+B2 real deposit after Bitcoin rose 20 bps in the hour -> short 60 min
+   252 trades on 160 days; gross +13.47 bps a trade (t +2.66), net of 14 bps -0.53 (t -0.11); wins 57%
+   placebo: share of day shifts with a gross mean at least as high 0.017 (shifted mean -2.27, sd 4.68)
+   by year: 2023: n 117, gross +15.88; 2024: n 135, gross +11.38
+   GRADE: FAIL
