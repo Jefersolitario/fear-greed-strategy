@@ -1,0 +1,29 @@
+{
+  "id": "fng_le10_sell80_binance",
+  "name": "F&G 10 or lower, sell all at 80",
+  "market": "BTC spot, UTC daily close (Binance BTCUSDT for new days; USDT counted as USD)",
+  "currency": "USD",
+  "days_per_year": 365,
+  "backtest_start": "2018-02-01",
+  "paper_start": "2026-11-18",
+  "description": "Monitoring only since 21 Nov 2026, when the portfolio moved to CoinMarketCap's index. Buy 1,000 USD of BTC at the UTC close of every day Alternative.me's index is 10 or lower. Sell the whole position at the UTC close of the first day the index is at or above 80. Prices come from Binance (BTCUSDT) from the first day stored after the change of 12 Dec 2026, and the backtest is priced on Binance's daily closes; earlier paper days were priced on Coinbase (BTC-USD) as published under the former id fng_le10_sell80, and are carried over unchanged.",
+  "ticket_usd": 1000.0,
+  "code_version": "1b8266e873",
+  "source_repo": "fear-greed-strategy",
+  "role": "monitor",
+  "index": "Alternative.me Fear & Greed, value of the day",
+  "close_sources": [
+    {
+      "source": "binance_btcusdt",
+      "first": "2018-02-06",
+      "last": "2026-11-17"
+    },
+    {
+      "source": "coinbase_btcusd",
+      "first": "2026-11-19",
+      "last": "2026-12-10"
+    }
+  ],
+  "formerly": "fng_le10_sell80",
+  "price_switch_day": null
+}
