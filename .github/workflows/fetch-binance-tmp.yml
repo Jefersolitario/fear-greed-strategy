@@ -1,0 +1,29 @@
+name: fetch-binance-closes (temporary)
+
+# Temporary: downloads Binance BTCUSDT daily closes for the price-source comparison. Removed before merging.
+on:
+  push:
+    branches: [claude/binance-prices]
+    paths: ["research/binance/fetch_binance_closes.py", "research/binance/fetch.trigger"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python research/binance/fetch_binance_closes.py research/binance/btcusdt_daily.csv
+      - name: Commit the CSV to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/binance/btcusdt_daily.csv
+          git commit -m "research: Binance BTCUSDT daily closes through $(tail -n 1 research/binance/btcusdt_daily.csv | cut -d, -f1)"
+          git push
