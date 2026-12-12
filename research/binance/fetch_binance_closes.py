@@ -1,6 +1,6 @@
 """Download Binance spot BTCUSDT daily closes, from Binance's first day (Aug 2017) to yesterday (UTC).
 
-    python research/binance/fetch_binance_closes.py research/binance/btcusdt_daily.csv
+    python research/binance/fetch_binance_closes.py data/binance_btcusdt_history.csv
 
 Uses Binance's public market-data endpoint (no key). A daily candle opens at 00:00 UTC on its date and closes at
 00:00 UTC on the next day, so its close is the UTC close of its date. Only finished candles are written.
@@ -62,4 +62,4 @@ def main(out: str) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1] if len(sys.argv) > 1 else "btcusdt_daily.csv"))
+    raise SystemExit(main(sys.argv[1] if len(sys.argv) > 1 else "binance_btcusdt_history.csv"))

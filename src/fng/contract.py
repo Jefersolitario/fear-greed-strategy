@@ -7,6 +7,8 @@ Layout under a results root (a folder, gs://bucket/prefix, s3://..., anything fs
     <strategy_id>/manifest.json     id, name, market, currency, days_per_year, inception dates, code version,
                                     role ("portfolio", the default, or "monitor": shown for comparison, kept out of totals)
     <strategy_id>/daily.parquet     one row per UTC day
+    <retired_id>/...                archive of an id that a new id took over from (manifest key "formerly"):
+                                    left exactly as last published and no longer listed in index.json
 
 daily.parquet columns
     date      Date      UTC day
@@ -128,28 +130,56 @@ def check_not_backdated(old: pl.DataFrame | None, new: pl.DataFrame, through: dt
                            f"were published without them. The rule was not live on those days: set its paper_start to {through + dt.timedelta(days=1)} or later.")
 
 
-def publish_strategy(root: str, manifest: dict, daily: pl.DataFrame, allow_restate: bool = False, through: dt.date | None = None) -> None:
+def check_carried_over(archive: pl.DataFrame | None, new: pl.DataFrame, former: str, tol: float = 1e-6) -> pl.DataFrame | None:
+    """A strategy that took over from a retired id carries every paper or live day of that id unchanged.
+
+    Returns the carried days (for the back-dating check), or None when the retired id has nothing at this root."""
+    if archive is None:
+        return None
+    kept = archive.filter(pl.col("mode") != "backtest")
+    j = kept.join(new, on="date", how="left", suffix="_new")
+    gone = j.filter(pl.col("pnl_new").is_null())
+    if gone.height:
+        raise RuntimeError(f"{gone.height} paper days of {former} are missing from its successor, first {gone['date'][0]}")
+    changed = j.filter((pl.col("mode") != pl.col("mode_new")) | ((pl.col("pnl") - pl.col("pnl_new")).abs() > tol)
+                       | ((pl.col("capital") - pl.col("capital_new")).abs() > tol) | (pl.col("n_trades") != pl.col("n_trades_new")))
+    if changed.height:
+        raise RuntimeError(f"{changed.height} paper days of {former} would be carried over changed, first {changed['date'][0]}: "
+                           f"pnl {changed['pnl'][0]:.6f} -> {changed['pnl_new'][0]:.6f}")
+    return kept
+
+
+def publish_strategy(root: str, manifest: dict, daily: pl.DataFrame, allow_restate: bool = False, through: dt.date | None = None,
+                     carried_from: str | None = None) -> None:
+    """`carried_from` names a retired id whose paper book this strategy continues. Its files at `root` are only read:
+    every paper day it published must be in `daily` unchanged, and those days count as already published."""
     validate_manifest(manifest)
     daily = validate_daily(daily)
     uri = _join(root, manifest["id"], "daily.parquet")
+    if carried_from == manifest["id"]:
+        raise ValueError("a strategy cannot carry over its own id")
     if not allow_restate:
         old = read_parquet(uri)
         check_append_only(old, daily)
-        check_not_backdated(old, daily, through, manifest["id"])
+        carried = check_carried_over(read_parquet(_join(root, carried_from, "daily.parquet")), daily, carried_from) if carried_from else None
+        frames = [x.select(list(DAILY_SCHEMA)) for x in (old, carried) if x is not None]
+        known = pl.concat(frames) if frames else None
+        check_not_backdated(known, daily, through, manifest["id"])
     write_parquet(uri, daily)
     write_json(_join(root, manifest["id"], "manifest.json"), manifest)
 
 
-def prune_removed(root: str, keep: list[str], allow_restate: bool = False) -> list[str]:
+def prune_removed(root: str, keep: list[str], allow_restate: bool = False, archived: list[str] = ()) -> list[str]:
     """Delete the folders of strategies that were published before and are no longer in the portfolio.
 
     A strategy that already has paper or live days is only removed on purpose (--allow-restate):
-    dropping it takes a real record out of the published results.
+    dropping it takes a real record out of the published results. Ids in `archived` (retired ids whose book a new id
+    continues) are never deleted or changed: they only leave index.json.
     """
     raw = read_bytes(_join(root, "index.json"))
     if raw is None:
         return []
-    gone = [s for s in json.loads(raw).get("strategies", []) if s not in keep]
+    gone = [s for s in json.loads(raw).get("strategies", []) if s not in keep and s not in archived]
     fs, path = fsspec.core.url_to_fs(root)
     for sid in gone:
         old = read_parquet(_join(root, sid, "daily.parquet"))

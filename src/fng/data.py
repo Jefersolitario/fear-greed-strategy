@@ -44,6 +44,29 @@ def _read(path: pathlib.Path) -> pl.DataFrame:
     return pl.read_csv(path, schema_overrides=SCHEMA).select(list(SCHEMA))
 
 
+BINANCE_HISTORY = "binance_btcusdt_history.csv"   # Binance BTCUSDT daily closes from 17 Aug 2017, frozen; prices the backtest
+
+
+def load_binance_history(data_dir: str | pathlib.Path) -> pl.DataFrame | None:
+    """Binance's daily closes for the backtest (date, close), or None when the file is not there."""
+    path = pathlib.Path(data_dir) / BINANCE_HISTORY
+    if not path.exists():
+        return None
+    df = pl.read_csv(path, schema_overrides={"date": pl.Date, "close": pl.Float64}).select("date", "close").sort("date")
+    if df["date"].is_duplicated().any() or (df["close"] <= 0).any():
+        raise ValueError(f"{BINANCE_HISTORY} has duplicate dates or a non-positive close")
+    return df
+
+
+def price_switch_day(inputs: pl.DataFrame) -> dt.date | None:
+    """The first stored day priced on Binance after the last day priced on Coinbase: the day the paper books switched."""
+    cb = inputs.filter(pl.col("close_source") == "coinbase_btcusd")
+    if cb.height == 0:
+        return None
+    after = inputs.filter((pl.col("date") > cb["date"].max()) & (pl.col("close_source") == BINANCE_SOURCE))
+    return after["date"].min() if after.height else None
+
+
 def load_inputs(data_dir: str | pathlib.Path) -> pl.DataFrame:
     d = pathlib.Path(data_dir)
     df = pl.concat([_read(d / "inputs_snapshot.csv"), _read(d / "live_daily.csv")]).sort("date")

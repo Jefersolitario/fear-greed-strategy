@@ -2,10 +2,12 @@
 
     python research/binance/compare_backtest.py
 
-Reads data/ (the stored inputs) and research/binance/btcusdt_daily.csv (written by fetch_binance_closes.py).
-Writes research/binance/backtest_comparison.csv and research/binance/close_differences.csv. Publishes nothing:
-the results/ folder is not touched.
+Reads data/ (the stored inputs and data/binance_btcusdt_history.csv, written by fetch_binance_closes.py).
+Writes research/binance/backtest_comparison.csv and research/binance/close_differences.csv. Publishes nothing.
 
+"Published" is the backtest on the stored closes, as published under the retired ids until 12 Dec 2026; the script
+checks that it still matches the backtest rows archived in results/<retired id>/daily.parquet. "Binance" is the
+backtest the publisher now runs (cli.build with the Binance history), published under the new *_binance ids.
 The Binance run replaces every stored close from 17 Aug 2017 (Binance's first day) on. Closes before that day are
 kept, only so that the 200- and 730-day price averages have their history; no backtest fill happens before
 1 Feb 2018. Each rule keeps its own window: its backtest_start to the day before its paper_start.
@@ -49,25 +51,21 @@ def main() -> int:
     cfg = cli.load_config(ROOT / "strategies.toml")
     cmc = data.load_cmc(ROOT / "data")
     stored = data.load_inputs(ROOT / "data")
-    binance = pl.read_csv(HERE / "btcusdt_daily.csv", try_parse_dates=True).rename({"close": "binance"})
+    history = data.load_binance_history(ROOT / "data")
+    binance = history.rename({"close": "binance"})
 
-    # the stored run must reproduce what is published, or the comparison means nothing
-    published = pl.read_parquet(ROOT / "results" / "backtest_summary.parquet")
-    _, old = cli.build(stored, cfg, cmc)
-    chk = published.select("strategy_id", *COLS).join(old.select("strategy_id", *COLS), on="strategy_id", suffix="_now")
-    for c in ("buys", "pnl", "max_dd"):
-        if (chk[c] - chk[f"{c}_now"]).abs().max() > 0.01:
-            raise SystemExit(f"stored inputs no longer reproduce the published backtest ({c})")
+    # the stored run must reproduce the backtest rows archived under the retired ids, or the comparison means nothing
+    old_daily, old = cli.build(stored, cfg, cmc)
+    for r in cfg["rules"]:
+        if r.get("formerly"):
+            archived = pl.read_parquet(ROOT / "results" / r["formerly"] / "daily.parquet").filter(pl.col("mode") == "backtest")
+            mine = old_daily[r["id"]].filter(pl.col("mode") == "backtest")
+            if archived.height != mine.height or (archived["pnl"] - mine["pnl"]).abs().max() > 0.01:
+                raise SystemExit(f"stored inputs no longer reproduce the backtest archived under {r['formerly']}")
 
     on_binance = stored.join(binance, on="date", how="left").with_columns(
-        pl.coalesce("binance", "close").alias("close"),
-        pl.when(pl.col("binance").is_not_null()).then(pl.lit("binance_btcusdt")).otherwise("close_source").alias("close_source"),
-    ).drop("binance")
-    for r in cfg["rules"]:
-        missing = on_binance.filter((pl.col("date") >= r["backtest_start"]) & (pl.col("date") < r["paper_start"]) & (pl.col("close_source") != "binance_btcusdt"))
-        if missing.height:
-            raise SystemExit(f"{r['id']}: {missing.height} days of its window have no Binance close, first {missing['date'][0]}")
-    _, new = cli.build(on_binance, cfg, cmc)
+        pl.coalesce("binance", "close").alias("close")).drop("binance")
+    _, new = cli.build(stored, cfg, cmc, history)
 
     days_old, days_new = trade_days(stored, cfg, cmc), trade_days(on_binance, cfg, cmc)
     rows = []
@@ -75,7 +73,7 @@ def main() -> int:
         sid = r["id"]
         o = old.filter(pl.col("strategy_id") == sid).row(0, named=True)
         n = new.filter(pl.col("strategy_id") == sid).row(0, named=True)
-        row = {"strategy_id": sid, "name": r["name"], "window_start": str(r["backtest_start"]), "window_end": str(r["paper_start"] - __import__("datetime").timedelta(days=1))}
+        row = {"strategy_id": sid, "formerly": r.get("formerly"), "name": r["name"], "window_start": str(r["backtest_start"]), "window_end": str(r["paper_start"] - __import__("datetime").timedelta(days=1))}
         for c in COLS:
             row[f"{c}_published"], row[f"{c}_binance"] = o[c], n[c]
         row["pnl_change"] = n["pnl"] - o["pnl"]

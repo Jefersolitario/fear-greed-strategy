@@ -3,8 +3,11 @@
 # 17 Nov 2026: the portfolio keeps only the sell-at-80 rule. The hold rules stay here as tested variants.
 # 18 Nov 2026: an index of exactly 10 now buys ("buy at 10, sell at 80"). The rule got a new id, fng_le10_sell80,
 # because a different rule has a different history. No paper fill had happened under the old one.
-# 12 Dec 2026: closes come from Binance BTCUSDT instead of Coinbase BTC-USD. The rules are the same, so the ids stay;
-# nothing published changes. A Binance-priced backtest on the dashboard would need new ids.
+# 12 Dec 2026: prices come from Binance BTCUSDT instead of Coinbase BTC-USD, and the backtest is re-priced on Binance's
+# daily closes. Re-pricing changes published backtest rows, so the three published rules got new ids (old id + "_binance").
+# `formerly` names the old id: its published files stay in results/ as an archive, unchanged and no longer listed;
+# the paper book continues under the new id from the same positions, and its paper days up to the switch must equal
+# the archive's.
 source = "fear-greed-strategy"
 backtest_start = "2018-02-01"   # first day of the Fear & Greed index
 paper_start = "2026-11-18"      # paper books start flat on this UTC day; the rules were committed before it
@@ -31,7 +34,8 @@ threshold = 20
 # index is a different rule: it has its own id, its own backtest, which can only start with that index in June 2023, and
 # a paper book that starts flat. The rule on Alternative.me's index keeps running below, for comparison only.
 [[strategy]]
-id = "cmc_le10_sell80"
+id = "cmc_le10_sell80_binance"
+formerly = "cmc_le10_sell80"
 name = "CMC F&G 10 or lower, sell all at 80"
 index = "cmc"
 threshold = 10
@@ -40,27 +44,29 @@ sell_all_at = 80
 paper = true
 backtest_start = "2023-06-30"   # the day after CoinMarketCap's first value
 paper_start = "2026-11-21"      # the rule must be on main before this UTC day ends
-description = "Buy 1,000 USD of BTC at the UTC close of every day on which CoinMarketCap's Fear and Greed value of the day before is 10 or lower. Sell the whole position at the UTC close of the first day on which that value is at or above 80. Prices: Binance BTCUSDT daily closes from the switch in Dec 2026 (USD means USDT from then on); the switch day books the Coinbase-to-Binance gap, about 0.1% of the position."
+description = "Buy 1,000 USD of BTC at the UTC close of every day on which CoinMarketCap's Fear and Greed value of the day before is 10 or lower. Sell the whole position at the UTC close of the first day on which that value is at or above 80."
 
 [[strategy]]
-id = "fng_le10_sell80"
+id = "fng_le10_sell80_binance"
+formerly = "fng_le10_sell80"
 name = "F&G 10 or lower, sell all at 80"
 threshold = 10
 inclusive = true
 sell_all_at = 80
 paper = true
 role = "monitor"
-description = "Monitoring only since 21 Nov 2026, when the portfolio moved to CoinMarketCap's index. Buy 1,000 USD of BTC at the UTC close of every day Alternative.me's index is 10 or lower. Sell the whole position at the UTC close of the first day the index is at or above 80. Prices: Binance BTCUSDT daily closes from the switch in Dec 2026 (USD means USDT from then on); the switch day books the Coinbase-to-Binance gap, about 0.1% of the position."
+description = "Monitoring only since 21 Nov 2026, when the portfolio moved to CoinMarketCap's index. Buy 1,000 USD of BTC at the UTC close of every day Alternative.me's index is 10 or lower. Sell the whole position at the UTC close of the first day the index is at or above 80."
 
 [[strategy]]
-id = "fng_le15_sell80"
+id = "fng_le15_sell80_binance"
+formerly = "fng_le15_sell80"
 name = "F&G 15 or lower, sell all at 80"
 threshold = 15
 inclusive = true
 sell_all_at = 80
 paper = true
 role = "monitor"
-description = "Monitoring only, not part of the portfolio. Buy 1,000 USD of BTC at the UTC close of every day the index is 15 or lower. Sell the whole position at the UTC close of the first day the index is at or above 80. Prices: Binance BTCUSDT daily closes from the switch in Dec 2026 (USD means USDT from then on); the switch day books the Coinbase-to-Binance gap, about 0.1% of the position."
+description = "Monitoring only, not part of the portfolio. Buy 1,000 USD of BTC at the UTC close of every day the index is 15 or lower. Sell the whole position at the UTC close of the first day the index is at or above 80."
 
 [[strategy]]
 id = "fng10_sell80"

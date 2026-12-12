@@ -55,7 +55,7 @@ def test_headline_ratios(built):
 
 def test_daily_tables_follow_contract(built):
     _, _, daily, summary = built
-    assert set(daily) == {"cmc_le10_sell80", "fng_le10_sell80", "fng_le15_sell80"}    # one in the portfolio, two monitored
+    assert set(daily) == {"cmc_le10_sell80_binance", "fng_le10_sell80_binance", "fng_le15_sell80_binance"}    # one in the portfolio, two monitored
     for sid, t in daily.items():
         t = contract.validate_daily(t)
         assert t["pnl"].sum() == pytest.approx(summary[sid]["pnl"], abs=0.01)     # daily PnL adds up to the total
@@ -93,7 +93,7 @@ def test_paper_book_starts_flat_and_history_is_append_only(built, tmp_path):
     # ten more days with the index at 5 and a flat price: paper buys from paper_start only
     longer = _extend(inputs, 10, fng=5, close=60_000.0)
     second, _ = cli.build(longer, cfg, CMC)
-    t = second["fng_le10_sell80"]
+    t = second["fng_le10_sell80_binance"]
     paper = t.filter(pl.col("mode") == "paper")
     assert paper["date"].min() == cfg["paper_start"]
     n_paper_days = (longer["date"].max() - cfg["paper_start"]).days + 1
@@ -103,9 +103,9 @@ def test_paper_book_starts_flat_and_history_is_append_only(built, tmp_path):
         contract.publish_strategy(out, _manifest(sid), tab)           # only adds days: allowed
 
     # rewriting a published day is refused
-    tampered = second["fng_le10_sell80"].with_columns(pl.when(pl.col("date") == cfg["paper_start"]).then(pl.col("pnl") + 50).otherwise(pl.col("pnl")).alias("pnl"))
+    tampered = second["fng_le10_sell80_binance"].with_columns(pl.when(pl.col("date") == cfg["paper_start"]).then(pl.col("pnl") + 50).otherwise(pl.col("pnl")).alias("pnl"))
     with pytest.raises(RuntimeError, match="would change"):
-        contract.publish_strategy(out, _manifest("fng_le10_sell80"), tampered)
+        contract.publish_strategy(out, _manifest("fng_le10_sell80_binance"), tampered)
 
 
 def _manifest(sid: str) -> dict:
@@ -246,19 +246,19 @@ def test_coinmarketcap_values_are_stored_a_day_behind_and_a_day_waits_for_them(t
 
 def test_coinmarketcap_rule_trades_on_the_value_of_the_day_before(built):
     cfg, inputs, daily, summary = built
-    rule = next(r for r in cfg["rules"] if r["id"] == "cmc_le10_sell80")
+    rule = next(r for r in cfg["rules"] if r["id"] == "cmc_le10_sell80_binance")
     assert rule["role"] == "portfolio" and rule["backtest_start"] == dt.date(2023, 6, 30) and rule["paper_start"] == dt.date(2026, 11, 21)
-    t = daily["cmc_le10_sell80"]
+    t = daily["cmc_le10_sell80_binance"]
     value = dict(CMC.rows())
     buys = t.filter((pl.col("n_trades") > 0) & (pl.col("capital") > 0))["date"].to_list()
     assert buys and all(value[b - dt.timedelta(days=1)] <= 10 for b in buys)                 # every buy follows a day at 10 or lower
     assert sum(value[b] > 10 for b in buys) >= 2                                              # and some fall on a day that is itself above 10
     assert t["date"].min() == dt.date(2025, 11, 23)                                           # 22 Nov 2025 was the first day at 10; bought the day after
-    row = summary["cmc_le10_sell80"]                                                          # to 14 Nov 2026: the research run on the same data
+    row = summary["cmc_le10_sell80_binance"]                                                          # to 14 Nov 2026: the research run on the same data
     assert (row["buys"], row["start"]) == (10, dt.date(2025, 11, 23)) and row["pnl"] == pytest.approx(900, abs=1)
     sold = t.filter((pl.col("n_trades") > 0) & (pl.col("capital") == 0))["date"].to_list()
     assert sold == [dt.date(2026, 8, 25)] and value[dt.date(2026, 8, 24)] >= 80
-    assert cli.build(inputs, cfg)[0]["cmc_le10_sell80"].height == 0                           # without the values the rule never trades
+    assert cli.build(inputs, cfg)[0]["cmc_le10_sell80_binance"].height == 0                           # without the values the rule never trades
 
 
 def test_a_rule_added_later_cannot_get_paper_days_that_were_already_published(built, tmp_path):
@@ -266,21 +266,21 @@ def test_a_rule_added_later_cannot_get_paper_days_that_were_already_published(bu
     out = str(tmp_path / "results")
     longer = _extend(inputs, 9, fng=5, close=60_000.0)                                        # to 23 Nov; CoinMarketCap's values end on 20 Nov
     daily, _ = cli.build(longer, cfg, CMC)
-    new = daily["cmc_le10_sell80"]
+    new = daily["cmc_le10_sell80_binance"]
     paper = new.filter(pl.col("mode") == "paper")
     assert paper["date"].to_list() == [dt.date(2026, 11, 21), dt.date(2026, 11, 22), dt.date(2026, 11, 23)] and paper["n_trades"].to_list() == [1, 0, 0]
     assert new.filter(pl.col("date") == dt.date(2026, 11, 20))["mode"][0] == "backtest"       # the day before its paper start is not a paper day
     # the rule reaches the results while they stand at 20 Nov: its first paper day is still to come
-    contract.publish_strategy(out, _manifest("cmc_le10_sell80"), new.filter(pl.col("date") <= dt.date(2026, 11, 20)), through=dt.date(2026, 11, 20))
-    contract.publish_strategy(out, _manifest("cmc_le10_sell80"), new.filter(pl.col("date") <= dt.date(2026, 11, 21)), through=dt.date(2026, 11, 20))
-    contract.publish_strategy(out, _manifest("cmc_le10_sell80"), new, through=dt.date(2026, 11, 21))      # a run that catches up two days
+    contract.publish_strategy(out, _manifest("cmc_le10_sell80_binance"), new.filter(pl.col("date") <= dt.date(2026, 11, 20)), through=dt.date(2026, 11, 20))
+    contract.publish_strategy(out, _manifest("cmc_le10_sell80_binance"), new.filter(pl.col("date") <= dt.date(2026, 11, 21)), through=dt.date(2026, 11, 20))
+    contract.publish_strategy(out, _manifest("cmc_le10_sell80_binance"), new, through=dt.date(2026, 11, 21))      # a run that catches up two days
     # the same rule arriving after 22 Nov was already published is refused, and told what to do
     late = str(tmp_path / "late")
-    with pytest.raises(RuntimeError, match="cmc_le10_sell80: paper days from 2026-11-21 to 2026-11-22 would be added .* set its paper_start to 2026-11-23 or later"):
-        contract.publish_strategy(late, _manifest("cmc_le10_sell80"), new, through=dt.date(2026, 11, 22))
-    contract.publish_strategy(late, _manifest("cmc_le10_sell80"), new, through=dt.date(2026, 11, 22), allow_restate=True)
+    with pytest.raises(RuntimeError, match="cmc_le10_sell80_binance: paper days from 2026-11-21 to 2026-11-22 would be added .* set its paper_start to 2026-11-23 or later"):
+        contract.publish_strategy(late, _manifest("cmc_le10_sell80_binance"), new, through=dt.date(2026, 11, 22))
+    contract.publish_strategy(late, _manifest("cmc_le10_sell80_binance"), new, through=dt.date(2026, 11, 22), allow_restate=True)
     assert contract.published_through(late) is None
-    contract.publish_index(late, "test", ["cmc_le10_sell80"], pl.DataFrame({"strategy_id": ["x"]}), "now", "2026-11-23")
+    contract.publish_index(late, "test", ["cmc_le10_sell80_binance"], pl.DataFrame({"strategy_id": ["x"]}), "now", "2026-11-23")
     assert contract.published_through(late) == dt.date(2026, 11, 23)
 
 
@@ -288,7 +288,7 @@ def test_sell_at_80_paper_book_sells_everything_and_goes_flat(built):
     cfg, inputs, _, _ = built
     up = _extend(_extend(inputs, 6, fng=5, close=60_000.0), 2, fng=85, close=66_000.0)     # 3 paper buys, then the index hits 80
     daily, _ = cli.build(up, cfg)
-    paper = daily["fng_le10_sell80"].filter(pl.col("mode") == "paper")
+    paper = daily["fng_le10_sell80_binance"].filter(pl.col("mode") == "paper")
     assert paper["n_trades"].to_list() == [1, 1, 1, 1, 0]                                   # three buys, one sale, then nothing to sell
     assert paper["capital"][-1] == 0                                                        # flat after the sale
     gain = 3 * 999 * (66_000 / 60_000) * 0.999 - 3_000                                      # costs on the way in and out
@@ -302,18 +302,18 @@ def test_code_fingerprint_is_stable():
 def test_dropping_a_strategy_removes_its_files_but_never_a_paper_record(built, tmp_path):
     cfg, inputs, daily, _ = built
     out = str(tmp_path / "results")
-    t = daily["fng_le10_sell80"]
-    for sid in ("old_rule", "fng_le10_sell80"):
+    t = daily["fng_le10_sell80_binance"]
+    for sid in ("old_rule", "fng_le10_sell80_binance"):
         contract.publish_strategy(out, _manifest(sid), t)
-    contract.publish_index(out, "test", ["old_rule", "fng_le10_sell80"], pl.DataFrame({"strategy_id": ["x"]}), "now", "2026-11-14")
-    assert contract.prune_removed(out, ["fng_le10_sell80"]) == ["old_rule"]
-    assert not (tmp_path / "results" / "old_rule").exists() and (tmp_path / "results" / "fng_le10_sell80" / "daily.parquet").exists()
+    contract.publish_index(out, "test", ["old_rule", "fng_le10_sell80_binance"], pl.DataFrame({"strategy_id": ["x"]}), "now", "2026-11-14")
+    assert contract.prune_removed(out, ["fng_le10_sell80_binance"]) == ["old_rule"]
+    assert not (tmp_path / "results" / "old_rule").exists() and (tmp_path / "results" / "fng_le10_sell80_binance" / "daily.parquet").exists()
 
     live = t.with_columns(pl.when(pl.col("date") == t["date"].max()).then(pl.lit("paper")).otherwise(pl.col("mode")).alias("mode"))
     contract.publish_strategy(out, _manifest("old_rule"), live)
-    contract.publish_index(out, "test", ["old_rule", "fng_le10_sell80"], pl.DataFrame({"strategy_id": ["x"]}), "now", "2026-11-14")
+    contract.publish_index(out, "test", ["old_rule", "fng_le10_sell80_binance"], pl.DataFrame({"strategy_id": ["x"]}), "now", "2026-11-14")
     with pytest.raises(RuntimeError, match="paper or live days"):
-        contract.prune_removed(out, ["fng_le10_sell80"])
+        contract.prune_removed(out, ["fng_le10_sell80_binance"])
 
 
 def test_an_index_of_exactly_10_buys_only_under_the_inclusive_rule(built):
@@ -322,11 +322,11 @@ def test_an_index_of_exactly_10_buys_only_under_the_inclusive_rule(built):
     rules = {r["id"]: r["rule"] for r in cfg["rules"]}
     fng = inputs["fng"].cast(pl.Float64).to_numpy()
     close = inputs["close"].to_numpy().astype(float)
-    strict, incl = buy_mask(fng, close, rules["fng10_sell80"]), buy_mask(fng, close, rules["fng_le10_sell80"])
+    strict, incl = buy_mask(fng, close, rules["fng10_sell80"]), buy_mask(fng, close, rules["fng_le10_sell80_binance"])
     at_10 = fng == 10
     assert at_10.sum() > 0 and incl[at_10].all() and not strict[at_10].any()
     assert (incl & ~at_10 == strict).all()                    # the two rules differ on those days and nowhere else
-    row = summary["fng_le10_sell80"]                          # audit sensitivity run: 69 buys, about +$41.6K
+    row = summary["fng_le10_sell80_binance"]                          # audit sensitivity run: 69 buys, about +$41.6K
     assert row["buys"] == 69
     assert row["pnl"] == pytest.approx(41_600, abs=150)
 
@@ -334,11 +334,11 @@ def test_an_index_of_exactly_10_buys_only_under_the_inclusive_rule(built):
 def test_monitoring_rule_is_published_with_its_role(built):
     cfg, _, daily, summary = built
     roles = {r["id"]: r["role"] for r in cfg["rules"]}
-    assert roles["cmc_le10_sell80"] == "portfolio" and roles["fng_le10_sell80"] == "monitor"       # since 21 Nov 2026
-    assert roles["fng_le15_sell80"] == "monitor" and roles["fng20_hold"] == "tested"
-    assert summary["fng_le15_sell80"]["role"] == "monitor"
-    assert summary["fng_le15_sell80"]["buys"] == 244
-    assert summary["fng_le15_sell80"]["pnl"] == pytest.approx(153_811, abs=25)
+    assert roles["cmc_le10_sell80_binance"] == "portfolio" and roles["fng_le10_sell80_binance"] == "monitor"       # since 21 Nov 2026
+    assert roles["fng_le15_sell80_binance"] == "monitor" and roles["fng20_hold"] == "tested"
+    assert summary["fng_le15_sell80_binance"]["role"] == "monitor"
+    assert summary["fng_le15_sell80_binance"]["buys"] == 244
+    assert summary["fng_le15_sell80_binance"]["pnl"] == pytest.approx(153_811, abs=25)
 
 
 def test_the_job_end_to_end_over_the_first_two_days_of_the_coinmarketcap_rule(tmp_path, monkeypatch):
@@ -353,10 +353,10 @@ def test_the_job_end_to_end_over_the_first_two_days_of_the_coinmarketcap_rule(tm
     day = lambda n: dt.date(2026, 11, n)
     run = ["run", "--data", str(d), "--out", str(out)]
     paper = lambda sid: pl.read_parquet(out / sid / "daily.parquet").filter(pl.col("mode") == "paper")
-    assert cli.main(run) == 0 and paper("cmc_le10_sell80").height == 0
+    assert cli.main(run) == 0 and paper("cmc_le10_sell80_binance").height == 0
     roles = {s: json.loads((out / s / "manifest.json").read_text())["role"] for s in json.loads((out / "index.json").read_text())["strategies"]}
-    assert roles == {"cmc_le10_sell80": "portfolio", "fng_le10_sell80": "monitor", "fng_le15_sell80": "monitor"}
-    assert json.loads((out / "cmc_le10_sell80" / "manifest.json").read_text())["paper_start"] == "2026-11-21"
+    assert roles == {"cmc_le10_sell80_binance": "portfolio", "fng_le10_sell80_binance": "monitor", "fng_le15_sell80_binance": "monitor"}
+    assert json.loads((out / "cmc_le10_sell80_binance" / "manifest.json").read_text())["paper_start"] == "2026-11-21"
 
     tail = start.filter(pl.col("date") >= day(15))
     fng = {r["date"]: r["fng"] for r in tail.iter_rows(named=True)} | {day(21): 12, day(22): 9}
@@ -365,21 +365,21 @@ def test_the_job_end_to_end_over_the_first_two_days_of_the_coinmarketcap_rule(tm
 
     # 21 Nov: CoinMarketCap's value of the 20th was 8, so its rule buys; Alternative.me's value of the 21st is 12, so that rule does not
     assert cli.main([*run, "--fetch"], session=_Session(fng, closes, cmc), today_utc=day(22)) == 0
-    first = paper("cmc_le10_sell80")
+    first = paper("cmc_le10_sell80_binance")
     assert first.rows() == [(day(21), "paper", pytest.approx(-1.0), pytest.approx(999.0), 1)]
-    assert paper("fng_le10_sell80").filter(pl.col("date") == day(21))["n_trades"].to_list() == [0]
+    assert paper("fng_le10_sell80_binance").filter(pl.col("date") == day(21))["n_trades"].to_list() == [0]
     assert not (d / "cmc_live.csv").exists()                                                      # the value it used was already on file
     # 22 Nov: the value of the 21st was 7, another buy; that value is now put on file
     assert cli.main([*run, "--fetch"], session=_Session(fng, closes, cmc), today_utc=day(23)) == 0
-    two = paper("cmc_le10_sell80")
+    two = paper("cmc_le10_sell80_binance")
     assert two["n_trades"].to_list() == [1, 1] and two["pnl"][1] == pytest.approx(999 * (58_140 / 57_000 - 1) - 1, abs=0.01)
-    assert paper("fng_le10_sell80").filter(pl.col("date") == day(22))["n_trades"].to_list() == [1]    # Alternative.me's 9 buys too
+    assert paper("fng_le10_sell80_binance").filter(pl.col("date") == day(22))["n_trades"].to_list() == [1]    # Alternative.me's 9 buys too
     assert data.load_cmc(d).filter(pl.col("date") > day(20)).rows() == [(day(21), 7)]
     sources = data.load_inputs(d).filter(pl.col("date") >= day(19))["close_source"].to_list()
     assert sources == ["coinbase_btcusd", "coinbase_btcusd", "binance_btcusdt", "binance_btcusdt"]       # the switch: stored days keep their source
-    assert [x["source"] for x in json.loads((out / "cmc_le10_sell80" / "manifest.json").read_text())["close_sources"]][-2:] == ["coinbase_btcusd", "binance_btcusdt"]
+    assert [x["source"] for x in json.loads((out / "cmc_le10_sell80_binance" / "manifest.json").read_text())["close_sources"]][-2:] == ["coinbase_btcusd", "binance_btcusdt"]
     assert cli.main([*run, "--fetch"], session=_Session(fng, closes, cmc), today_utc=day(23)) == 0     # a repeated run changes nothing
-    assert paper("cmc_le10_sell80").equals(two)
+    assert paper("cmc_le10_sell80_binance").equals(two)
 
     # a rule that reaches the configuration after those two days were published cannot claim them as paper days
     config = tmp_path / "strategies.toml"
@@ -387,3 +387,94 @@ def test_the_job_end_to_end_over_the_first_two_days_of_the_coinmarketcap_rule(tm
                       'sell_all_at = 80\npaper = true\nbacktest_start = "2023-06-30"\npaper_start = "2026-11-21"\n')
     with pytest.raises(RuntimeError, match="cmc_le15_sell80: paper days from 2026-11-21 to 2026-11-22 would be added .* set its paper_start to 2026-11-23 or later"):
         cli.main([*run, "--config", str(config)])
+
+
+# ---- 12 Dec 2026: prices move to Binance; the three published rules continue under new ids ------------------------
+
+RETIRED = {"cmc_le10_sell80": "cmc_le10_sell80_binance", "fng_le10_sell80": "fng_le10_sell80_binance", "fng_le15_sell80": "fng_le15_sell80_binance"}
+SWITCH_STATE = dt.date(2026, 12, 10)     # the last day published under the old ids when the change was written
+
+
+def test_backtest_is_priced_on_binance_and_paper_books_on_the_stored_closes():
+    cfg = cli.load_config(ROOT / "strategies.toml")
+    inputs = data.load_inputs(ROOT / "data").filter(pl.col("date") <= SWITCH_STATE)
+    history = data.load_binance_history(ROOT / "data")
+    assert history["date"].min() == dt.date(2017, 8, 17)
+    stored, s_old = cli.build(inputs, cfg, CMC)
+    binance, s_new = cli.build(inputs, cfg, CMC, history)
+    for sid, t in binance.items():
+        old, new = stored[sid], t
+        assert old.filter(pl.col("mode") == "paper").equals(new.filter(pl.col("mode") == "paper"))     # paper days do not move
+        assert not old.filter(pl.col("mode") == "backtest")["pnl"].equals(new.filter(pl.col("mode") == "backtest")["pnl"])
+        assert (old.filter(pl.col("n_trades") > 0)["date"].to_list() == new.filter(pl.col("n_trades") > 0)["date"].to_list())  # same trade days
+    row = s_new.filter(pl.col("strategy_id") == "fng_le15_sell80_binance").row(0, named=True)
+    assert row["buys"] == 247 and row["pnl"] == pytest.approx(153_518, abs=1)
+    with pytest.raises(ValueError, match="have no backtest close, first 2018-02-01"):
+        cli.build(inputs, cfg, CMC, history.filter(pl.col("date") > dt.date(2018, 2, 1)))
+
+
+def _takeover_dirs(tmp_path) -> tuple[pathlib.Path, pathlib.Path]:
+    """Inputs as they stood on 10 Dec 2026 and the results then published under the old ids."""
+    import json
+    import shutil
+    d, out = tmp_path / "data", tmp_path / "results"
+    d.mkdir()
+    data.load_inputs(ROOT / "data").filter(pl.col("date") <= SWITCH_STATE).write_csv(d / "inputs_snapshot.csv")
+    data.load_cmc(ROOT / "data").filter(pl.col("date") < SWITCH_STATE).write_csv(d / "cmc_snapshot.csv")
+    shutil.copy(ROOT / "data" / data.BINANCE_HISTORY, d / data.BINANCE_HISTORY)
+    for sid in RETIRED:                       # the archive may have grown on main until the change was merged: cut it at that state
+        shutil.copytree(ROOT / "results" / sid, out / sid)
+        pl.read_parquet(out / sid / "daily.parquet").filter(pl.col("date") <= SWITCH_STATE).write_parquet(out / sid / "daily.parquet")
+    (out / "index.json").write_text(json.dumps({"contract_version": 1, "source": "fear-greed-strategy", "strategies": list(RETIRED),
+                                                "updated_utc": "x", "data_through": str(SWITCH_STATE)}))
+    return d, out
+
+
+def test_new_ids_take_over_the_paper_books_and_leave_the_old_files_alone(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    monkeypatch.delenv("CMC_API_KEY", raising=False)
+    d, out = _takeover_dirs(tmp_path)
+    digest = lambda: {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for sid in RETIRED for p in sorted((out / sid).iterdir())}
+    before = digest()
+    run = ["run", "--data", str(d), "--out", str(out)]
+
+    assert cli.main(run) == 0
+    assert digest() == before                                                                  # archive untouched, not pruned
+    assert json.loads((out / "index.json").read_text())["strategies"] == list(RETIRED.values())
+    for old, new in RETIRED.items():
+        a, b = pl.read_parquet(out / old / "daily.parquet"), pl.read_parquet(out / new / "daily.parquet")
+        assert a.filter(pl.col("mode") == "paper").equals(b.filter(pl.col("mode") == "paper"))      # carried over unchanged
+        m = json.loads((out / new / "manifest.json").read_text())
+        assert m["formerly"] == old and m["paper_start"] == json.loads((out / old / "manifest.json").read_text())["paper_start"]
+        assert f"under the former id {old}" in m["description"] and "Binance (BTCUSDT)" in m["description"]
+
+    # the first day priced on Binance: the books go on from the same positions; the archive still does not move
+    bn = dict(pl.read_csv(d / data.BINANCE_HISTORY, try_parse_dates=True).rows())
+    day = lambda n: dt.date(2026, 12, n)
+    inputs = data.load_inputs(d)
+    fng = {r["date"]: r["fng"] for r in inputs.filter(pl.col("date") >= day(1)).iter_rows(named=True)} | {day(11): 7}
+    cmc = {k: v for k, v in data.load_cmc(d).rows() if k >= day(1)} | {day(10): 4}
+    closes = {k: bn[k] for k in bn if k >= day(1)}
+    assert cli.main([*run, "--fetch"], session=_Session(fng, closes, cmc), today_utc=day(12)) == 0
+    assert digest() == before
+    assert data.price_switch_day(data.load_inputs(d)) == day(11)
+    for old, new in RETIRED.items():
+        b = pl.read_parquet(out / new / "daily.parquet")
+        prev, last = b.filter(pl.col("date") == day(10)).row(0, named=True), b.filter(pl.col("date") == day(11)).row(0, named=True)
+        btc = prev["capital"] / 46_884.03                                                      # BTC held at the 10 Dec close (Coinbase)
+        fill = 1 if last["n_trades"] else 0
+        assert last["pnl"] == pytest.approx(btc * (bn[day(11)] - 46_884.03) - fill * 1.0, abs=0.01)     # the switch-day gap is booked
+        m = json.loads((out / new / "manifest.json").read_text())
+        assert m["price_switch_day"] == "2026-12-11" and "from 2026-12-11" in m["description"]
+        assert m["close_sources"][-1] == {"source": "binance_btcusdt", "first": "2026-12-11", "last": "2026-12-11"}
+
+
+def test_a_carried_over_day_that_differs_from_the_archive_stops_the_run(tmp_path):
+    d, out = _takeover_dirs(tmp_path)
+    p = out / "fng_le10_sell80" / "daily.parquet"
+    t = pl.read_parquet(p)
+    first_paper = t.filter(pl.col("mode") == "paper")["date"].min()
+    t.with_columns(pl.when(pl.col("date") == first_paper).then(pl.col("pnl") + 0.5).otherwise("pnl").alias("pnl")).write_parquet(p)
+    with pytest.raises(RuntimeError, match=f"paper days of fng_le10_sell80 would be carried over changed, first {first_paper}"):
+        cli.main(["run", "--data", str(d), "--out", str(out)])

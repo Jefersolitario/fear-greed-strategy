@@ -2,10 +2,10 @@
   "contract_version": 1,
   "source": "fear-greed-strategy",
   "strategies": [
-    "cmc_le10_sell80",
-    "fng_le10_sell80",
-    "fng_le15_sell80"
+    "cmc_le10_sell80_binance",
+    "fng_le10_sell80_binance",
+    "fng_le15_sell80_binance"
   ],
-  "updated_utc": "2026-12-11T15:42:28Z",
+  "updated_utc": "2026-12-12T10:10:37Z",
   "data_through": "2026-12-10"
 }
