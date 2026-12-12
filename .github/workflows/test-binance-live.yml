@@ -1,0 +1,38 @@
+name: test-binance-live (temporary)
+
+# One-off check asked for by the owner on 12 Dec 2026: run the paper job's own command on a GitHub runner, with the
+# live Binance fetch, and show what it would add. Nothing is committed or pushed. Delete this branch afterwards.
+on:
+  push:
+    branches: [claude/test-binance-live]
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e .
+      - name: The paper job's command, with live fetches (CoinMarketCap without a key)
+        run: python -m fng.cli run --fetch
+      - name: What the run added (nothing is committed)
+        run: |
+          echo "=== last rows of data/live_daily.csv"; tail -n 4 data/live_daily.csv
+          echo "=== files changed by the run"; git status --short | head -40
+          echo "=== new rows in data/live_daily.csv"; git diff -- data/live_daily.csv | grep '^[+-][0-9]' || echo "(none)"
+          python - <<'PY'
+          import json, pathlib
+          import polars as pl
+          for sid in ("cmc_le10_sell80_binance", "fng_le10_sell80_binance", "fng_le15_sell80_binance"):
+              m = json.loads(pathlib.Path(f"results/{sid}/manifest.json").read_text())
+              d = pl.read_parquet(f"results/{sid}/daily.parquet").filter(pl.col("mode") == "paper").sort("date")
+              print("===", sid, "| price_switch_day:", m.get("price_switch_day"), "| close_sources:", m.get("close_sources"))
+              print(d.tail(3))
+              print("paper pnl total", round(d["pnl"].sum(), 2), "days", d.height)
+          PY
