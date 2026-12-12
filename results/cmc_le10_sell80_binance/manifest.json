@@ -6,7 +6,7 @@
   "days_per_year": 365,
   "backtest_start": "2023-06-30",
   "paper_start": "2026-11-21",
-  "description": "Buy 1,000 USD of BTC at the UTC close of every day on which CoinMarketCap's Fear and Greed value of the day before is 10 or lower. Sell the whole position at the UTC close of the first day on which that value is at or above 80. Prices come from Binance (BTCUSDT) from the first day stored after the change of 12 Dec 2026, and the backtest is priced on Binance's daily closes; earlier paper days were priced on Coinbase (BTC-USD) as published under the former id cmc_le10_sell80, and are carried over unchanged.",
+  "description": "Buy 1,000 USD of BTC at the UTC close of every day on which CoinMarketCap's Fear and Greed value of the day before is 10 or lower. Sell the whole position at the UTC close of the first day on which that value is at or above 80. Prices come from Binance (BTCUSDT) from 2026-12-11, and the backtest is priced on Binance's daily closes; earlier paper days were priced on Coinbase (BTC-USD) as published under the former id cmc_le10_sell80, and are carried over unchanged.",
   "ticket_usd": 1000.0,
   "code_version": "1b8266e873",
   "source_repo": "fear-greed-strategy",
@@ -22,8 +22,13 @@
       "source": "coinbase_btcusd",
       "first": "2026-11-21",
       "last": "2026-12-10"
+    },
+    {
+      "source": "binance_btcusdt",
+      "first": "2026-12-11",
+      "last": "2026-12-11"
     }
   ],
   "formerly": "cmc_le10_sell80",
-  "price_switch_day": null
+  "price_switch_day": "2026-12-11"
 }
