@@ -64,6 +64,17 @@ def daily_rows(dates: list[dt.date], sim: dict[str, np.ndarray], mode: str, keep
                          "capital": sim["value"][idx], "n_trades": sim["trades"][idx]}, schema=contract.DAILY_SCHEMA)
 
 
+def close_sources(inputs: pl.DataFrame, daily: pl.DataFrame) -> list[dict]:
+    """Where the closes behind the published days come from: one entry per run of days with the same source."""
+    if daily.height == 0:
+        return []
+    days = inputs.filter(pl.col("date").is_between(daily["date"].min(), daily["date"].max())).sort("date")
+    runs = days.with_columns(run=(pl.col("close_source") != pl.col("close_source").shift(1)).fill_null(True).cum_sum())
+    out = runs.group_by("run", maintain_order=True).agg(pl.col("close_source").first().alias("source"),
+                                                        pl.col("date").min().alias("first"), pl.col("date").max().alias("last"))
+    return [{"source": r["source"], "first": str(r["first"]), "last": str(r["last"])} for r in out.iter_rows(named=True)]
+
+
 def build(inputs: pl.DataFrame, cfg: dict, cmc: pl.DataFrame | None = None) -> tuple[dict[str, pl.DataFrame], pl.DataFrame]:
     """Returns {strategy_id: daily table} for the paper-traded rules and the backtest summary for every rule.
     `cmc` holds CoinMarketCap's daily values by date; without it the rules on that index never trade."""
@@ -122,10 +133,13 @@ def main(argv: list[str] | None = None, session=None, today_utc: dt.date | None 
         if not r.get("paper", False):
             continue
         rule: Rule = r["rule"]
-        manifest = {"id": rule.id, "name": rule.name, "market": "BTC-USD spot", "currency": "USD", "days_per_year": DAYS_PER_YEAR,
+        # currency stays "USD" so the dashboard adds this book to the others. New days are priced on Binance BTCUSDT, so
+        # their dollars are Tether dollars (USDT), a few basis points from USD; close_sources says which days are which
+        manifest = {"id": rule.id, "name": rule.name, "market": "BTC spot, UTC daily close (Binance BTCUSDT for new days; USDT counted as USD)", "currency": "USD", "days_per_year": DAYS_PER_YEAR,
                     "backtest_start": r["backtest_start"], "paper_start": r["paper_start"], "description": r.get("description", ""),
                     "ticket_usd": TICKET, "code_version": version, "source_repo": cfg["source"], "role": r["role"],
-                    "index": "CoinMarketCap Fear and Greed, value of the day before" if rule.index == "cmc" else "Alternative.me Fear & Greed, value of the day"}
+                    "index": "CoinMarketCap Fear and Greed, value of the day before" if rule.index == "cmc" else "Alternative.me Fear & Greed, value of the day",
+                    "close_sources": close_sources(inputs, daily[rule.id])}
         contract.publish_strategy(a.out, manifest, daily[rule.id], allow_restate=a.allow_restate, through=through)
     for sid in contract.prune_removed(a.out, list(daily), allow_restate=a.allow_restate):
         print(f"{sid}: no longer in the portfolio, published files removed")

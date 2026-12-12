@@ -125,10 +125,11 @@ class _Resp:
 
 
 class _Session:
-    """Stands in for the live APIs."""
+    """Stands in for the live APIs. Price requests are answered the way Binance's klines endpoint answers them."""
 
-    def __init__(self, fng: dict, closes: dict, cmc: dict | None = None):
-        self.fng, self.closes, self.cmc, self.cmc_calls = fng, closes, cmc or {}, []
+    def __init__(self, fng: dict, closes: dict, cmc: dict | None = None, binance_down: bool = False):
+        self.fng, self.closes, self.cmc, self.cmc_calls, self.price_calls = fng, closes, cmc or {}, [], []
+        self.binance_down = binance_down
 
     def get(self, url, **kw):
         ts = lambda d: int(dt.datetime.combine(d, dt.time(), dt.timezone.utc).timestamp())
@@ -138,7 +139,16 @@ class _Session:
             self.cmc_calls.append((url, dict(kw.get("headers") or {})))
             return _Resp({"data": [{"timestamp": str(ts(d)), "value": v, "value_classification": "Extreme fear"} for d, v in sorted(self.cmc.items(), reverse=True)],
                           "status": {"error_code": "0"}})
-        return _Resp([[ts(d), 0, 0, 0, c, 0] for d, c in self.closes.items()])
+        if "data-api.binance.vision/api/v3/klines" in url:
+            p = kw["params"]
+            self.price_calls.append((url, dict(p), dict(kw.get("headers") or {})))
+            if self.binance_down:
+                raise ConnectionError("binance unreachable")
+            assert p["symbol"] == "BTCUSDT" and p["interval"] == "1d" and p["limit"] <= 1000
+            # [open time, open, high, low, close, volume, close time, ...], times in ms, prices as text
+            rows = [[ts(d) * 1000, "0", "0", "0", f"{c:.8f}", "0", ts(d) * 1000 + 86_399_999] for d, c in sorted(self.closes.items())]
+            return _Resp([r for r in rows if p["startTime"] <= r[0] <= p["endTime"]][: p["limit"]])
+        raise AssertionError(f"unexpected URL {url}")
 
 
 def _data_dir(tmp_path, cmc_through: dt.date) -> pathlib.Path:
@@ -165,8 +175,43 @@ def test_live_update_appends_only_complete_days_and_refuses_restated_inputs(tmp_
     assert again.height == out.height
 
     closes_bad = dict(closes) | {day(2): 61_500.0 * 1.05}
-    with pytest.raises(RuntimeError, match="is stored as"):
+    with pytest.raises(RuntimeError, match="is stored as .* but binance_btcusdt says"):
         data.update_live(d, today_utc=day(4), session=_Session(fng, closes_bad, cmc))
+
+
+def test_closes_come_from_binance_only_and_say_so(tmp_path):
+    """New days are priced on Binance BTCUSDT; there is no fallback, and stored closes from other venues stay as they are."""
+    day = lambda k: SNAPSHOT_END + dt.timedelta(days=k)
+    d = _data_dir(tmp_path, day(3))
+    stored = data.load_inputs(d).filter(pl.col("date") > day(-6))
+    fng = {r["date"]: r["fng"] for r in stored.iter_rows(named=True)} | {day(k): 12 for k in range(1, 5)}
+    # Binance's own closes for the stored days are a few bps away from the stored ones (another venue, another quote currency)
+    closes = {r["date"]: r["close"] * 1.0012 for r in stored.iter_rows(named=True)} | {day(1): 63_000.0, day(2): 61_500.0, day(3): 62_000.0, day(4): 99.0}
+    cmc = {k: v for k, v in CMC.rows() if day(-1) <= k <= day(3)}
+
+    with pytest.raises(ConnectionError, match="binance unreachable"):              # Binance down: the run fails, nothing is written
+        data.update_live(d, today_utc=day(3), session=_Session(fng, closes, cmc, binance_down=True))
+    assert not (d / "live_daily.csv").exists()
+
+    s = _Session(fng, closes, cmc)
+    out = data.update_live(d, today_utc=day(4), session=s)                        # day(4) is still open: its candle is not used
+    assert out["date"].max() == day(3)
+    assert all("data-api.binance.vision" in u and h.get("User-Agent") == "fear-greed-strategy" for u, _, h in s.price_calls)
+    live = pl.read_csv(d / "live_daily.csv", try_parse_dates=True)
+    assert live["close_source"].to_list() == ["binance_btcusdt"] * 3 and live["close"].to_list() == [63_000.0, 61_500.0, 62_000.0]
+    before = data.load_inputs(ROOT / "data").filter(pl.col("date") <= day(0))
+    assert out.filter(pl.col("date") <= day(0)).equals(before)                   # stored closes are not rewritten
+
+
+def test_binance_closes_are_paged_and_only_complete_days_are_kept():
+    start = dt.date(2023, 1, 1)
+    closes = {start + dt.timedelta(days=k): 20_000.0 + k for k in range(1500)}
+    s = _Session({}, closes)
+    got, source = data.fetch_closes(s, start, start + dt.timedelta(days=1400))
+    assert source == "binance_btcusdt" and len(got) == 1401 and len(s.price_calls) == 2       # 1,000 candles per request
+    assert got[start] == 20_000.0 and max(got) == start + dt.timedelta(days=1400)
+    with pytest.raises(RuntimeError, match="no BTCUSDT daily close"):
+        data.fetch_closes(_Session({}, {}), start, start)
 
 
 def test_coinmarketcap_values_are_stored_a_day_behind_and_a_day_waits_for_them(tmp_path, monkeypatch):
@@ -330,6 +375,9 @@ def test_the_job_end_to_end_over_the_first_two_days_of_the_coinmarketcap_rule(tm
     assert two["n_trades"].to_list() == [1, 1] and two["pnl"][1] == pytest.approx(999 * (58_140 / 57_000 - 1) - 1, abs=0.01)
     assert paper("fng_le10_sell80").filter(pl.col("date") == day(22))["n_trades"].to_list() == [1]    # Alternative.me's 9 buys too
     assert data.load_cmc(d).filter(pl.col("date") > day(20)).rows() == [(day(21), 7)]
+    sources = data.load_inputs(d).filter(pl.col("date") >= day(19))["close_source"].to_list()
+    assert sources == ["coinbase_btcusd", "coinbase_btcusd", "binance_btcusdt", "binance_btcusdt"]       # the switch: stored days keep their source
+    assert [x["source"] for x in json.loads((out / "cmc_le10_sell80" / "manifest.json").read_text())["close_sources"]][-2:] == ["coinbase_btcusd", "binance_btcusdt"]
     assert cli.main([*run, "--fetch"], session=_Session(fng, closes, cmc), today_utc=day(23)) == 0     # a repeated run changes nothing
     assert paper("cmc_le10_sell80").equals(two)
 

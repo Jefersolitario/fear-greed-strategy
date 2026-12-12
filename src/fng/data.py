@@ -1,4 +1,9 @@
-"""Daily inputs: the two Fear & Greed indexes and the BTC/USD UTC daily close.
+"""Daily inputs: the two Fear & Greed indexes and the bitcoin UTC daily close.
+
+The close of a new day comes from Binance spot, pair BTCUSDT, daily candle (it closes at 00:00 UTC, which is the
+UTC close). Binance is the only source: if it does not answer, the run fails and a later run catches up. Days stored
+before the switch keep the close they were stored with (`close_source` says which); they are never rewritten.
+BTCUSDT is priced in Tether, so from the switch on "USD" in the books means USDT.
 
 Three layers, merged in this order and never rewritten:
 1. data/inputs_snapshot.csv  frozen history used for the published backtest
@@ -21,14 +26,15 @@ import time
 import polars as pl
 
 FNG_URL = "https://api.alternative.me/fng/?limit=120&format=json"
-COINBASE_URL = "https://api.exchange.coinbase.com/products/BTC-USD/candles"
-KRAKEN_URL = "https://api.kraken.com/0/public/OHLC"
+BINANCE_URL = "https://data-api.binance.vision/api/v3/klines"   # Binance's public market-data endpoint, no key
+BINANCE_SOURCE = "binance_btcusdt"
 CMC_URL = "https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/historical"   # keyless
 CMC_URL_KEYED = "https://pro-api.coinmarketcap.com/v3/fear-and-greed/historical"        # used when CMC_API_KEY is set
 SCHEMA = {"date": pl.Date, "fng": pl.Int64, "close": pl.Float64, "close_source": pl.String}
 CMC_SCHEMA = {"date": pl.Date, "cmc": pl.Int64}
 STALL_DAYS = 3              # complete days that may stay unappended before the run fails instead of waiting
 CLOSE_TOLERANCE = 0.015     # venues differ by a few basis points at the close; more than 1.5% means something is wrong
+DAY_MS = 86_400_000
 TIMEOUT = 30
 
 
@@ -117,38 +123,35 @@ def fetch_fng(session) -> dict[dt.date, int]:
     return out
 
 
-def _coinbase(session, start: dt.date, end: dt.date) -> dict[dt.date, float]:
-    params = {"granularity": 86400, "start": f"{start}T00:00:00Z", "end": f"{end}T00:00:00Z"}
-    r = session.get(COINBASE_URL, params=params, timeout=TIMEOUT, headers={"User-Agent": "fear-greed-strategy"})
-    r.raise_for_status()
-    # rows: [time, low, high, open, close, volume]; time is the start of the UTC day
-    return {dt.datetime.fromtimestamp(int(x[0]), dt.timezone.utc).date(): float(x[4]) for x in r.json()}
-
-
-def _kraken(session, start: dt.date, end: dt.date) -> dict[dt.date, float]:
-    since = int(dt.datetime.combine(start, dt.time(), dt.timezone.utc).timestamp()) - 1
-    r = session.get(KRAKEN_URL, params={"pair": "XBTUSD", "interval": 1440, "since": since}, timeout=TIMEOUT)
-    r.raise_for_status()
-    j = r.json()
-    if j.get("error"):
-        raise RuntimeError(f"Kraken error: {j['error']}")
-    rows = next(v for k, v in j["result"].items() if k != "last")
-    # rows: [time, open, high, low, close, vwap, volume, count]
-    return {dt.datetime.fromtimestamp(int(x[0]), dt.timezone.utc).date(): float(x[4]) for x in rows}
+def _utc_ms(day: dt.date) -> int:
+    return int(dt.datetime.combine(day, dt.time(), dt.timezone.utc).timestamp()) * 1000
 
 
 def fetch_closes(session, start: dt.date, end: dt.date) -> tuple[dict[dt.date, float], str]:
-    """Daily closes for start..end inclusive. Coinbase first, Kraken as the fallback."""
-    errors = []
-    for name, fn in (("coinbase_btcusd", _coinbase), ("kraken_xbtusd", _kraken)):
-        try:
-            got = {d: c for d, c in fn(session, start, end + dt.timedelta(days=1)).items() if start <= d <= end and c > 0}
-            if got:
-                return got, name
-            errors.append(f"{name}: no rows")
-        except Exception as e:  # noqa: BLE001 - try the next venue, report all failures together
-            errors.append(f"{name}: {e}")
-    raise RuntimeError("no price source answered: " + "; ".join(errors))
+    """Binance BTCUSDT daily closes for start..end inclusive (complete UTC days only). No fallback: an error stops the run."""
+    out: dict[dt.date, float] = {}
+    since, until = _utc_ms(start), _utc_ms(end + dt.timedelta(days=1)) - 1     # the candle of `end` closes at until
+    while since <= until:
+        params = {"symbol": "BTCUSDT", "interval": "1d", "startTime": since, "endTime": until, "limit": 1000}
+        for attempt in range(4):
+            r = session.get(BINANCE_URL, params=params, timeout=TIMEOUT, headers={"User-Agent": "fear-greed-strategy"})
+            if getattr(r, "status_code", 200) in (418, 429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(5 * 2 ** attempt)                   # rate limited or busy: back off and try again
+                continue
+            r.raise_for_status()
+            break
+        rows = r.json()
+        if not rows:
+            break
+        # rows: [open time, open, high, low, close, volume, close time, ...]; open time is 00:00 UTC of the candle's day
+        for x in rows:
+            day = dt.datetime.fromtimestamp(int(x[0]) / 1000, dt.timezone.utc).date()
+            if start <= day <= end and int(x[6]) <= until and float(x[4]) > 0:
+                out[day] = float(x[4])
+        since = int(rows[-1][0]) + DAY_MS
+    if not out:
+        raise RuntimeError(f"Binance returned no BTCUSDT daily close for {start} to {end}")
+    return out, BINANCE_SOURCE
 
 
 def update_live(data_dir: str | pathlib.Path, today_utc: dt.date | None = None, session=None) -> pl.DataFrame:

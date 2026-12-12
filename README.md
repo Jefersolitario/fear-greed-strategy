@@ -36,6 +36,10 @@ Conventions, the same in the backtest and in paper trading:
   published. The rule on it therefore waits a day: the value stamped D-1 decides the trade at the UTC close of D.
 - Price filters use the close of D-1 only.
 - 10 bps cost per side, cash earns 0%, PnL = BTC value + sale proceeds - dollars put in.
+- Prices: the UTC daily close. New days are priced on **Binance spot BTCUSDT** (the daily candle closes at 00:00 UTC),
+  the venue the owner trades on (decided 12 Dec 2026; the first Binance day is the first day the scheduled job
+  appends after that change reached `main`). BTCUSDT is quoted in Tether, so from the switch on a "dollar" in
+  the books is a USDT. Days stored before the switch keep the close they were stored with (see *Data*).
 - Paper books start flat on `paper_start` in `strategies.toml`. Backtest lots are not carried over.
 
 ## Backtest, 1 Feb 2018 to 14 Nov 2026
@@ -92,13 +96,51 @@ Alternative.me's on 35, and 7 of those days are shared. Sharpe is measured from 
 table above; `research/cmc_backtest.py` reproduces the rest and reports Sharpe over the whole window instead
 (0.17 and -0.25).
 
+## The switch to Binance prices, 12 Dec 2026
+
+The owner trades on Binance, so the books are now priced on Binance BTCUSDT instead of Coinbase BTC-USD. Nothing
+published was changed: the backtest rows and the paper days already published keep the prices they were computed on.
+
+- **The switch day books a small price gap.** That day the position is marked on a Binance close after being marked
+  on a Coinbase close the day before. On the 26 days both are known (15 Nov to 10 Dec 2026) Binance closed a median
+  12 bps above Coinbase (-1 to +23 bps). On the positions of 10 Dec that is about +$21 for `cmc_le10_sell80`
+  (17,300 of BTC), +$11 for `fng_le10_sell80` (8,600) and +$23 for `fng_le15_sell80` (18,800), at most about $45.
+  It is booked as PnL of the switch day: taking it out would need either a second price for an already stored day
+  or a PnL that no longer equals BTC value + sale proceeds - money put in.
+- **USDT is not USD.** That 12 bps median is mostly Tether's price in dollars: over those days a USDT was worth
+  about 0.9988 USD.
+- **The backtest on Binance closes changes almost nothing.** Same buy and sale days for every rule (the index picks
+  the days; the price only sets the fill), PnL within 0.9%, Sharpe and Sortino within 0.01. It is not published:
+  publishing it under the same ids would change published rows, and a dashboard line for it needs new ids.
+  Table below, published / Binance, each rule over its own published backtest window;
+  `research/binance/` has the scripts and the full table.
+
+| Rule | Window | Buys | PnL | Return on money in | Sharpe | Sortino | Max drawdown |
+|---|---|---|---|---|---|---|---|
+| F&G under 10, hold | 2018-02-01 to 2026-11-17 | 42 / 42 | +$109,540 / +$109,248 | +260.8% / +260.1% | 0.26 / 0.25 | 0.37 / 0.37 | -$135,139 / -$134,236 |
+| F&G under 20, below 2-year average | 2018-02-01 to 2026-11-17 | 231 / 231 | +$1,006,168 / +$1,001,521 | +435.6% / +433.6% | 0.28 / 0.27 | 0.40 / 0.39 | -$1,181,455 / -$1,171,419 |
+| F&G under 20, hold | 2018-02-01 to 2026-11-17 | 353 / 353 | +$1,590,496 / +$1,586,379 | +450.6% / +449.4% | 0.26 / 0.26 | 0.37 / 0.37 | -$1,895,742 / -$1,883,101 |
+| CMC F&G 10 or lower, sell all at 80 | 2023-06-30 to 2026-11-20 | 11 / 11 | +$899 / +$903 | +8.2% / +8.2% | 0.32 / 0.32 | 0.49 / 0.49 | -$3,292 / -$3,278 |
+| F&G 10 or lower, sell all at 80 | 2018-02-01 to 2026-11-17 | 71 / 71 | +$41,950 / +$41,760 | +59.1% / +58.8% | 0.76 / 0.76 | 1.19 / 1.19 | -$10,403 / -$10,394 |
+| F&G 15 or lower, sell all at 80 | 2018-02-01 to 2026-11-17 | 247 / 247 | +$154,819 / +$153,518 | +62.7% / +62.2% | 0.85 / 0.86 | 1.37 / 1.37 | -$29,987 / -$29,971 |
+| F&G under 10, sell all at 80 | 2018-02-01 to 2026-11-17 | 42 / 42 | +$24,649 / +$24,501 | +58.7% / +58.3% | 0.69 / 0.69 | 1.08 / 1.08 | -$7,675 / -$7,668 |
+| F&G under 20, Mayer below 0.8 | 2018-02-01 to 2026-11-17 | 237 / 237 | +$1,094,982 / +$1,089,939 | +462.0% / +459.9% | 0.26 / 0.26 | 0.38 / 0.37 | -$1,294,473 / -$1,283,541 |
+
+The published windows run to the day before each paper start, so they are a few days longer than the table at the top
+(to 14 Nov). Closes before Binance's first day (17 Aug 2017) are kept only to give the 200- and 730-day averages their
+history; no fill happens before 1 Feb 2018. Daily close, Binance against the stored close, on 3,403 days from
+17 Aug 2017 to 10 Dec 2026: median absolute difference 12.4 bps, 99th percentile 272 bps. The large ones are against
+Coin Metrics' reference rate in 2017 and 2018 (largest: -1,080 bps on 23 Dec 2017); from 2023 the yearly median is 6 to 10 bps.
+
 ## How it runs
 
 `.github/workflows/paper.yml` runs twice a day. It appends the last complete UTC day to
-`data/live_daily.csv` (index from alternative.me, close from Coinbase with Kraken as the fallback) and the
+`data/live_daily.csv` (index from alternative.me, close from Binance's BTCUSDT daily candle, read from the public
+market-data endpoint `data-api.binance.vision`, no key) and the
 CoinMarketCap value that day was decided on to `data/cmc_live.csv`, recomputes the books and commits `results/`.
 CoinMarketCap's keyless public API is used; if the repository has a secret named `CMC_API_KEY`, the keyed API is
-used instead. A run that is late, skipped or repeated only delays the record: a day is appended only when all its
+used instead. Binance is the only price source: there is no fallback, so if it does not answer the run fails and the
+next run fetches the missing closes (a daily close does not go away). A run that is late, skipped or repeated only delays the record: a day is appended only when all its
 inputs are there, and never out of order. Four guards stop a run instead of quietly rewriting history:
 
 - a fetched value that disagrees with a stored input day, for either index or the close;
@@ -143,7 +185,12 @@ strategy that is published for comparison only and stays out of portfolio totals
 - `data/inputs_snapshot.csv`: the daily inputs behind the backtest. Fear & Greed values are from
   [alternative.me](https://alternative.me/crypto/fear-and-greed-index/). Closes are Coin Metrics community
   reference rates to 23 May 2026 (CC BY-NC 4.0) and the Binance BTCUSDT 00:00 UTC price after that.
-- `data/live_daily.csv`: days appended by the scheduled job.
+- `data/live_daily.csv`: days appended by the scheduled job. `close_source` says where each close is from:
+  `coinbase_btcusd` (Coinbase BTC-USD daily candle) for 15 Nov 2026 to the switch, `binance_btcusdt` (Binance
+  BTCUSDT daily candle) after it. Each manifest lists the same in `close_sources` for the days it publishes.
+- The rows of `data/inputs_snapshot.csv` labelled `binance_btcusdt` (24 May to 14 Nov 2026) are whole-dollar prices
+  that sit a median 7.5 bps below Binance's own daily candle closes (97% of days below, at most 22 bps). Where they
+  came from exactly is not recorded. They are kept as they are, like every stored price.
 - `data/cmc_snapshot.csv`: CoinMarketCap's daily Fear and Greed values from 29 Jun 2023 to 20 Nov 2026, downloaded
   from its keyless public API on 21 Nov 2026 with `research/fetch_cmc_fng.py`. `data/cmc_live.csv`: the values
   appended since, each one a day after its date.
@@ -154,4 +201,6 @@ strategy that is published for comparison only and stays out of portfolio totals
 The scripts behind the numbers above, kept as they were run: the original backtest, its independent
 recomputation and sensitivity checks, and the cycle-indicator study. They read raw files that are not
 redistributed here, so they document the work rather than run out of the box. The two CoinMarketCap scripts
-(`fetch_cmc_fng.py`, `cmc_backtest.py`) do run as they are.
+(`fetch_cmc_fng.py`, `cmc_backtest.py`) do run as they are, and so does `research/binance/`:
+`fetch_binance_closes.py` downloaded `btcusdt_daily.csv` (Binance BTCUSDT daily closes, 17 Aug 2017 to 11 Dec 2026)
+from a GitHub Actions runner, and `compare_backtest.py` re-runs the backtest on it and writes the comparison tables.

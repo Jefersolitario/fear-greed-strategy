@@ -3,6 +3,8 @@
 # 17 Nov 2026: the portfolio keeps only the sell-at-80 rule. The hold rules stay here as tested variants.
 # 18 Nov 2026: an index of exactly 10 now buys ("buy at 10, sell at 80"). The rule got a new id, fng_le10_sell80,
 # because a different rule has a different history. No paper fill had happened under the old one.
+# 12 Dec 2026: closes come from Binance BTCUSDT instead of Coinbase BTC-USD. The rules are the same, so the ids stay;
+# nothing published changes. A Binance-priced backtest on the dashboard would need new ids.
 source = "fear-greed-strategy"
 backtest_start = "2018-02-01"   # first day of the Fear & Greed index
 paper_start = "2026-11-18"      # paper books start flat on this UTC day; the rules were committed before it
@@ -38,7 +40,7 @@ sell_all_at = 80
 paper = true
 backtest_start = "2023-06-30"   # the day after CoinMarketCap's first value
 paper_start = "2026-11-21"      # the rule must be on main before this UTC day ends
-description = "Buy 1,000 USD of BTC at the UTC close of every day on which CoinMarketCap's Fear and Greed value of the day before is 10 or lower. Sell the whole position at the UTC close of the first day on which that value is at or above 80."
+description = "Buy 1,000 USD of BTC at the UTC close of every day on which CoinMarketCap's Fear and Greed value of the day before is 10 or lower. Sell the whole position at the UTC close of the first day on which that value is at or above 80. Prices: Binance BTCUSDT daily closes from the switch in Dec 2026 (USD means USDT from then on); the switch day books the Coinbase-to-Binance gap, about 0.1% of the position."
 
 [[strategy]]
 id = "fng_le10_sell80"
@@ -48,7 +50,7 @@ inclusive = true
 sell_all_at = 80
 paper = true
 role = "monitor"
-description = "Monitoring only since 21 Nov 2026, when the portfolio moved to CoinMarketCap's index. Buy 1,000 USD of BTC at the UTC close of every day Alternative.me's index is 10 or lower. Sell the whole position at the UTC close of the first day the index is at or above 80."
+description = "Monitoring only since 21 Nov 2026, when the portfolio moved to CoinMarketCap's index. Buy 1,000 USD of BTC at the UTC close of every day Alternative.me's index is 10 or lower. Sell the whole position at the UTC close of the first day the index is at or above 80. Prices: Binance BTCUSDT daily closes from the switch in Dec 2026 (USD means USDT from then on); the switch day books the Coinbase-to-Binance gap, about 0.1% of the position."
 
 [[strategy]]
 id = "fng_le15_sell80"
@@ -58,7 +60,7 @@ inclusive = true
 sell_all_at = 80
 paper = true
 role = "monitor"
-description = "Monitoring only, not part of the portfolio. Buy 1,000 USD of BTC at the UTC close of every day the index is 15 or lower. Sell the whole position at the UTC close of the first day the index is at or above 80."
+description = "Monitoring only, not part of the portfolio. Buy 1,000 USD of BTC at the UTC close of every day the index is 15 or lower. Sell the whole position at the UTC close of the first day the index is at or above 80. Prices: Binance BTCUSDT daily closes from the switch in Dec 2026 (USD means USDT from then on); the switch day books the Coinbase-to-Binance gap, about 0.1% of the position."
 
 [[strategy]]
 id = "fng10_sell80"
